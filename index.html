@@ -379,7 +379,7 @@ function render() {
   const pos = i => big(...DOT[i]), midX = pos(1)[0];
   // I riquadri, ognuno vicino al suo spot: Magaggiari e Mondello in alto ai lati dei segni, Isola sotto il suo punto, Stagnone a sinistra al centro, Puzziteddu in basso, Salinelle a destra.
   const box = ["left:65%;top:1.3%", "left:55.5%;top:39.5%", "right:53.2%;top:1.3%", "left:0.6%;bottom:0.8%", "left:0.6%;top:30%", "right:0.6%;top:61.5%", "left:31.2%;top:48.5%", "left:50%;top:71%"];
-  const compact = matchMedia("(max-width: 700px)").matches, NUM = [4, 3, 2, 7, 6, 5, 1, 8];   // sul telefono: i punti numerati da ovest a est lungo la costa nord, poi Stagnone e Puzziteddu
+  const compact = matchMedia("(max-width: 700px)").matches, NUM = [1, 2, 3, 7, 6, 5, 4, 8];   // sul telefono i punti sono numerati: Mondello, Isola, Magaggiari, Ciammarita, Salinelle, Stagnone, Puzziteddu, Menfi
   let svg = '<svg viewBox="' + (compact ? "235 0 945 680" : "0 0 " + W + " " + H) + '" role="img" aria-label="Sicilia occidentale con gli otto spot"><path fill="var(--land)" d="' + path(big) + '"/>';
   svg += '<g id="links" fill="none" stroke="var(--edge)" stroke-width="1.5"></g>';
   // I segni: per Magaggiari, Isola e Mondello tre colonne sopra i punti, nello stesso ordine; Salinelle sopra il suo punto; Stagnone e Puzziteddu a sinistra del punto, sul mare.
@@ -402,7 +402,7 @@ function render() {
     const row = (sea, txt, deg, n, red, per) => '<span class="crow">' + icon(sea, sea ? "var(--surf)" : "var(--wing)") + '<span style="color:' + (n ? (sea ? "var(--surf)" : "var(--wing)") : "inherit") + '">' + txt + "</span>" + (arrow(deg, "currentColor", 15) || "<span></span>") + '<span class="per">' + (per == null ? "" : Math.round(per) + " s") + "</span>" + stars(n, red) + "</span>";
     return '<button class="chip' + (i === v.sel ? " on" : "") + (LIVE[i] ? " wide" : "") + '" data-spot="' + i + '" style="' + b + '"><b>' + (compact ? '<i class="n"><b>' + NUM[i] + "</b></i>" : "") + esc(s.name) + "</b>" + row(false, j ? Math.round(j.kn) : "–", j?.deg, j?.ws ?? 0, j?.wr) + row(true, j?.wh != null ? n1(j.wh) : "–", j?.wdeg, j?.hs ?? 0, j?.hr, j?.wt) + liveRow(i) + "</button>"; };
   const mapEl = document.getElementById("map"), grid = document.getElementById("chipgrid"); mapEl.classList.toggle("compact", compact); grid.hidden = !compact;
-  grid.innerHTML = compact ? [6, 2, 1, 0, 5, 4, 3, 7].map(i => chipOf(SPOTS[i], i)).join("") : "";
+  grid.innerHTML = compact ? [0, 1, 2, 6, 5, 4, 3, 7].map(i => chipOf(SPOTS[i], i)).join("") : "";
   mapEl.innerHTML = svg + (compact ? mapLive(2, "left:50.5%;top:1%;transform:translateX(-50%)", false, NUM[2]) + mapLive(3, "left:1%;bottom:1%", true, NUM[3]) : SPOTS.map(chipOf).join(""));
   // Le linee: dal punto al bordo del suo riquadro, misurato dov'è davvero
   const mw = mapEl.clientWidth || 1, mh = mapEl.clientHeight || 1; let links = "";
