@@ -72,6 +72,10 @@ select { font: inherit; height: 36px; border-radius: 10px; background: var(--ov1
 .chip b { font: 600 13px/1.2 var(--body); }
 .crow { display: grid; grid-template-columns: 17px 30px 18px auto 1fr; align-items: center; font-weight: 600; font-variant-numeric: tabular-nums; }
 .crow .stars { justify-self: end; }
+.now-row { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; white-space: nowrap; border-top: 1px solid var(--line); margin-top: 2px; padding-top: 2px; }
+.now-row .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); flex: none; }
+.now-row.old { opacity: 0.55; } .now-row.old .dot { background: currentColor; }
+.now-row .t { margin-left: auto; font-weight: 400; opacity: 0.8; }
 .crow .per { opacity: 0.8; font-weight: 500; font-size: 12px; padding-left: 2px; }
 .ic { width: 16px; height: 16px; }
 
@@ -278,6 +282,20 @@ function cams() { const el = document.getElementById("cams"), on = !el.hidden, s
     ? '<div class="cam"><iframe title="Webcam in diretta di ' + esc(c.name) + '" src="' + c.frame + '" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe><b>' + esc(c.name) + "</b><span>" + esc(c.what) + '</span><a class="live" target="_blank" rel="noopener" href="' + c.url + '">Apri sul sito ↗</a></div>'
     : '<a class="cam" target="_blank" rel="noopener" href="' + c.url + '"><img alt="Anteprima della webcam di ' + esc(c.what) + '" src="https://cdn.skylinewebcams.com/' + c.id + ".jpg?h=" + stamp + '"><b>' + esc(c.name) + "</b><span>" + esc(c.what) + '</span><span class="live">Apri la diretta ↗</span></a>').join("")
     + '<p class="camnote">Mondello e Isola: anteprime di SkylineWebcams, aggiornate di rado; la diretta si apre sul loro sito. Puzziteddu è in diretta qui. Magaggiari non ha una webcam.</p>'; }
+// Vento misurato adesso. Magaggiari: il METAR dell'aeroporto di Punta Raisi (LICJ), ogni 30 minuti, da api.met.no. Puzziteddu: la stazione Windguru del Wind Resort.
+const LIVE = {};   // indice dello spot -> { kn, gust, deg, at: Date, src }
+const romeKey = d => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).format(d).replace(" ", "T");
+const metars = txt => txt.split("=").map(x => x.replace(/\s+/g, " ").trim()).map(x => { const t = x.match(/\b(\d{2})(\d{2})(\d{2})Z\b/), w = x.match(/\b(\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?KT\b/); if (!t || !w) return null;
+  const now = new Date(), d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), +t[1], +t[2], +t[3])); if (d - now > 864e5) d.setUTCMonth(d.getUTCMonth() - 1);
+  return { kn: +w[2], gust: w[3] ? +w[3] : null, deg: w[1] === "VRB" ? null : +w[1], at: d, src: "metar" }; }).filter(Boolean).sort((a, b) => a.at - b.at);
+function liveRow(i) { const m = LIVE[i]; if (!m) return ""; const age = (Date.now() - m.at) / 60000, hm = romeKey(m.at).slice(11);
+  return '<span class="now-row' + (age > 90 ? " old" : "") + '" title="' + (i === 2 ? "Vento misurato all'aeroporto di Punta Raisi (METAR LICJ)" : "Vento misurato dalla stazione Windguru di Puzziteddu") + '"><span class="dot"></span>ora ' + Math.round(m.kn) + " kn" + (m.gust ? " (" + Math.round(m.gust) + ")" : "") + (m.deg == null ? "" : arrow(m.deg, "currentColor", 13) + card(m.deg)) + '<span class="t">' + hm + "</span></span>"; }
+async function live() {
+  try { localStorage.removeItem("foilsurf-storico"); } catch (e) {}   // nessuno storico: se una versione precedente ne aveva salvato uno, lo toglie
+  try { const r = await fetch("https://api.met.no/weatherapi/tafmetar/1.0/metar.txt?icao=LICJ"); if (r.ok) { const all = metars(await r.text()); if (all.length) LIVE[2] = all[all.length - 1]; } } catch (e) {}
+  try { const r = await fetch("https://www.windguru.cz/int/iapi.php?q=station_data_current&id_station=2119"); if (r.ok) { const d = await r.json(); if (d && d.wind_avg != null) { LIVE[3] = { kn: d.wind_avg, gust: d.wind_max, deg: d.wind_direction, at: new Date(d.unixtime * 1000), src: "windguru" }; } } } catch (e) {}
+  if (S.fc) render();
+}
 const S = { fc: null, day: 0, sel: null, hr: null, loaded: null, slot: null };
 const todayRome = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
 
@@ -298,7 +316,7 @@ async function load() {
     S.fc = { days: days.slice(first), s: s.map(x => x.slice(first)) };
     S.day = Math.min(S.day, S.fc.days.length - 1); S.loaded = new Date(); er.hidden = true;
     st.textContent = "Aggiornato alle " + two(S.loaded.getHours()) + ":" + two(S.loaded.getMinutes());
-    render();
+    render(); live();
   } catch (e) {
     er.hidden = false; er.textContent = "Non riesco a caricare le previsioni da Open-Meteo (" + e.message + "). Controlla la connessione e premi Aggiorna.";
     st.textContent = S.loaded ? "Ultimi dati delle " + two(S.loaded.getHours()) + ":" + two(S.loaded.getMinutes()) : "Nessun dato";
@@ -344,7 +362,7 @@ function render() {
   svg += "</svg>";
   const chipOf = (s, i) => { const j = v.spots[i], b = compact ? "" : box[i];
     const row = (sea, txt, deg, n, red, per) => '<span class="crow">' + icon(sea, sea ? "var(--surf)" : "var(--wing)") + '<span style="color:' + (n ? (sea ? "var(--surf)" : "var(--wing)") : "inherit") + '">' + txt + "</span>" + (arrow(deg, "currentColor", 15) || "<span></span>") + '<span class="per">' + (per == null ? "" : Math.round(per) + " s") + "</span>" + stars(n, red) + "</span>";
-    return '<button class="chip' + (i === v.sel ? " on" : "") + '" data-spot="' + i + '" style="' + b + '"><b>' + (compact ? '<i class="n"><b>' + NUM[i] + "</b></i>" : "") + esc(s.name) + "</b>" + row(false, j ? Math.round(j.kn) : "–", j?.deg, j?.ws ?? 0, j?.wr) + row(true, j?.wh != null ? n1(j.wh) : "–", j?.wdeg, j?.hs ?? 0, j?.hr, j?.wt) + "</button>"; };
+    return '<button class="chip' + (i === v.sel ? " on" : "") + '" data-spot="' + i + '" style="' + b + '"><b>' + (compact ? '<i class="n"><b>' + NUM[i] + "</b></i>" : "") + esc(s.name) + "</b>" + row(false, j ? Math.round(j.kn) : "–", j?.deg, j?.ws ?? 0, j?.wr) + row(true, j?.wh != null ? n1(j.wh) : "–", j?.wdeg, j?.hs ?? 0, j?.hr, j?.wt) + liveRow(i) + "</button>"; };
   const mapEl = document.getElementById("map"), grid = document.getElementById("chipgrid"); mapEl.classList.toggle("compact", compact); grid.hidden = !compact;
   grid.innerHTML = compact ? [2, 1, 0, 3].map(i => chipOf(SPOTS[i], i)).join("") : "";
   mapEl.innerHTML = svg + (compact ? "" : SPOTS.map(chipOf).join(""));
@@ -412,7 +430,7 @@ document.getElementById("theme").addEventListener("click", () => theme(light() ?
 { let t = "dark"; try { t = localStorage.getItem("foilsurf-theme") || "dark"; } catch (e) {} theme(t); }
 document.getElementById("camsbtn").addEventListener("click", () => { const el = document.getElementById("cams"); el.hidden = !el.hidden; cams(); });
 addEventListener("resize", render);
-load(); setInterval(load, 30 * 60 * 1000);
+load(); setInterval(load, 30 * 60 * 1000); setInterval(live, 10 * 60 * 1000);
 </script>
 </body>
 </html>
