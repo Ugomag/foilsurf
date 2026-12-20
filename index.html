@@ -22,7 +22,7 @@
   --display: "Space Grotesk", "Avenir Next", system-ui, sans-serif;
   --body: "Inter", -apple-system, "Helvetica Neue", system-ui, sans-serif;
   /* La pagina sta in una finestra: la mappa prende l'altezza che resta, poi crescono le colonne delle ore. */
-  --maph: clamp(270px, calc(100vh - 350px), min(420px, 27vw));
+  --maph: clamp(270px, calc(100vh - 350px), min(420px, 25vw, calc((min(1280px, 94vw) - 460px) / 2.26)));
   --cell: clamp(62px, calc((100vh - 770px) / 2 + 62px), 96px);
 }
 /* Modalità chiara: scelta con il tasto in alto e ricordata */
@@ -58,14 +58,14 @@ h1 span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pa
 select { font: inherit; height: 36px; border-radius: 10px; background: var(--ov1); color: var(--ink); border: 0; padding: 0 8px; }
 
 .top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: stretch; }
-@media (max-width: 1000px) { .top { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1100px) { .top { grid-template-columns: minmax(0, 1fr); } }
 .panel { background: var(--plate); border-radius: 18px; }
 
 /* Mappa */
 .mapbox { overflow-x: auto; border-radius: 18px; }
-.map { position: relative; height: var(--maph); aspect-ratio: 1190 / 620; background: var(--sea); border-radius: 18px; overflow: hidden; }
+.map { position: relative; height: var(--maph); aspect-ratio: 1400 / 620; background: var(--sea); border-radius: 18px; overflow: hidden; }
 .map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.chip { position: absolute; width: 152px; padding: 4px 9px; border-radius: 10px; font-size: 13px; line-height: 1.2; background: var(--chip); color: var(--chip-ink); border: 2px solid var(--chip-line); text-align: left; display: grid; gap: 1px; }
+.chip { position: absolute; width: 152px; padding: 3px 9px; border-radius: 10px; font-size: 13px; line-height: 1.2; background: var(--chip); color: var(--chip-ink); border: 2px solid var(--chip-line); text-align: left; display: grid; gap: 1px; }
 .chip:hover { border-color: var(--ov4); }
 .chip.on { background: var(--chip-on); border-color: var(--glyph); color: #FFFFFF; --live: #3DDC68; --wing: #4BF0B8; --surf: #7CD4FF; --star: #FFD60A; --red: #FF5A4D; }
 :root[data-theme="light"] .chip.on { border-color: var(--sun); }
@@ -83,13 +83,13 @@ select { font: inherit; height: 36px; border-radius: 10px; background: var(--ov1
 .ic { width: 16px; height: 16px; }
 
 /* Settimana */
-.week { padding: 8px 12px; overflow: auto; height: var(--maph); }
-@media (max-width: 1000px) { .week { height: auto; } }
-table { border-collapse: collapse; width: 100%; height: 100%; font-size: 14px; line-height: 1.2; font-variant-numeric: tabular-nums; }
-th, td { text-align: center; padding: 1px 4px; white-space: nowrap; }
+.week { padding: 8px 10px; overflow: auto; height: var(--maph); }
+@media (max-width: 1100px) { .week { height: auto; } }
+table { border-collapse: collapse; width: 100%; height: 100%; font-size: 13px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+th, td { text-align: center; padding: 1px 2px; white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; color: var(--gray); font-weight: 400; padding-left: 0; }
 td + td, th + th { border-left: 1px solid var(--line); }
-.daybtn { width: 100%; padding: 3px 2px; border-radius: 8px; font-weight: 600; }
+.daybtn { width: 100%; padding: 3px 0; font-size: 13px; border-radius: 8px; font-weight: 600; }
 .daybtn:hover { background: var(--ov1); }
 .daybtn.on { background: var(--ov3); }
 tr.sep td { border-top: 1px solid var(--line); }
@@ -98,12 +98,18 @@ td.num { font-weight: 600; font-size: 15px; }
 .stars { letter-spacing: 1px; font-size: 12px; }
 .stars i { font-style: normal; opacity: 0.18; }
 td.col-on { background: var(--ov0); }
-.conf { font-size: 12px; color: var(--muted); }
+.conf { font-size: 11px; color: var(--muted); }
 
 .cams { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-content: start; padding: 12px; }
 .cam { display: grid; gap: 6px; color: var(--chip-ink); border: 1px solid var(--chip-line); text-decoration: none; border-radius: 12px; background: var(--chip); padding: 8px; }
 .cam:hover { outline: 2px solid var(--ov4); }
-.cam img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--ov1); display: block; }
+.cam { justify-items: center; text-align: center; padding: 14px 8px; }
+.cam .camic { position: relative; width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; color: var(--navy); background: linear-gradient(145deg, #FFE45C, #FFC400); box-shadow: 0 6px 16px #0000003D; transition: transform .15s; }
+.camic svg { width: 44px; height: 44px; --chip: #FFD60A; }
+.camic i { position: absolute; top: -4px; right: -4px; width: 14px; height: 14px; border-radius: 50%; background: var(--live); border: 3px solid var(--chip); }
+.cam:hover .camic { transform: scale(1.06); }
+@media (prefers-reduced-motion: no-preference) { .camic i { animation: camlive 1.8s ease-in-out infinite; } }
+@keyframes camlive { 50% { opacity: 0.35; } }
 .cam iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; display: block; }
 .cam a.live { text-decoration: none; }
 .cam b { font-weight: 600; }
@@ -142,7 +148,7 @@ input[type=range].idle { opacity: 0.45; }
 .chip .n { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: currentColor; font: 700 12px/1 var(--body); margin-right: 6px; vertical-align: 1px; }
 .lab .s { display: none; }
 /* iPad in verticale e finestre strette: una colonna, la mappa a tutta larghezza */
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .mapbox { overflow: visible; }
   .map { height: auto; width: 100%; }
   .cams { height: auto; }
@@ -156,7 +162,7 @@ input[type=range].idle { opacity: 0.45; }
   #theme { margin-left: 0; }
   .agenda { order: 5; width: 100%; }
   .agenda .btn.go { margin-left: auto; }
-  .map.compact { aspect-ratio: 970 / 620; }
+  .map.compact { aspect-ratio: 945 / 620; }
   .week { padding: 8px; }
   table { font-size: 11.5px; }
   th, td { padding: 3px 0; }
@@ -226,14 +232,15 @@ const SPOTS = [
   { name: "Puzziteddu", lat: 37.555, lon: 12.69, x: 0.245, y: 0.952 },
   { name: "Stagnone", lat: 37.875, lon: 12.455 },
   { name: "Salinelle", lat: 38.035, lon: 13.94 },
+  { name: "Ciammarita", lat: 38.09, lon: 13.02 },
 ];
 const WIND = ["italia_meteo_arpae_icon_2i", "icon_eu", "ecmwf_ifs025", "meteofrance_seamless", "gfs_seamless"], WAVE = ["meteofrance_wave", "ecmwf_wam025", "ewam"];
-const W = 1190, H = 620;
-const COAST = [[14.387, 38.03], [14.26, 38.01], [14.15, 38.02], [14.02, 38.04], [13.88, 38.0], [13.7, 37.98], [13.6, 38.03], [13.54, 38.11], [13.5, 38.08], [13.42, 38.1], [13.37, 38.13], [13.36, 38.19], [13.33, 38.2], [13.31, 38.225], [13.27, 38.2], [13.25, 38.2], [13.15, 38.17], [13.1, 38.19], [13.08, 38.15], [13.04, 38.07], [13.0, 38.05], [12.92, 38.03], [12.88, 38.03], [12.82, 38.07], [12.78, 38.12], [12.735, 38.18], [12.67, 38.11], [12.6, 38.06], [12.5, 38.02], [12.43, 37.8], [12.47, 37.7], [12.59, 37.65], [12.66, 37.565], [12.72, 37.57], [12.83, 37.58], [12.92, 37.57], [13.08, 37.5], [13.16, 37.46], [14.387, 37.46]];
-// La mappa: da ovest di Trapani fino oltre Cefalù (lon 12,0–14,38, lat 38,62–37,42), per tenere dentro lo Stagnone a ovest e Salinelle a est.
-const big = (lon, lat) => [(lon - 12.0) * 500, (38.62 - lat) * 516.7];
+const W = 1400, H = 620;
+const COAST = [[14.6, 38.07], [14.26, 38.01], [14.15, 38.02], [14.02, 38.04], [13.88, 38.0], [13.7, 37.98], [13.6, 38.03], [13.54, 38.11], [13.5, 38.08], [13.42, 38.1], [13.37, 38.13], [13.36, 38.19], [13.33, 38.2], [13.31, 38.225], [13.27, 38.2], [13.25, 38.2], [13.15, 38.17], [13.1, 38.19], [13.08, 38.15], [13.04, 38.07], [13.0, 38.05], [12.92, 38.03], [12.88, 38.03], [12.82, 38.07], [12.78, 38.12], [12.735, 38.18], [12.67, 38.11], [12.6, 38.06], [12.5, 38.02], [12.43, 37.8], [12.47, 37.7], [12.59, 37.65], [12.66, 37.565], [12.72, 37.57], [12.83, 37.58], [12.92, 37.57], [13.08, 37.5], [13.16, 37.46], [14.6, 37.46]];
+// La mappa: dal mare a ovest di Trapani fino oltre Cefalù (lon 11,65–14,45, lat 38,62–37,42). Il mare largo a ovest fa posto al riquadro dello Stagnone.
+const big = (lon, lat) => [(lon - 11.65) * 500, (38.62 - lat) * 516.7];
 const path = f => "M" + COAST.map(p => f(p[0], p[1]).map(n => n.toFixed(1)).join(" ")).join("L") + "Z";
-const DOT = [[13.348, 38.235], [13.238, 38.229], [13.074, 38.216], [12.663, 37.555], [12.425, 37.87], [13.938, 38.04]];   // i punti degli spot, un poco al largo
+const DOT = [[13.348, 38.235], [13.238, 38.229], [13.074, 38.216], [12.663, 37.555], [12.425, 37.87], [13.938, 38.04], [13.02, 38.075]];   // i punti degli spot, un poco al largo
 const n1 = v => v.toFixed(1).replace(".", ","), two = n => String(n).padStart(2, "0");
 const card = d => ["N", "NE", "E", "SE", "S", "SO", "O", "NO"][Math.round(d / 45) % 8];
 const median = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
@@ -279,15 +286,14 @@ const topOf = js => js.reduce((b, j, i) => (rank(j) > rank(js[b]) ? i : b), 0);
 const CAMS = [
   { name: "Mondello", what: "Spiaggia di Mondello", id: "_571", url: "https://www.skylinewebcams.com/it/webcam/italia/sicilia/palermo/spiaggia-mondello.html" },
   { name: "Isola", what: "Isola delle Femmine", id: "_826", url: "https://www.skylinewebcams.com/it/webcam/italia/sicilia/palermo/isola-delle-femmine.html" },
-  { name: "Puzziteddu", what: "Wind Resort, in diretta", frame: "https://camsecure.uk/httpswebcam/windresort/windresort.html", url: "https://www.windresort.it/live-cam" },
+  { name: "Puzziteddu", what: "Wind Resort", url: "https://www.windresort.it/live-cam" },
 ];
 function cams() { const el = document.getElementById("cams"), on = !el.hidden, stamp = Math.floor(Date.now() / 3600000);
   document.getElementById("week").hidden = on; document.getElementById("camsbtn").setAttribute("aria-pressed", on); document.getElementById("camsbtn").textContent = on ? "Settimana" : "Webcam";
   if (!on) { el.innerHTML = ""; return; }   // chiuso il pannello, si ferma anche il video
-  el.innerHTML = CAMS.map(c => c.frame
-    ? '<div class="cam"><iframe title="Webcam in diretta di ' + esc(c.name) + '" src="' + c.frame + '" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe><b>' + esc(c.name) + "</b><span>" + esc(c.what) + '</span><a class="live" target="_blank" rel="noopener" href="' + c.url + '">Apri sul sito ↗</a></div>'
-    : '<a class="cam" target="_blank" rel="noopener" href="' + c.url + '"><img alt="Anteprima della webcam di ' + esc(c.what) + '" src="https://cdn.skylinewebcams.com/' + c.id + ".jpg?h=" + stamp + '"><b>' + esc(c.name) + "</b><span>" + esc(c.what) + '</span><span class="live">Apri la diretta ↗</span></a>').join("")
-    + '<p class="camnote">Mondello e Isola: anteprime di SkylineWebcams, aggiornate di rado; la diretta si apre sul loro sito. Puzziteddu è in diretta qui. Magaggiari non ha una webcam.</p>'; }
+  const camIcon = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="18" width="36" height="28" rx="8" fill="currentColor"/><path d="M42 28l14-8v24l-14-8z" fill="currentColor"/><circle cx="24" cy="32" r="8" fill="var(--chip)"/><circle cx="24" cy="32" r="4" fill="currentColor"/></svg>';
+  el.innerHTML = CAMS.map(c => '<a class="cam" target="_blank" rel="noopener" href="' + c.url + '"><span class="camic">' + camIcon + '<i></i></span><b>' + esc(c.name) + "</b><span>" + esc(c.what) + '</span><span class="live">Apri la webcam ↗</span></a>').join("")
+    + '<p class="camnote">Ogni icona apre la webcam in diretta sul sito di chi la gestisce. Gli altri spot non hanno una webcam.</p>'; }
 // Vento misurato adesso. Magaggiari: il METAR dell'aeroporto di Punta Raisi (LICJ), ogni 30 minuti, da api.met.no. Puzziteddu: la stazione Windguru del Wind Resort.
 const LIVE = {};   // indice dello spot -> { kn, gust, deg, at: Date, src }
 const romeKey = d => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).format(d).replace(" ", "T");
@@ -358,12 +364,13 @@ function render() {
   // Mappa
   const pos = i => big(...DOT[i]), midX = pos(1)[0];
   // I riquadri, ognuno vicino al suo spot: Magaggiari e Mondello in alto ai lati dei segni, Isola sotto il suo punto, Stagnone a sinistra al centro, Puzziteddu in basso, Salinelle a destra.
-  const box = ["left:61.8%;top:1.3%", "left:42%;top:42%", "right:59.7%;top:1.3%", "left:33.6%;bottom:1.5%", "left:0.7%;bottom:41.6%", "right:0.8%;top:54.8%"];
-  const compact = matchMedia("(max-width: 700px)").matches, NUM = [3, 2, 1, 6, 5, 4];   // sul telefono: i punti numerati da ovest a est lungo la costa nord, poi Stagnone e Puzziteddu
-  let svg = '<svg viewBox="' + (compact ? "60 0 970 " : "0 0 " + W + " ") + H + '" role="img" aria-label="Sicilia occidentale con i sei spot"><path fill="var(--land)" d="' + path(big) + '"/>';
+  const box = ["left:65%;top:1.3%", "left:55.5%;top:39.5%", "right:53.2%;top:1.3%", "left:41.1%;bottom:1.5%", "left:0.6%;top:32.3%", "right:0.6%;top:61.5%", "left:31.2%;top:48.5%"];
+  const compact = matchMedia("(max-width: 700px)").matches, NUM = [4, 3, 2, 7, 6, 5, 1];   // sul telefono: i punti numerati da ovest a est lungo la costa nord, poi Stagnone e Puzziteddu
+  let svg = '<svg viewBox="' + (compact ? "235 0 945 " : "0 0 " + W + " ") + H + '" role="img" aria-label="Sicilia occidentale con i sette spot"><path fill="var(--land)" d="' + path(big) + '"/>';
   svg += '<g id="links" fill="none" stroke="var(--edge)" stroke-width="1.5"></g>';
   // I segni: per Magaggiari, Isola e Mondello tre colonne sopra i punti, nello stesso ordine; Salinelle sopra il suo punto; Stagnone e Puzziteddu a sinistra del punto, sul mare.
-  SPOTS.forEach((_, i) => { const j = v.spots[i], [x, y] = pos(i), north = i < 3 || i === 5, gx = i < 3 ? midX + [72, 0, -72][i] : i === 5 ? x : x - 56, gy = north ? y - 56 : i === 4 ? y + 30 : y - 20, wx = north ? gx : gx - 62, wy = north ? y - 124 : gy;
+  // Ciammarita: nel golfo di Castellammare, a sinistra del punto, il vento sopra l'onda.
+  SPOTS.forEach((_, i) => { const j = v.spots[i], [x, y] = pos(i), north = i < 3 || i === 5, gx = i < 3 ? midX + [72, 0, -72][i] : i === 5 ? x : i === 6 ? x - 48 : x - 56, gy = north ? y - 56 : i === 4 ? y + 30 : i === 6 ? y - 30 : y - 20, wx = north ? gx : i === 6 ? gx - 8 : gx - 62, wy = north ? y - 124 : i === 6 ? gy - 48 : gy;
     if (j?.wdeg != null && j.wh != null) { const a = j.wdeg * Math.PI / 180;   // il periodo dietro le creste, dalla parte opposta alla punta
       svg += '<g transform="translate(' + gx.toFixed(1) + " " + gy.toFixed(1) + ') scale(0.85)">' + crestG(j.wdeg, Math.max(1, j.hs), j.hr ? "var(--red)" : SEAC(j.wh)) + "</g>" + (j.wt == null ? "" : '<text x="' + (gx + 33 * Math.sin(a)).toFixed(1) + '" y="' + Math.min(H - 8, Math.max(20, gy - 33 * Math.cos(a) + 7)).toFixed(1) + '" text-anchor="middle" font-size="20" font-weight="600" fill="var(--glyph)">' + Math.round(j.wt) + " s</text>"); }
     if (j?.deg != null) svg += '<g transform="translate(' + wx.toFixed(1) + " " + wy.toFixed(1) + ') scale(0.85)">' + gustG(j.deg, Math.max(1, j.ws), j.wr ? "var(--red)" : WINDC(j.kn)) + "</g>";
@@ -375,7 +382,7 @@ function render() {
     const row = (sea, txt, deg, n, red, per) => '<span class="crow">' + icon(sea, sea ? "var(--surf)" : "var(--wing)") + '<span style="color:' + (n ? (sea ? "var(--surf)" : "var(--wing)") : "inherit") + '">' + txt + "</span>" + (arrow(deg, "currentColor", 15) || "<span></span>") + '<span class="per">' + (per == null ? "" : Math.round(per) + " s") + "</span>" + stars(n, red) + "</span>";
     return '<button class="chip' + (i === v.sel ? " on" : "") + (LIVE[i] ? " wide" : "") + '" data-spot="' + i + '" style="' + b + '"><b>' + (compact ? '<i class="n"><b>' + NUM[i] + "</b></i>" : "") + esc(s.name) + "</b>" + row(false, j ? Math.round(j.kn) : "–", j?.deg, j?.ws ?? 0, j?.wr) + row(true, j?.wh != null ? n1(j.wh) : "–", j?.wdeg, j?.hs ?? 0, j?.hr, j?.wt) + liveRow(i) + "</button>"; };
   const mapEl = document.getElementById("map"), grid = document.getElementById("chipgrid"); mapEl.classList.toggle("compact", compact); grid.hidden = !compact;
-  grid.innerHTML = compact ? [2, 1, 0, 5, 4, 3].map(i => chipOf(SPOTS[i], i)).join("") : "";
+  grid.innerHTML = compact ? [6, 2, 1, 0, 5, 4, 3].map(i => chipOf(SPOTS[i], i)).join("") : "";
   mapEl.innerHTML = svg + (compact ? "" : SPOTS.map(chipOf).join(""));
   // Le linee: dal punto al bordo del suo riquadro, misurato dov'è davvero
   const mw = mapEl.clientWidth || 1, mh = mapEl.clientHeight || 1; let links = "";
