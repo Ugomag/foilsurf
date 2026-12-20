@@ -18,11 +18,11 @@
   --deep: #0B2A5C; --plate: #17376B; --sea: #17376B; --land: #2C63B5; --chip: #04112B; --chip-ink: #FFFFFF; --chip-line: transparent; --chip-on: #1B4FB0;
   --ink: #FFFFFF; --gray: #D3DBEA; --muted: #A3B2CF; --line: #FFFFFF24; --edge: #8FA6CC; --glyph: #FFFFFF; --nodot: #A9B8D3; --dotink: #04112B;
   --logo: #FFD60A; --accent: #FFD60A; --star: #FFD60A; --red: #FF5A4D; --wing: #4BF0B8; --surf: #7CD4FF; --errbg: #5C1B1B;
-  --ov0: #FFFFFF14; --ov1: #FFFFFF1F; --ov2: #FFFFFF33; --ov3: #FFFFFF4D; --ov4: #FFFFFF66;
+  --live: #3DDC68; --ov0: #FFFFFF14; --ov1: #FFFFFF1F; --ov2: #FFFFFF33; --ov3: #FFFFFF4D; --ov4: #FFFFFF66;
   --display: "Space Grotesk", "Avenir Next", system-ui, sans-serif;
   --body: "Inter", -apple-system, "Helvetica Neue", system-ui, sans-serif;
   /* La pagina sta in una finestra: la mappa prende l'altezza che resta, poi crescono le colonne delle ore. */
-  --maph: clamp(250px, calc(100vh - 350px), min(420px, 34vw));
+  --maph: clamp(270px, calc(100vh - 350px), min(420px, 27vw));
   --cell: clamp(62px, calc((100vh - 770px) / 2 + 62px), 96px);
 }
 /* Modalità chiara: scelta con il tasto in alto e ricordata */
@@ -31,7 +31,7 @@
   --deep: #EDF2F9; --plate: #FFFFFF; --sea: #D3E4F6; --land: #9DBBE2; --chip: #FFFFFF; --chip-ink: #0B2A5C; --chip-line: #B9C9DF; --chip-on: #0B2A5C;
   --ink: #0B2A5C; --gray: #3D5275; --muted: #5F7292; --line: #0B2A5C24; --edge: #5E769C; --glyph: #0B2A5C; --nodot: #8695AE; --dotink: #FFFFFF;
   --logo: #0B2A5C; --accent: #B07800; --star: #E0A200; --red: #D8342A; --wing: #0A8F66; --surf: #1670C4; --errbg: #FCE1DE;
-  --ov0: #0B2A5C0D; --ov1: #0B2A5C14; --ov2: #0B2A5C24; --ov3: #0B2A5C33; --ov4: #0B2A5C59;
+  --live: #17963F; --ov0: #0B2A5C0D; --ov1: #0B2A5C14; --ov2: #0B2A5C24; --ov3: #0B2A5C33; --ov4: #0B2A5C59;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -58,22 +58,25 @@ h1 span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pa
 select { font: inherit; height: 36px; border-radius: 10px; background: var(--ov1); color: var(--ink); border: 0; padding: 0 8px; }
 
 .top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: stretch; }
-@media (max-width: 900px) { .top { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1000px) { .top { grid-template-columns: minmax(0, 1fr); } }
 .panel { background: var(--plate); border-radius: 18px; }
 
 /* Mappa */
 .mapbox { overflow-x: auto; border-radius: 18px; }
-.map { position: relative; height: var(--maph); aspect-ratio: 1000 / 620; background: var(--sea); border-radius: 18px; overflow: hidden; }
+.map { position: relative; height: var(--maph); aspect-ratio: 1190 / 620; background: var(--sea); border-radius: 18px; overflow: hidden; }
 .map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.chip { position: absolute; width: 152px; padding: 5px 9px; border-radius: 10px; font-size: 13px; line-height: 1.25; background: var(--chip); color: var(--chip-ink); border: 2px solid var(--chip-line); text-align: left; display: grid; gap: 2px; }
+.chip { position: absolute; width: 152px; padding: 4px 9px; border-radius: 10px; font-size: 13px; line-height: 1.2; background: var(--chip); color: var(--chip-ink); border: 2px solid var(--chip-line); text-align: left; display: grid; gap: 1px; }
 .chip:hover { border-color: var(--ov4); }
-.chip.on { background: var(--chip-on); border-color: var(--glyph); color: #FFFFFF; --wing: #4BF0B8; --surf: #7CD4FF; --star: #FFD60A; --red: #FF5A4D; }
+.chip.on { background: var(--chip-on); border-color: var(--glyph); color: #FFFFFF; --live: #3DDC68; --wing: #4BF0B8; --surf: #7CD4FF; --star: #FFD60A; --red: #FF5A4D; }
 :root[data-theme="light"] .chip.on { border-color: var(--sun); }
 .chip b { font: 600 13px/1.2 var(--body); }
 .crow { display: grid; grid-template-columns: 17px 30px 18px auto 1fr; align-items: center; font-weight: 600; font-variant-numeric: tabular-nums; }
 .crow .stars { justify-self: end; }
-.now-row { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; white-space: nowrap; border-top: 1px solid var(--line); margin-top: 2px; padding-top: 2px; }
-.now-row .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); flex: none; }
+.now-row { display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 15px; font-weight: 600; white-space: nowrap; border-top: 1px solid var(--line); padding-top: 1px; min-width: 0; overflow: hidden; }
+.now-row .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--live); flex: none; }
+.now-row .lv { color: var(--live); }
+.now-row.old .lv { color: inherit; }
+.map .chip.wide { width: 190px; }
 .now-row.old { opacity: 0.55; } .now-row.old .dot { background: currentColor; }
 .now-row .t { margin-left: auto; font-weight: 400; opacity: 0.8; }
 .crow .per { opacity: 0.8; font-weight: 500; font-size: 12px; padding-left: 2px; }
@@ -81,7 +84,7 @@ select { font: inherit; height: 36px; border-radius: 10px; background: var(--ov1
 
 /* Settimana */
 .week { padding: 8px 12px; overflow: auto; height: var(--maph); }
-@media (max-width: 900px) { .week { height: auto; } }
+@media (max-width: 1000px) { .week { height: auto; } }
 table { border-collapse: collapse; width: 100%; height: 100%; font-size: 14px; line-height: 1.2; font-variant-numeric: tabular-nums; }
 th, td { text-align: center; padding: 1px 4px; white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; color: var(--gray); font-weight: 400; padding-left: 0; }
@@ -131,14 +134,15 @@ input[type=range].idle { opacity: 0.45; }
 .cell { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; }
 .bar { width: 78%; border-radius: 4px; min-height: 4px; }
 .err { color: var(--ink); background: var(--errbg); border-radius: 12px; padding: 12px 16px; }
-.chipgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-.chipgrid .chip { position: static; width: auto; padding: 8px 10px; }
+.chipgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 8px; }
+.chipgrid .chip { position: static; width: auto; min-width: 0; padding: 8px 10px; }
+.chipgrid .now-row { font-size: 11px; gap: 3px; letter-spacing: -0.01em; }
 .chip .n > b { color: var(--chip); font: inherit; }
 .chip.on .n > b { color: var(--chip-on); }
 .chip .n { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: currentColor; font: 700 12px/1 var(--body); margin-right: 6px; vertical-align: 1px; }
 .lab .s { display: none; }
 /* iPad in verticale e finestre strette: una colonna, la mappa a tutta larghezza */
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .mapbox { overflow: visible; }
   .map { height: auto; width: 100%; }
   .cams { height: auto; }
@@ -152,7 +156,7 @@ input[type=range].idle { opacity: 0.45; }
   #theme { margin-left: 0; }
   .agenda { order: 5; width: 100%; }
   .agenda .btn.go { margin-left: auto; }
-  .map.compact { aspect-ratio: 700 / 620; }
+  .map.compact { aspect-ratio: 970 / 620; }
   .week { padding: 8px; }
   table { font-size: 11.5px; }
   th, td { padding: 3px 0; }
@@ -220,14 +224,16 @@ const SPOTS = [
   { name: "Isola", lat: 38.215, lon: 13.245, x: 0.497, y: 0.38 },
   { name: "Magaggiari", lat: 38.205, lon: 13.09, x: 0.425, y: 0.39 },
   { name: "Puzziteddu", lat: 37.555, lon: 12.69, x: 0.245, y: 0.952 },
+  { name: "Stagnone", lat: 37.875, lon: 12.455 },
+  { name: "Salinelle", lat: 38.035, lon: 13.94 },
 ];
 const WIND = ["italia_meteo_arpae_icon_2i", "icon_eu", "ecmwf_ifs025", "meteofrance_seamless", "gfs_seamless"], WAVE = ["meteofrance_wave", "ecmwf_wam025", "ewam"];
-const W = 1000, H = 620;
+const W = 1190, H = 620;
 const COAST = [[14.387, 38.03], [14.26, 38.01], [14.15, 38.02], [14.02, 38.04], [13.88, 38.0], [13.7, 37.98], [13.6, 38.03], [13.54, 38.11], [13.5, 38.08], [13.42, 38.1], [13.37, 38.13], [13.36, 38.19], [13.33, 38.2], [13.31, 38.225], [13.27, 38.2], [13.25, 38.2], [13.15, 38.17], [13.1, 38.19], [13.08, 38.15], [13.04, 38.07], [13.0, 38.05], [12.92, 38.03], [12.88, 38.03], [12.82, 38.07], [12.78, 38.12], [12.735, 38.18], [12.67, 38.11], [12.6, 38.06], [12.5, 38.02], [12.43, 37.8], [12.47, 37.7], [12.59, 37.65], [12.66, 37.565], [12.72, 37.57], [12.83, 37.58], [12.92, 37.57], [13.08, 37.5], [13.16, 37.46], [14.387, 37.46]];
-// La mappa: tutta la Sicilia occidentale, appena più stretta a est (lon 12,15–14,15, lat 38,62–37,42) per dare aria ai tre spot a nord, con Puzziteddu sulla costa sud.
-const big = (lon, lat) => [(lon - 12.15) * 500, (38.62 - lat) * 516.7];
+// La mappa: da ovest di Trapani fino oltre Cefalù (lon 12,0–14,38, lat 38,62–37,42), per tenere dentro lo Stagnone a ovest e Salinelle a est.
+const big = (lon, lat) => [(lon - 12.0) * 500, (38.62 - lat) * 516.7];
 const path = f => "M" + COAST.map(p => f(p[0], p[1]).map(n => n.toFixed(1)).join(" ")).join("L") + "Z";
-const DOT = [[13.348, 38.235], [13.238, 38.229], [13.074, 38.216], [12.663, 37.555]];   // i punti degli spot, un poco al largo
+const DOT = [[13.348, 38.235], [13.238, 38.229], [13.074, 38.216], [12.663, 37.555], [12.425, 37.87], [13.938, 38.04]];   // i punti degli spot, un poco al largo
 const n1 = v => v.toFixed(1).replace(".", ","), two = n => String(n).padStart(2, "0");
 const card = d => ["N", "NE", "E", "SE", "S", "SO", "O", "NO"][Math.round(d / 45) % 8];
 const median = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
@@ -288,12 +294,16 @@ const romeKey = d => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome",
 const metars = txt => txt.split("=").map(x => x.replace(/\s+/g, " ").trim()).map(x => { const t = x.match(/\b(\d{2})(\d{2})(\d{2})Z\b/), w = x.match(/\b(\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?KT\b/); if (!t || !w) return null;
   const now = new Date(), d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), +t[1], +t[2], +t[3])); if (d - now > 864e5) d.setUTCMonth(d.getUTCMonth() - 1);
   return { kn: +w[2], gust: w[3] ? +w[3] : null, deg: w[1] === "VRB" ? null : +w[1], at: d, src: "metar" }; }).filter(Boolean).sort((a, b) => a.at - b.at);
+// Da dove arriva il vento misurato di ogni spot. Stagnone: l'aeroporto di Trapani Birgi, oppure una delle stazioni Windguru sulla laguna quando sono accese e più fresche.
+const LIVE_SRC = { 2: { metar: "LICJ", note: "aeroporto di Punta Raisi (METAR LICJ)" }, 3: { wg: [2119], note: "stazione Windguru del Wind Resort" }, 4: { metar: "LICT", wg: [270, 5417, 1745], note: "aeroporto di Trapani Birgi (METAR LICT)" } };
 function liveRow(i) { const m = LIVE[i]; if (!m) return ""; const age = (Date.now() - m.at) / 60000, hm = romeKey(m.at).slice(11);
-  return '<span class="now-row' + (age > 90 ? " old" : "") + '" title="' + (i === 2 ? "Vento misurato all'aeroporto di Punta Raisi (METAR LICJ)" : "Vento misurato dalla stazione Windguru di Puzziteddu") + '"><span class="dot"></span>ora ' + Math.round(m.kn) + " kn" + (m.gust ? " (" + Math.round(m.gust) + ")" : "") + (m.deg == null ? "" : arrow(m.deg, "currentColor", 13) + card(m.deg)) + '<span class="t">' + hm + "</span></span>"; }
+  return '<span class="now-row' + (age > 90 ? " old" : "") + '" title="Vento misurato: ' + esc(m.note) + '"><span class="dot"></span><span class="lv">Live</span>' + Math.round(m.kn) + " kn" + (m.gust && Math.round(m.gust) > Math.round(m.kn) ? " (" + Math.round(m.gust) + ")" : "") + (m.deg == null ? "" : arrow(m.deg, "currentColor", 13) + card(m.deg)) + '<span class="t">' + hm + "</span></span>"; }
 async function live() {
   try { localStorage.removeItem("foilsurf-storico"); } catch (e) {}   // nessuno storico: se una versione precedente ne aveva salvato uno, lo toglie
-  try { const r = await fetch("https://api.met.no/weatherapi/tafmetar/1.0/metar.txt?icao=LICJ"); if (r.ok) { const all = metars(await r.text()); if (all.length) LIVE[2] = all[all.length - 1]; } } catch (e) {}
-  try { const r = await fetch("https://www.windguru.cz/int/iapi.php?q=station_data_current&id_station=2119"); if (r.ok) { const d = await r.json(); if (d && d.wind_avg != null) { LIVE[3] = { kn: d.wind_avg, gust: d.wind_max, deg: d.wind_direction, at: new Date(d.unixtime * 1000), src: "windguru" }; } } } catch (e) {}
+  await Promise.all(Object.entries(LIVE_SRC).map(async ([i, src]) => { const got = [];
+    if (src.metar) try { const r = await fetch("https://api.met.no/weatherapi/tafmetar/1.0/metar.txt?icao=" + src.metar); if (r.ok) { const all = metars(await r.text()); if (all.length) got.push({ ...all[all.length - 1], note: src.note }); } } catch (e) {}
+    for (const id of src.wg || []) try { const r = await fetch("https://www.windguru.cz/int/iapi.php?q=station_data_current&id_station=" + id); if (r.ok) { const d = await r.json(); if (d && d.wind_avg != null && d.unixtime) got.push({ kn: d.wind_avg, gust: d.wind_max, deg: d.wind_direction, at: new Date(d.unixtime * 1000), src: "windguru", note: src.metar ? "stazione Windguru sullo Stagnone" : src.note }); } } catch (e) {}
+    got.sort((a, b) => b.at - a.at); if (got.length) LIVE[i] = got[0]; }));
   if (S.fc) render();
 }
 const S = { fc: null, day: 0, sel: null, hr: null, loaded: null, slot: null };
@@ -347,12 +357,13 @@ function render() {
   if (!S.fc) return; const v = view();
   // Mappa
   const pos = i => big(...DOT[i]), midX = pos(1)[0];
-  const box = ["right:1.5%;top:5%", "right:1.5%;top:38%", "left:1.5%;top:45%", "left:35%;bottom:2%"];
-  const compact = matchMedia("(max-width: 700px)").matches, NUM = [3, 2, 1, 4];   // sul telefono: i punti numerati da ovest a est, poi la costa sud
-  let svg = '<svg viewBox="' + (compact ? "60 0 700 " : "0 0 " + W + " ") + H + '" role="img" aria-label="Sicilia occidentale con i quattro spot"><path fill="var(--land)" d="' + path(big) + '"/>';
+  // I riquadri, ognuno vicino al suo spot: Magaggiari e Mondello in alto ai lati dei segni, Isola sotto il suo punto, Stagnone a sinistra al centro, Puzziteddu in basso, Salinelle a destra.
+  const box = ["left:61.8%;top:1.3%", "left:42%;top:42%", "right:59.7%;top:1.3%", "left:33.6%;bottom:1.5%", "left:0.7%;bottom:41.6%", "right:0.8%;top:54.8%"];
+  const compact = matchMedia("(max-width: 700px)").matches, NUM = [3, 2, 1, 6, 5, 4];   // sul telefono: i punti numerati da ovest a est lungo la costa nord, poi Stagnone e Puzziteddu
+  let svg = '<svg viewBox="' + (compact ? "60 0 970 " : "0 0 " + W + " ") + H + '" role="img" aria-label="Sicilia occidentale con i sei spot"><path fill="var(--land)" d="' + path(big) + '"/>';
   svg += '<g id="links" fill="none" stroke="var(--edge)" stroke-width="1.5"></g>';
-  // I segni: a nord tre colonne sopra i punti, nello stesso ordine degli spot; a Puzziteddu a sinistra del punto. Un poco più piccoli, per non toccarsi.
-  SPOTS.forEach((_, i) => { const j = v.spots[i], [x, y] = pos(i), north = i < 3, gx = north ? midX + [72, 0, -72][i] : x - 56, gy = north ? y - 56 : y - 20, wx = north ? gx : gx - 62, wy = north ? y - 124 : gy;
+  // I segni: per Magaggiari, Isola e Mondello tre colonne sopra i punti, nello stesso ordine; Salinelle sopra il suo punto; Stagnone e Puzziteddu a sinistra del punto, sul mare.
+  SPOTS.forEach((_, i) => { const j = v.spots[i], [x, y] = pos(i), north = i < 3 || i === 5, gx = i < 3 ? midX + [72, 0, -72][i] : i === 5 ? x : x - 56, gy = north ? y - 56 : i === 4 ? y + 30 : y - 20, wx = north ? gx : gx - 62, wy = north ? y - 124 : gy;
     if (j?.wdeg != null && j.wh != null) { const a = j.wdeg * Math.PI / 180;   // il periodo dietro le creste, dalla parte opposta alla punta
       svg += '<g transform="translate(' + gx.toFixed(1) + " " + gy.toFixed(1) + ') scale(0.85)">' + crestG(j.wdeg, Math.max(1, j.hs), j.hr ? "var(--red)" : SEAC(j.wh)) + "</g>" + (j.wt == null ? "" : '<text x="' + (gx + 33 * Math.sin(a)).toFixed(1) + '" y="' + Math.min(H - 8, Math.max(20, gy - 33 * Math.cos(a) + 7)).toFixed(1) + '" text-anchor="middle" font-size="20" font-weight="600" fill="var(--glyph)">' + Math.round(j.wt) + " s</text>"); }
     if (j?.deg != null) svg += '<g transform="translate(' + wx.toFixed(1) + " " + wy.toFixed(1) + ') scale(0.85)">' + gustG(j.deg, Math.max(1, j.ws), j.wr ? "var(--red)" : WINDC(j.kn)) + "</g>";
@@ -362,14 +373,15 @@ function render() {
   svg += "</svg>";
   const chipOf = (s, i) => { const j = v.spots[i], b = compact ? "" : box[i];
     const row = (sea, txt, deg, n, red, per) => '<span class="crow">' + icon(sea, sea ? "var(--surf)" : "var(--wing)") + '<span style="color:' + (n ? (sea ? "var(--surf)" : "var(--wing)") : "inherit") + '">' + txt + "</span>" + (arrow(deg, "currentColor", 15) || "<span></span>") + '<span class="per">' + (per == null ? "" : Math.round(per) + " s") + "</span>" + stars(n, red) + "</span>";
-    return '<button class="chip' + (i === v.sel ? " on" : "") + '" data-spot="' + i + '" style="' + b + '"><b>' + (compact ? '<i class="n"><b>' + NUM[i] + "</b></i>" : "") + esc(s.name) + "</b>" + row(false, j ? Math.round(j.kn) : "–", j?.deg, j?.ws ?? 0, j?.wr) + row(true, j?.wh != null ? n1(j.wh) : "–", j?.wdeg, j?.hs ?? 0, j?.hr, j?.wt) + liveRow(i) + "</button>"; };
+    return '<button class="chip' + (i === v.sel ? " on" : "") + (LIVE[i] ? " wide" : "") + '" data-spot="' + i + '" style="' + b + '"><b>' + (compact ? '<i class="n"><b>' + NUM[i] + "</b></i>" : "") + esc(s.name) + "</b>" + row(false, j ? Math.round(j.kn) : "–", j?.deg, j?.ws ?? 0, j?.wr) + row(true, j?.wh != null ? n1(j.wh) : "–", j?.wdeg, j?.hs ?? 0, j?.hr, j?.wt) + liveRow(i) + "</button>"; };
   const mapEl = document.getElementById("map"), grid = document.getElementById("chipgrid"); mapEl.classList.toggle("compact", compact); grid.hidden = !compact;
-  grid.innerHTML = compact ? [2, 1, 0, 3].map(i => chipOf(SPOTS[i], i)).join("") : "";
+  grid.innerHTML = compact ? [2, 1, 0, 5, 4, 3].map(i => chipOf(SPOTS[i], i)).join("") : "";
   mapEl.innerHTML = svg + (compact ? "" : SPOTS.map(chipOf).join(""));
   // Le linee: dal punto al bordo del suo riquadro, misurato dov'è davvero
   const mw = mapEl.clientWidth || 1, mh = mapEl.clientHeight || 1; let links = "";
-  mapEl.querySelectorAll(".chip").forEach((el, i) => { const [x, y] = pos(i), l = el.offsetLeft / mw * W, r = (el.offsetLeft + el.offsetWidth) / mw * W, t = el.offsetTop / mh * H, c = (el.offsetTop + el.offsetHeight / 2) / mh * H;
-    const pts = i === 0 ? [[x, y], [l - 28, y], [l - 28, c], [l, c]] : i === 1 ? [[x, y], [x, Math.max(c, y + 24)], [l, Math.max(c, y + 24)]] : i === 2 ? [[r, t + 26], [x, y]] : [[x, y], [l, y]];
+  mapEl.querySelectorAll(".chip").forEach((el, i) => { const [x, y] = pos(i), l = el.offsetLeft / mw * W, r = (el.offsetLeft + el.offsetWidth) / mw * W, t = el.offsetTop / mh * H, b = (el.offsetTop + el.offsetHeight) / mh * H;
+    // Mondello gira sotto i suoi segni; gli altri vanno dritti al punto più vicino del riquadro
+    const pts = i === 0 ? [[x, y], [l + 28, y], [l + 28, b]] : [[x, y], [Math.min(r - 6, Math.max(l + 6, x)), Math.min(b, Math.max(t, y))]];
     links += '<polyline points="' + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ") + '"/>'; });
   mapEl.querySelector("#links").innerHTML = links;
 
