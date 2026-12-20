@@ -99,6 +99,13 @@ td.num { font-weight: 600; font-size: 15px; }
 .stars { letter-spacing: 1px; font-size: 12px; }
 .stars i { font-style: normal; opacity: 0.18; }
 td.col-on { background: var(--ov0); }
+td[data-day], th:has(.daybtn) { cursor: pointer; }
+.maplive { position: absolute; display: grid; gap: 0; padding: 2px 6px; border-radius: 8px; background: var(--chip); color: var(--chip-ink); border: 1.5px solid var(--chip-line); font-size: clamp(9.5px, 2.9vw, 12px); line-height: 1.25; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.maplive span { display: flex; align-items: center; gap: 3px; }
+.maplive .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--live); flex: none; }
+.maplive .lv { color: var(--live); }
+.maplive .t { font-weight: 400; opacity: 0.8; }
+.maplive.old { opacity: 0.6; } .maplive.old .dot { background: currentColor; } .maplive.old .lv { color: inherit; }
 .conf { font-size: 11px; color: var(--muted); }
 
 .cams { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-content: start; padding: 12px; }
@@ -144,9 +151,10 @@ input[type=range].idle { opacity: 0.45; }
 .chipgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 8px; }
 .chipgrid .chip { position: static; width: auto; min-width: 0; padding: 8px 10px; }
 .chipgrid .now-row { font-size: 11px; gap: 3px; letter-spacing: -0.01em; }
-.chip .n > b { color: var(--chip); font: inherit; }
+.chip .n > b, .maplive .n > b { color: var(--chip); font: inherit; }
 .chip.on .n > b { color: var(--chip-on); }
-.chip .n { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: currentColor; font: 700 12px/1 var(--body); margin-right: 6px; vertical-align: 1px; }
+.maplive .n { width: 14px !important; height: 14px !important; font-size: 10px !important; margin-right: 1px !important; flex: none; }
+  .chip .n, .maplive .n { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: currentColor; font: 700 12px/1 var(--body); margin-right: 6px; vertical-align: 1px; }
 .lab .s { display: none; }
 /* iPad in verticale e finestre strette: una colonna, la mappa a tutta larghezza */
 @media (max-width: 1100px) {
@@ -163,7 +171,7 @@ input[type=range].idle { opacity: 0.45; }
   #theme { margin-left: 0; }
   .agenda { order: 5; width: 100%; }
   .agenda .btn.go { margin-left: auto; }
-  .map.compact { aspect-ratio: 945 / 620; }
+  .map.compact { aspect-ratio: 945 / 680; }
   .week { padding: 8px; }
   table { font-size: 11.5px; }
   th, td { padding: 3px 0; }
@@ -238,7 +246,7 @@ const SPOTS = [
 ];
 const WIND = ["italia_meteo_arpae_icon_2i", "icon_eu", "ecmwf_ifs025", "meteofrance_seamless", "gfs_seamless"], WAVE = ["meteofrance_wave", "ecmwf_wam025", "ewam"];
 const W = 1400, H = 620;
-const COAST = [[14.6, 38.07], [14.26, 38.01], [14.15, 38.02], [14.02, 38.04], [13.88, 38.0], [13.7, 37.98], [13.6, 38.03], [13.54, 38.11], [13.5, 38.08], [13.42, 38.1], [13.37, 38.13], [13.36, 38.19], [13.33, 38.2], [13.31, 38.225], [13.27, 38.2], [13.25, 38.2], [13.15, 38.17], [13.1, 38.19], [13.08, 38.15], [13.04, 38.07], [13.0, 38.05], [12.92, 38.03], [12.88, 38.03], [12.82, 38.07], [12.78, 38.12], [12.735, 38.18], [12.67, 38.11], [12.6, 38.06], [12.5, 38.02], [12.43, 37.8], [12.47, 37.7], [12.59, 37.65], [12.66, 37.565], [12.72, 37.57], [12.83, 37.58], [12.92, 37.57], [13.08, 37.5], [13.16, 37.46], [14.6, 37.46]];
+const COAST = [[14.6, 38.07], [14.26, 38.01], [14.15, 38.02], [14.02, 38.04], [13.88, 38.0], [13.7, 37.98], [13.6, 38.03], [13.54, 38.11], [13.5, 38.08], [13.42, 38.1], [13.37, 38.13], [13.36, 38.19], [13.33, 38.2], [13.31, 38.225], [13.27, 38.2], [13.25, 38.2], [13.15, 38.17], [13.1, 38.19], [13.08, 38.15], [13.04, 38.07], [13.0, 38.05], [12.92, 38.03], [12.88, 38.03], [12.82, 38.07], [12.78, 38.12], [12.735, 38.18], [12.67, 38.11], [12.6, 38.06], [12.5, 38.02], [12.43, 37.8], [12.47, 37.7], [12.59, 37.65], [12.66, 37.565], [12.72, 37.57], [12.83, 37.58], [12.92, 37.57], [13.08, 37.5], [13.16, 37.46], [13.4, 37.33], [13.58, 37.28], [14.6, 37.0]];
 // La mappa: dal mare a ovest di Trapani fino oltre Cefalù (lon 11,65–14,45, lat 38,62–37,42). Il mare largo a ovest fa posto al riquadro dello Stagnone.
 const big = (lon, lat) => [(lon - 11.65) * 500, (38.62 - lat) * 516.7];
 const path = f => "M" + COAST.map(p => f(p[0], p[1]).map(n => n.toFixed(1)).join(" ")).join("L") + "Z";
@@ -306,6 +314,10 @@ const metars = txt => txt.split("=").map(x => x.replace(/\s+/g, " ").trim()).map
 const LIVE_SRC = { 2: { metar: "LICJ", note: "aeroporto di Punta Raisi (METAR LICJ)" }, 3: { wg: [2119], note: "stazione Windguru del Wind Resort" }, 4: { metar: "LICT", wg: [270, 5417, 1745], note: "aeroporto di Trapani Birgi (METAR LICT)" } };
 function liveRow(i) { const m = LIVE[i]; if (!m) return ""; const age = (Date.now() - m.at) / 60000, hm = romeKey(m.at).slice(11);
   return '<span class="now-row' + (age > 90 ? " old" : "") + '" title="Vento misurato: ' + esc(m.note) + '"><span class="dot"></span><span class="lv">Live</span>' + Math.round(m.kn) + " kn" + (m.gust && Math.round(m.gust) > Math.round(m.kn) ? " (" + Math.round(m.gust) + ")" : "") + (m.deg == null ? "" : arrow(m.deg, "currentColor", 13) + card(m.deg)) + '<span class="t">' + hm + "</span></span>"; }
+// Sul telefono i riquadri stanno sotto la mappa: le due misure live di Magaggiari e Puzziteddu compaiono anche sul mare, vicino al loro punto
+function mapLive(i, style, two, num) { const m = LIVE[i]; if (!m) return ""; const age = (Date.now() - m.at) / 60000, hm = romeKey(m.at).slice(11);
+  const head = '<i class="n"><b>' + num + '</b></i><span class="dot"></span><span class="lv">Live</span>', val = Math.round(m.kn) + " kn" + (m.gust && Math.round(m.gust) > Math.round(m.kn) ? " (" + Math.round(m.gust) + ")" : "") + (m.deg == null ? "" : arrow(m.deg, "currentColor", 12) + card(m.deg)), t = '<span class="t">' + hm + "</span>";
+  return '<button class="maplive' + (age > 90 ? " old" : "") + '" data-spot="' + i + '" style="' + style + '" aria-label="' + esc(SPOTS[i].name) + ', vento misurato">' + (two ? "<span>" + head + t + "</span><span>" + val + "</span>" : "<span>" + head + val + t + "</span>") + "</button>"; }
 async function live() {
   try { localStorage.removeItem("foilsurf-storico"); } catch (e) {}   // nessuno storico: se una versione precedente ne aveva salvato uno, lo toglie
   await Promise.all(Object.entries(LIVE_SRC).map(async ([i, src]) => { const got = [];
@@ -368,7 +380,7 @@ function render() {
   // I riquadri, ognuno vicino al suo spot: Magaggiari e Mondello in alto ai lati dei segni, Isola sotto il suo punto, Stagnone a sinistra al centro, Puzziteddu in basso, Salinelle a destra.
   const box = ["left:65%;top:1.3%", "left:55.5%;top:39.5%", "right:53.2%;top:1.3%", "left:0.6%;bottom:0.8%", "left:0.6%;top:30%", "right:0.6%;top:61.5%", "left:31.2%;top:48.5%", "left:50%;top:71%"];
   const compact = matchMedia("(max-width: 700px)").matches, NUM = [4, 3, 2, 7, 6, 5, 1, 8];   // sul telefono: i punti numerati da ovest a est lungo la costa nord, poi Stagnone e Puzziteddu
-  let svg = '<svg viewBox="' + (compact ? "235 0 945 " : "0 0 " + W + " ") + H + '" role="img" aria-label="Sicilia occidentale con gli otto spot"><path fill="var(--land)" d="' + path(big) + '"/>';
+  let svg = '<svg viewBox="' + (compact ? "235 0 945 680" : "0 0 " + W + " " + H) + '" role="img" aria-label="Sicilia occidentale con gli otto spot"><path fill="var(--land)" d="' + path(big) + '"/>';
   svg += '<g id="links" fill="none" stroke="var(--edge)" stroke-width="1.5"></g>';
   // I segni: per Magaggiari, Isola e Mondello tre colonne sopra i punti, nello stesso ordine; Salinelle sopra il suo punto; Stagnone e Puzziteddu a sinistra del punto, sul mare.
   // Dove stanno i segni di ogni spot: [onda x, onda y, vento x, vento y]. Sempre sul mare, vicino al punto e fuori dai riquadri.
@@ -391,7 +403,7 @@ function render() {
     return '<button class="chip' + (i === v.sel ? " on" : "") + (LIVE[i] ? " wide" : "") + '" data-spot="' + i + '" style="' + b + '"><b>' + (compact ? '<i class="n"><b>' + NUM[i] + "</b></i>" : "") + esc(s.name) + "</b>" + row(false, j ? Math.round(j.kn) : "–", j?.deg, j?.ws ?? 0, j?.wr) + row(true, j?.wh != null ? n1(j.wh) : "–", j?.wdeg, j?.hs ?? 0, j?.hr, j?.wt) + liveRow(i) + "</button>"; };
   const mapEl = document.getElementById("map"), grid = document.getElementById("chipgrid"); mapEl.classList.toggle("compact", compact); grid.hidden = !compact;
   grid.innerHTML = compact ? [6, 2, 1, 0, 5, 4, 3, 7].map(i => chipOf(SPOTS[i], i)).join("") : "";
-  mapEl.innerHTML = svg + (compact ? "" : SPOTS.map(chipOf).join(""));
+  mapEl.innerHTML = svg + (compact ? mapLive(2, "left:50.5%;top:1%;transform:translateX(-50%)", false, NUM[2]) + mapLive(3, "left:1%;bottom:1%", true, NUM[3]) : SPOTS.map(chipOf).join(""));
   // Le linee: dal punto al bordo del suo riquadro, misurato dov'è davvero
   const mw = mapEl.clientWidth || 1, mh = mapEl.clientHeight || 1; let links = "";
   mapEl.querySelectorAll(".chip").forEach((el, i) => { const [x, y] = pos(i), l = el.offsetLeft / mw * W, r = (el.offsetLeft + el.offsetWidth) / mw * W, t = el.offsetTop / mh * H, b = (el.offsetTop + el.offsetHeight) / mh * H;
@@ -401,7 +413,7 @@ function render() {
   mapEl.querySelector("#links").innerHTML = links;
 
   // Settimana
-  const c = (i, html, cls = "") => '<td class="' + cls + (i === S.day ? " col-on" : "") + '">' + html + "</td>", wk = v.week;
+  const c = (i, html, cls = "") => '<td data-day="' + i + '" class="' + cls + (i === S.day ? " col-on" : "") + '">' + html + "</td>", wk = v.week;
   const tr = (label, f, cls = "") => "<tr><td>" + label + "</td>" + wk.map((j, i) => c(i, j ? f(j) : "–", cls)).join("") + "</tr>";
   document.getElementById("week").innerHTML = "<table><tr><th>Migliore</th>" + v.days.map((d, i) => '<th><button class="daybtn' + (i === S.day ? " on" : "") + '" data-day="' + i + '">' + esc(d.label) + "</button></th>").join("") + "</tr>"
     + "<tr><td>" + icon(false, "var(--gray)") + " vento</td>" + v.days.map((d, i) => c(i, stars(d.b?.ws ?? 0, d.b?.wr))).join("") + "</tr>"
