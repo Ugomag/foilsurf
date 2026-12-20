@@ -76,7 +76,8 @@ select { font: inherit; height: 36px; border-radius: 10px; background: var(--ov1
 .now-row .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--live); flex: none; }
 .now-row .lv { color: var(--live); }
 .now-row.old .lv { color: inherit; }
-.map .chip.wide { width: 190px; }
+.map .chip.wide { width: 172px; }
+.map .now-row { font-size: 11.5px; gap: 3px; }
 .now-row.old { opacity: 0.55; } .now-row.old .dot { background: currentColor; }
 .now-row .t { margin-left: auto; font-weight: 400; opacity: 0.8; }
 .crow .per { opacity: 0.8; font-weight: 500; font-size: 12px; padding-left: 2px; }
@@ -233,6 +234,7 @@ const SPOTS = [
   { name: "Stagnone", lat: 37.875, lon: 12.455 },
   { name: "Salinelle", lat: 38.035, lon: 13.94 },
   { name: "Ciammarita", lat: 38.09, lon: 13.02 },
+  { name: "Menfi", lat: 37.565, lon: 12.905 },   // Porto Palo di Menfi: la cella del modello delle onde è la più vicina
 ];
 const WIND = ["italia_meteo_arpae_icon_2i", "icon_eu", "ecmwf_ifs025", "meteofrance_seamless", "gfs_seamless"], WAVE = ["meteofrance_wave", "ecmwf_wam025", "ewam"];
 const W = 1400, H = 620;
@@ -240,7 +242,7 @@ const COAST = [[14.6, 38.07], [14.26, 38.01], [14.15, 38.02], [14.02, 38.04], [1
 // La mappa: dal mare a ovest di Trapani fino oltre Cefalù (lon 11,65–14,45, lat 38,62–37,42). Il mare largo a ovest fa posto al riquadro dello Stagnone.
 const big = (lon, lat) => [(lon - 11.65) * 500, (38.62 - lat) * 516.7];
 const path = f => "M" + COAST.map(p => f(p[0], p[1]).map(n => n.toFixed(1)).join(" ")).join("L") + "Z";
-const DOT = [[13.348, 38.235], [13.238, 38.229], [13.074, 38.216], [12.663, 37.555], [12.425, 37.87], [13.938, 38.04], [13.02, 38.075]];   // i punti degli spot, un poco al largo
+const DOT = [[13.348, 38.235], [13.238, 38.229], [13.074, 38.216], [12.663, 37.555], [12.425, 37.87], [13.938, 38.04], [13.02, 38.075], [12.905, 37.555]];   // i punti degli spot, un poco al largo
 const n1 = v => v.toFixed(1).replace(".", ","), two = n => String(n).padStart(2, "0");
 const card = d => ["N", "NE", "E", "SE", "S", "SO", "O", "NO"][Math.round(d / 45) % 8];
 const median = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
@@ -364,13 +366,19 @@ function render() {
   // Mappa
   const pos = i => big(...DOT[i]), midX = pos(1)[0];
   // I riquadri, ognuno vicino al suo spot: Magaggiari e Mondello in alto ai lati dei segni, Isola sotto il suo punto, Stagnone a sinistra al centro, Puzziteddu in basso, Salinelle a destra.
-  const box = ["left:65%;top:1.3%", "left:55.5%;top:39.5%", "right:53.2%;top:1.3%", "left:41.1%;bottom:1.5%", "left:0.6%;top:32.3%", "right:0.6%;top:61.5%", "left:31.2%;top:48.5%"];
-  const compact = matchMedia("(max-width: 700px)").matches, NUM = [4, 3, 2, 7, 6, 5, 1];   // sul telefono: i punti numerati da ovest a est lungo la costa nord, poi Stagnone e Puzziteddu
-  let svg = '<svg viewBox="' + (compact ? "235 0 945 " : "0 0 " + W + " ") + H + '" role="img" aria-label="Sicilia occidentale con i sette spot"><path fill="var(--land)" d="' + path(big) + '"/>';
+  const box = ["left:65%;top:1.3%", "left:55.5%;top:39.5%", "right:53.2%;top:1.3%", "left:0.6%;bottom:0.8%", "left:0.6%;top:30%", "right:0.6%;top:61.5%", "left:31.2%;top:48.5%", "left:50%;top:71%"];
+  const compact = matchMedia("(max-width: 700px)").matches, NUM = [4, 3, 2, 7, 6, 5, 1, 8];   // sul telefono: i punti numerati da ovest a est lungo la costa nord, poi Stagnone e Puzziteddu
+  let svg = '<svg viewBox="' + (compact ? "235 0 945 " : "0 0 " + W + " ") + H + '" role="img" aria-label="Sicilia occidentale con gli otto spot"><path fill="var(--land)" d="' + path(big) + '"/>';
   svg += '<g id="links" fill="none" stroke="var(--edge)" stroke-width="1.5"></g>';
   // I segni: per Magaggiari, Isola e Mondello tre colonne sopra i punti, nello stesso ordine; Salinelle sopra il suo punto; Stagnone e Puzziteddu a sinistra del punto, sul mare.
-  // Ciammarita: nel golfo di Castellammare, a sinistra del punto, il vento sopra l'onda.
-  SPOTS.forEach((_, i) => { const j = v.spots[i], [x, y] = pos(i), north = i < 3 || i === 5, gx = i < 3 ? midX + [72, 0, -72][i] : i === 5 ? x : i === 6 ? x - 48 : x - 56, gy = north ? y - 56 : i === 4 ? y + 30 : i === 6 ? y - 30 : y - 20, wx = north ? gx : i === 6 ? gx - 8 : gx - 62, wy = north ? y - 124 : i === 6 ? gy - 48 : gy;
+  // Dove stanno i segni di ogni spot: [onda x, onda y, vento x, vento y]. Sempre sul mare, vicino al punto e fuori dai riquadri.
+  const signs = (i, x, y) => i < 3 ? [midX + [72, 0, -72][i], y - 56, midX + [72, 0, -72][i], y - 124]   // Mondello, Isola, Magaggiari: tre colonne sopra i punti
+    : i === 5 ? [x, y - 56, x, y - 124]            // Salinelle: sopra il punto
+    : i === 3 ? [x - 44, y - 34, x - 94, y - 34]   // Puzziteddu: a sinistra del punto, sopra la linea del riquadro
+    : i === 4 ? [x - 56, y + 9, x - 118, y + 9]    // Stagnone: a sinistra del punto
+    : i === 6 ? [x - 48, y - 30, x - 56, y - 78]   // Ciammarita: nel golfo, a sinistra del punto
+    : [x - 22, y + 26, x - 78, y + 26];            // Menfi: sotto la costa sud
+  SPOTS.forEach((_, i) => { const j = v.spots[i], [x, y] = pos(i), [gx, gy, wx, wy] = signs(i, x, y);
     if (j?.wdeg != null && j.wh != null) { const a = j.wdeg * Math.PI / 180;   // il periodo dietro le creste, dalla parte opposta alla punta
       svg += '<g transform="translate(' + gx.toFixed(1) + " " + gy.toFixed(1) + ') scale(0.85)">' + crestG(j.wdeg, Math.max(1, j.hs), j.hr ? "var(--red)" : SEAC(j.wh)) + "</g>" + (j.wt == null ? "" : '<text x="' + (gx + 33 * Math.sin(a)).toFixed(1) + '" y="' + Math.min(H - 8, Math.max(20, gy - 33 * Math.cos(a) + 7)).toFixed(1) + '" text-anchor="middle" font-size="20" font-weight="600" fill="var(--glyph)">' + Math.round(j.wt) + " s</text>"); }
     if (j?.deg != null) svg += '<g transform="translate(' + wx.toFixed(1) + " " + wy.toFixed(1) + ') scale(0.85)">' + gustG(j.deg, Math.max(1, j.ws), j.wr ? "var(--red)" : WINDC(j.kn)) + "</g>";
@@ -382,7 +390,7 @@ function render() {
     const row = (sea, txt, deg, n, red, per) => '<span class="crow">' + icon(sea, sea ? "var(--surf)" : "var(--wing)") + '<span style="color:' + (n ? (sea ? "var(--surf)" : "var(--wing)") : "inherit") + '">' + txt + "</span>" + (arrow(deg, "currentColor", 15) || "<span></span>") + '<span class="per">' + (per == null ? "" : Math.round(per) + " s") + "</span>" + stars(n, red) + "</span>";
     return '<button class="chip' + (i === v.sel ? " on" : "") + (LIVE[i] ? " wide" : "") + '" data-spot="' + i + '" style="' + b + '"><b>' + (compact ? '<i class="n"><b>' + NUM[i] + "</b></i>" : "") + esc(s.name) + "</b>" + row(false, j ? Math.round(j.kn) : "–", j?.deg, j?.ws ?? 0, j?.wr) + row(true, j?.wh != null ? n1(j.wh) : "–", j?.wdeg, j?.hs ?? 0, j?.hr, j?.wt) + liveRow(i) + "</button>"; };
   const mapEl = document.getElementById("map"), grid = document.getElementById("chipgrid"); mapEl.classList.toggle("compact", compact); grid.hidden = !compact;
-  grid.innerHTML = compact ? [6, 2, 1, 0, 5, 4, 3].map(i => chipOf(SPOTS[i], i)).join("") : "";
+  grid.innerHTML = compact ? [6, 2, 1, 0, 5, 4, 3, 7].map(i => chipOf(SPOTS[i], i)).join("") : "";
   mapEl.innerHTML = svg + (compact ? "" : SPOTS.map(chipOf).join(""));
   // Le linee: dal punto al bordo del suo riquadro, misurato dov'è davvero
   const mw = mapEl.clientWidth || 1, mh = mapEl.clientHeight || 1; let links = "";
