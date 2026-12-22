@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://foilsurfsicily.com/sitemap.xml

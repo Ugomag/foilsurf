@@ -1,0 +1,22 @@
+{
+ "name": "Foil Surf Sicily",
+ "short_name": "Foilsurf",
+ "description": "Foil Surf Sicily: previsioni di vento e onde, meteo e vento in tempo reale per wing foil, parawing e surf foil nella Sicilia occidentale. Mondello, Isola delle Femmine, Magaggiari, Ciammarita, Salinelle, Stagnone, Puzziteddu e Menfi.",
+ "lang": "it",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#0B2A5C",
+ "theme_color": "#0B2A5C",
+ "icons": [
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

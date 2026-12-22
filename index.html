@@ -4,8 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Foilsurf">
-<title>Foilsurf</title>
+<meta name="apple-mobile-web-app-title" content="Foil Surf Sicily">
+<title>Foil Surf Sicily – Previsioni vento e onde per wing foil e surf foil in Sicilia</title>
+<meta name="description" content="Foil Surf Sicily: previsioni di vento e onde, meteo e vento in tempo reale per wing foil, parawing e surf foil nella Sicilia occidentale. Mondello, Isola delle Femmine, Magaggiari, Ciammarita, Salinelle, Stagnone, Puzziteddu e Menfi.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://foilsurfsicily.com/">
+<meta name="application-name" content="Foil Surf Sicily">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Foil Surf Sicily">
+<meta property="og:title" content="Foil Surf Sicily – Previsioni vento e onde per wing foil e surf foil in Sicilia">
+<meta property="og:description" content="Foil Surf Sicily: previsioni di vento e onde, meteo e vento in tempo reale per wing foil, parawing e surf foil nella Sicilia occidentale. Mondello, Isola delle Femmine, Magaggiari, Ciammarita, Salinelle, Stagnone, Puzziteddu e Menfi.">
+<meta property="og:url" content="https://foilsurfsicily.com/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://foilsurfsicily.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Foil Surf Sicily: mappa della Sicilia occidentale con vento e onde degli spot">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Foil Surf Sicily – Previsioni vento e onde per wing foil e surf foil in Sicilia">
+<meta name="twitter:description" content="Foil Surf Sicily: previsioni di vento e onde, meteo e vento in tempo reale per wing foil, parawing e surf foil nella Sicilia occidentale. Mondello, Isola delle Femmine, Magaggiari, Ciammarita, Salinelle, Stagnone, Puzziteddu e Menfi.">
+<meta name="twitter:image" content="https://foilsurfsicily.com/og.png">
+<link rel="manifest" href="site.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://foilsurfsicily.com/#website", "url": "https://foilsurfsicily.com/", "name": "Foil Surf Sicily", "alternateName": ["Foilsurfsicily", "Foilsurf Sicily", "foilsurfsicily.com"], "inLanguage": "it", "description": "Foil Surf Sicily: previsioni di vento e onde, meteo e vento in tempo reale per wing foil, parawing e surf foil nella Sicilia occidentale. Mondello, Isola delle Femmine, Magaggiari, Ciammarita, Salinelle, Stagnone, Puzziteddu e Menfi."}, {"@type": "WebApplication", "@id": "https://foilsurfsicily.com/#app", "name": "Foil Surf Sicily", "url": "https://foilsurfsicily.com/", "applicationCategory": "WeatherApplication", "operatingSystem": "Any", "inLanguage": "it", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Foil Surf Sicily: previsioni di vento e onde, meteo e vento in tempo reale per wing foil, parawing e surf foil nella Sicilia occidentale. Mondello, Isola delle Femmine, Magaggiari, Ciammarita, Salinelle, Stagnone, Puzziteddu e Menfi.", "image": "https://foilsurfsicily.com/og.png", "about": [{"@type": "Thing", "name": "Wing foil"}, {"@type": "Thing", "name": "Surf foil"}, {"@type": "Thing", "name": "Parawing"}, {"@type": "Thing", "name": "Previsioni del vento"}, {"@type": "Thing", "name": "Previsioni delle onde"}], "spatialCoverage": {"@type": "Place", "name": "Sicilia occidentale", "address": {"@type": "PostalAddress", "addressRegion": "Sicilia", "addressCountry": "IT"}}}]}</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0B2A5C">
@@ -84,6 +104,11 @@ select { font: inherit; height: 36px; border-radius: 10px; background: var(--ov1
 .now-row .t { margin-left: auto; font-weight: 400; opacity: 0.8; }
 .crow .per { opacity: 0.8; font-weight: 500; font-size: 12px; padding-left: 2px; }
 .ic { width: 16px; height: 16px; }
+
+.about { color: var(--muted); font-size: 12.5px; line-height: 1.45; padding: 6px 4px 0; }
+.about h2 { font: 600 14px/1.3 var(--display); color: var(--gray); margin: 0 0 2px; }
+.about p { margin: 0 0 2px; max-width: 100ch; }
+.about strong { font-weight: 600; color: var(--gray); }
 
 /* Settimana */
 .week { padding: 8px 10px; overflow: auto; height: var(--maph); }
@@ -209,7 +234,7 @@ input[type=range].idle { opacity: 0.45; }
 <body>
 <div class="wrap">
   <header>
-    <h1><span>Foilsurf Sicily</span></h1>
+    <h1><span>Foil Surf Sicily – previsioni di vento e onde per wing foil e surf foil in Sicilia</span></h1>
     <span class="status" id="status">Carico le previsioni…</span>
     <span class="info" tabindex="0" title="Vento: 50% ICON-2I e 50% mediana di ICON-EU, ECMWF, ARPEGE e GFS. Onda: il valore più alto fra MFWAM, ECMWF-WAM ed EWAM. Dati Open-Meteo. Il dato del giorno è la media del vento nella serie migliore fra le 10 e le 18 e l'ora con l'onda più alta fra le 8 e le 17." aria-label="Vento: 50% ICON-2I e 50% mediana di ICON-EU, ECMWF, ARPEGE e GFS. Onda: il valore più alto fra MFWAM, ECMWF-WAM ed EWAM. Dati Open-Meteo. Il dato del giorno è la media del vento nella serie migliore fra le 10 e le 18 e l'ora con l'onda più alta fra le 8 e le 17.">i</span>
     <button class="btn icon" id="theme" aria-label="Passa alla modalità chiara"></button>
@@ -234,6 +259,13 @@ input[type=range].idle { opacity: 0.45; }
       <div id="cols" style="display:contents"></div>
     </div>
   </div>
+  <footer class="about">
+    <h2>Foil Surf Sicily</h2>
+    <p>Previsioni di vento e onde, meteo e vento in tempo reale per <strong>wing foil</strong>, <strong>parawing</strong> e <strong>surf foil</strong> nella Sicilia occidentale, spot per spot e ora per ora, per i prossimi sette giorni.</p>
+    <p>Gli spot: Mondello (Palermo), Isola delle Femmine, Magaggiari (Cinisi), Ciammarita (Trappeto), Salinelle (Lascari), Stagnone (Marsala), Puzziteddu (Campobello di Mazara) e Porto Palo di Menfi.</p>
+    <p lang="en">Foil Surf Sicily: wind and wave forecast for wing foil and surf foil spots in western Sicily.</p>
+    <p class="src">Dati: Open-Meteo (modelli ICON-2I, ICON-EU, ECMWF, ARPEGE, GFS; onde MFWAM, ECMWF-WAM, EWAM), METAR degli aeroporti di Palermo e Trapani, stazione Windguru del Wind Resort.</p>
+  </footer>
 </div>
 <script>
 "use strict";
