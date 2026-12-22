@@ -208,7 +208,9 @@ input[type=range].idle { opacity: 0.45; }
   header { gap: 8px 10px; }
   h1 { height: 28px; }
   /* Telefono: una riga sola in alto. Logo un po' più giù, poi l'ora dell'ultimo aggiornamento, il tema e il tasto di ricarica con la sola icona gialla. */
-  header { margin-top: 8px; flex-wrap: wrap; }
+  header { margin-top: 8px; flex-wrap: nowrap; }
+  h1 { flex: 0 1 auto; min-width: 0; }
+  header .btn { flex: none; }
   header .info { display: none; }
   .status { font-size: 0; min-width: 0; overflow: hidden; white-space: nowrap; flex: 0 1 auto; }
   .status::after { content: attr(data-short); font-size: 11.5px; }
@@ -216,7 +218,8 @@ input[type=range].idle { opacity: 0.45; }
   #refresh { width: 36px; padding: 0; justify-content: center; color: var(--accent); }
   #refresh svg { display: block; }
   #refresh .t { display: none; }
-  @media (max-width: 350px) { h1 { height: 24px; } header .status { display: none; } .agenda { flex-wrap: wrap; } }
+  @media (max-width: 350px) { h1 { height: 24px; } header .status { display: none; } }
+  @media (max-width: 372px) { .agenda { flex-wrap: wrap; } }
   .agenda { width: 100%; }
   #agslot { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 10px; }
   .agenda { gap: 6px; }
@@ -530,11 +533,12 @@ function view() {
   return { days, daySpots, spots, best, sel, rows, j: daySpots[sel], week: fc.days.map((_, i) => judge(fc.s[sel][i])) };
 }
 
+function placeAgenda() { const ag = document.querySelector(".agenda"), slot = document.getElementById("agslot"), small = matchMedia("(max-width: 700px)").matches;
+  if (small && ag.parentNode !== slot) slot.appendChild(ag); else if (!small && ag.parentNode === slot) document.querySelector("header").insertBefore(ag, document.getElementById("refresh")); }
 function render() {
   if (!S.fc) return; const v = view(), mapEl0 = document.getElementById("map");
   // L'agenda: in alto su schermo grande, sotto il grafico delle ore sul telefono
-  { const ag = document.querySelector(".agenda"), slot = document.getElementById("agslot"), small = matchMedia("(max-width: 700px)").matches;
-    if (small && ag.parentNode !== slot) slot.appendChild(ag); else if (!small && ag.parentNode === slot) document.querySelector("header").insertBefore(ag, document.getElementById("refresh")); }
+  placeAgenda();
   // Mappa
   const pos = i => big(...DOT[i]), midX = pos(1)[0];
   // I riquadri, ognuno vicino al suo spot: Magaggiari e Mondello in alto ai lati dei segni, Isola sotto il suo punto, Stagnone a sinistra al centro, Puzziteddu in basso, Salinelle a destra.
@@ -641,7 +645,7 @@ document.getElementById("theme").addEventListener("click", () => theme(light() ?
 document.getElementById("camclose").addEventListener("click", closeCam);
 document.getElementById("camdlg").addEventListener("click", e => { if (e.target.id === "camdlg") closeCam(); });   // un tocco fuori dalla scheda la chiude
 document.getElementById("camdlg").addEventListener("close", () => { document.getElementById("cambody").innerHTML = ""; });
-addEventListener("resize", render);
+addEventListener("resize", () => { placeAgenda(); render(); }); placeAgenda();
 load(); setInterval(load, 30 * 60 * 1000); setInterval(live, 10 * 60 * 1000);
 </script>
 </body>
