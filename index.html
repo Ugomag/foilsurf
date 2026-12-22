@@ -105,10 +105,17 @@ select { font: inherit; height: 36px; border-radius: 10px; background: var(--ov1
 .crow .per { opacity: 0.8; font-weight: 500; font-size: 12px; padding-left: 2px; }
 .ic { width: 16px; height: 16px; }
 
-.about { color: var(--muted); font-size: 12.5px; line-height: 1.45; padding: 6px 4px 0; }
-.about h2 { font: 600 14px/1.3 var(--display); color: var(--gray); margin: 0 0 2px; }
-.about p { margin: 0 0 2px; max-width: 100ch; }
+.about { color: var(--muted); font-size: 13px; line-height: 1.5; padding: 14px 4px 0; }
+.about h2 { font: 600 18px/1.3 var(--display); color: var(--ink); margin: 0 0 4px; }
+.about h3 { font: 600 14px/1.3 var(--display); color: var(--gray); margin: 0 0 4px; }
+.about p { margin: 0 0 6px; }
+.about ul { margin: 0 0 6px; padding-left: 18px; }
+.about li { margin: 0 0 3px; }
 .about strong { font-weight: 600; color: var(--gray); }
+.about .lead { font-size: 14px; max-width: 110ch; margin-bottom: 12px; }
+.about .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 14px 36px; }
+.about .en { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+.about .src { font-size: 12px; margin-top: 10px; }
 
 /* Settimana */
 .week { padding: 8px 10px; overflow: auto; height: var(--maph); }
@@ -120,7 +127,10 @@ td + td, th + th { border-left: 1px solid var(--line); }
 .daybtn { width: 100%; padding: 3px 0; font-size: 13px; border-radius: 8px; font-weight: 600; }
 .daybtn:hover { background: var(--ov1); }
 .daybtn.on { background: var(--ov3); }
-tr.sep td { border-top: 1px solid var(--line); }
+tr.sep td { border-top: 2px solid var(--ov4); padding-top: 3px; }
+tr.gap td { height: 7px; padding: 0; border: 0 !important; }
+@media (min-width: 1101px) and (max-height: 720px) { .week table { font-size: 12px; line-height: 1.08; } .week td.num { font-size: 14px; } .week .daybtn { padding: 1px 0; } .week .wx { width: 16px !important; height: 16px !important; vertical-align: -3px; } tr.sep td:first-child { font-size: 14px; } tr.gap td { height: 5px; } }
+th.bestlab { font-size: 11px; line-height: 1.05; color: var(--gray); font-weight: 600; }
 tr.sep td:first-child { color: var(--ink); font: 600 15px/1.2 var(--body); }
 td.num { font-weight: 600; font-size: 15px; }
 .stars { letter-spacing: 1px; font-size: 12px; }
@@ -135,22 +145,21 @@ td[data-day], th:has(.daybtn) { cursor: pointer; }
 .maplive.old { opacity: 0.6; } .maplive.old .dot { background: currentColor; } .maplive.old .lv { color: inherit; }
 .conf { font-size: 11px; color: var(--muted); }
 
-.cams { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-content: start; padding: 12px; }
-.cam { display: grid; gap: 6px; color: var(--chip-ink); border: 1px solid var(--chip-line); text-decoration: none; border-radius: 12px; background: var(--chip); padding: 8px; }
-.cam:hover { outline: 2px solid var(--ov4); }
-.cam { justify-items: center; text-align: center; padding: 14px 8px; }
-.cam .camic { position: relative; width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; color: var(--navy); background: linear-gradient(145deg, #FFE45C, #FFC400); box-shadow: 0 6px 16px #0000003D; transition: transform .15s; }
-.camic svg { width: 44px; height: 44px; --chip: #FFD60A; }
-.camic i { position: absolute; top: -4px; right: -4px; width: 14px; height: 14px; border-radius: 50%; background: var(--live); border: 3px solid var(--chip); }
-.cam:hover .camic { transform: scale(1.06); }
-@media (prefers-reduced-motion: no-preference) { .camic i { animation: camlive 1.8s ease-in-out infinite; } }
-@keyframes camlive { 50% { opacity: 0.35; } }
-.cam iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; display: block; }
-.cam a.live { text-decoration: none; }
-.cam b { font-weight: 600; }
-.cam span { color: var(--muted); font-size: 12px; }
-.cam .live { color: var(--accent); font-weight: 600; font-size: 13px; }
-.camnote { grid-column: 1 / -1; color: var(--muted); font-size: 12px; margin: 0; }
+.cambtn { position: absolute; width: 20px; height: 20px; transform: translate(-50%, -50%); border-radius: 6px; display: grid; place-items: center; color: #0B2A5C; background: linear-gradient(145deg, #FFE45C, #FFC400); box-shadow: 0 2px 6px #00000055; padding: 0; z-index: 2; }
+.cambtn::after { content: ""; position: absolute; inset: -7px; }
+.cambtn svg { width: 15px; height: 15px; }
+.cambtn:hover { transform: translate(-50%, -50%) scale(1.12); }
+.map.compact .cambtn { width: 22px; height: 22px; }
+#camdlg { border: 0; padding: 0; background: transparent; color: var(--ink); width: min(920px, 100vw - 24px); max-width: none; max-height: none; margin: auto; }
+#camdlg::backdrop { background: #020A1ACC; }
+.camsheet { background: var(--plate); border: 1px solid var(--line); border-radius: 18px; padding: 12px 14px 14px; display: grid; gap: 10px; }
+.camhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.camhead h2 { font: 600 17px/1.2 var(--display); margin: 0; }
+.camview { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100vh - 220px); margin: 0 auto; background: #000; border-radius: 12px; overflow: hidden; }
+.camview iframe, .camview img { width: 100%; height: 100%; border: 0; display: block; object-fit: contain; }
+#cambody { display: grid; gap: 10px; justify-items: start; }
+#cambody p { margin: 0; color: var(--muted); font-size: 13px; }
+#cambody .camview { justify-self: stretch; }
 .btn[aria-pressed="true"] { background: var(--ov3); }
 /* Ore */
 .hours { padding: 10px 14px; }
@@ -189,7 +198,6 @@ input[type=range].idle { opacity: 0.45; }
 @media (max-width: 1100px) {
   .mapbox { overflow: visible; }
   .map { height: auto; width: 100%; }
-  .cams { height: auto; }
 }
 /* Telefono: i riquadri degli spot sotto la mappa, numerati come i punti; ore e tabella più fitte */
 @media (max-width: 700px) {
@@ -211,7 +219,6 @@ input[type=range].idle { opacity: 0.45; }
   .week .ic { width: 13px; height: 13px; }
   .stars { font-size: 9px; letter-spacing: 0; }
   .daybtn { padding: 6px 0; font-size: 11.5px; letter-spacing: -0.02em; }
-  .cams { grid-template-columns: minmax(0, 1fr); }
   .hours { padding: 10px 8px; }
   .hhead { height: auto; flex-wrap: wrap; white-space: normal; gap: 4px 10px; }
   .hhead .hint { display: none; }
@@ -242,14 +249,12 @@ input[type=range].idle { opacity: 0.45; }
       <select id="from" aria-label="Ora di inizio"></select>–<select id="to" aria-label="Ora di fine"></select>
       <a class="btn go" id="cal" target="_blank" rel="noopener" href="#">Aggiungi a Calendar</a>
     </span>
-    <button class="btn" id="camsbtn" aria-pressed="false">Webcam</button>
     <button class="btn" id="refresh">Aggiorna</button>
   </header>
   <div id="error" class="err" hidden></div>
   <div class="top">
     <div class="mapcol"><div class="mapbox"><div class="map" id="map"></div></div><div class="chipgrid" id="chipgrid" hidden></div></div>
     <div class="panel week" id="week"></div>
-    <div class="panel week cams" id="cams" hidden></div>
   </div>
   <div class="panel hours" id="hours">
     <div class="hhead"><h2 id="htitle">Ora per ora</h2><span class="now" id="hnow"></span><button class="btn" id="allday" hidden>Torna alla giornata intera</button><span class="hint">Trascina il cursore o clicca un'ora</span></div>
@@ -260,13 +265,85 @@ input[type=range].idle { opacity: 0.45; }
     </div>
   </div>
   <footer class="about">
-    <h2>Foil Surf Sicily</h2>
-    <p>Previsioni di vento e onde, meteo e vento in tempo reale per <strong>wing foil</strong>, <strong>parawing</strong> e <strong>surf foil</strong> nella Sicilia occidentale, spot per spot e ora per ora, per i prossimi sette giorni.</p>
-    <p>Gli spot: Mondello (Palermo), Isola delle Femmine, Magaggiari (Cinisi), Ciammarita (Trappeto), Salinelle (Lascari), Stagnone (Marsala), Puzziteddu (Campobello di Mazara) e Porto Palo di Menfi.</p>
-    <p lang="en">Foil Surf Sicily: wind and wave forecast for wing foil and surf foil spots in western Sicily.</p>
-    <p class="src">Dati: Open-Meteo (modelli ICON-2I, ICON-EU, ECMWF, ARPEGE, GFS; onde MFWAM, ECMWF-WAM, EWAM), METAR degli aeroporti di Palermo e Trapani, stazione Windguru del Wind Resort.</p>
+    <h2>Foil Surf Sicily: previsioni di vento, onde e meteo per il foil in Sicilia</h2>
+    <p class="lead">Foil Surf Sicily mette in una sola pagina le <strong>previsioni del vento</strong>, le <strong>previsioni delle onde</strong>, il <strong>meteo</strong> e il <strong>vento in tempo reale</strong> degli spot della Sicilia occidentale, per decidere in pochi secondi dove e quando uscire con <strong>wing foil</strong>, <strong>parawing</strong> e <strong>surf foil</strong>. Gli stessi dati servono anche a chi fa kitesurf, windsurf, surf da onda e SUP. Il sito è gratuito, senza registrazione, e copre oggi e i sei giorni successivi, ora per ora.</p>
+    <div class="cols">
+      <section>
+        <h3>Come si usa</h3>
+        <ul>
+          <li><strong>La mappa</strong> mostra gli otto spot. Ogni riquadro riporta il vento in nodi, l'altezza dell'onda in metri con il periodo in secondi, il meteo e due voti a stelle. Tocca un riquadro o un punto per scegliere lo spot.</li>
+          <li><strong>La settimana</strong>: in alto il «migliore del giorno», cioè il meteo medio di tutti gli spot e le stelle dello spot migliore di ogni giornata; sotto, la settimana dello spot scelto. Tocca la colonna di un giorno per vederlo sulla mappa e nel grafico.</li>
+          <li><strong>Ora per ora</strong>: il grafico in basso segue lo spot e il giorno scelti, dalle 8 alle 19. Trascina il cursore o tocca un'ora e tutta la mappa passa a quell'ora; «Torna alla giornata intera» riporta al riassunto.</li>
+          <li><strong>Le frecce</strong> indicano verso dove soffia il vento e verso dove va l'onda. Sul mare, accanto a ogni spot, più frecce e più creste vogliono dire più vento e più onda.</li>
+          <li><strong>Agenda</strong>: scegli la fascia oraria e con «Aggiungi a Calendar» salvi la sessione su Google Calendar. Le <strong>icone gialle delle webcam</strong> sulla mappa aprono, senza uscire dalla pagina, la webcam di Mondello, Isola delle Femmine e Puzziteddu.</li>
+          <li>Il tasto con il sole passa dal tema scuro al tema chiaro. Su iPhone e iPad puoi aggiungere il sito alla schermata Home e usarlo come un'app.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Gli spot</h3>
+        <ul>
+          <li><strong>Mondello</strong> (Palermo), il golfo sotto Capo Gallo.</li>
+          <li><strong>Isola delle Femmine</strong>, a ovest di Palermo.</li>
+          <li><strong>Magaggiari</strong> (Cinisi), con il vento reale dell'aeroporto di Punta Raisi.</li>
+          <li><strong>Ciammarita</strong> (Trappeto), nel golfo di Castellammare.</li>
+          <li><strong>Salinelle</strong> (Lascari), sulla costa verso Cefalù.</li>
+          <li><strong>Stagnone</strong> (Marsala), la laguna, con il vento reale di Trapani Birgi.</li>
+          <li><strong>Puzziteddu</strong> (Campobello di Mazara), sulla costa sud, con il vento reale della stazione del Wind Resort.</li>
+          <li><strong>Menfi</strong> (Porto Palo di Menfi), sulla costa sud.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Le stelle e i colori</h3>
+        <ul>
+          <li><strong>Stelle del vento</strong>: nessuna fino a 8 nodi, una da 9 a 12, due da 13 a 15, tre da 16 a 22. Sopra i 22 nodi le tre stelle diventano rosse: vento forte.</li>
+          <li><strong>Stelle dell'onda</strong>: nessuna fino a 0,3 m, una da 0,4 a 0,6 m, due da 0,7 a 0,9 m, tre da 1 m in su, oppure da 0,5 m se il periodo supera i 7 secondi. Da 2 m le stelle diventano rosse: mare grosso.</li>
+          <li><strong>Wing</strong> compare quando ci sono almeno due ore di fila tra 11 e 25 nodi fra le 10 e le 18, con raffiche entro i 35 nodi. <strong>Surf</strong> compare quando per tre ore di fila l'onda è almeno 0,5 m con periodo di almeno 4 secondi e il vento resta sotto i 12 nodi.</li>
+          <li><strong>Il valore della giornata</strong>: per il vento è la media delle ore buone tra le 10 e le 18; per l'onda è l'ora con l'onda più alta tra le 8 e le 17.</li>
+          <li><strong>I colori</strong> dei numeri e delle barre crescono con l'intensità: per il vento dal chiaro al verde pieno (oltre 16 nodi), poi arancione (oltre 20) e rosso (oltre 30); per l'onda dall'azzurro al blu, poi lilla e viola sopra 1,5 e 2 metri.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>I modelli meteo e i dati</h3>
+        <ul>
+          <li><strong>Vento</strong>: per metà il modello italiano ad alta risoluzione ICON-2I (circa 2 km), per metà la mediana di ICON-EU, ECMWF IFS, ARPEGE di Météo-France e GFS. La raffica è la mediana dei modelli.</li>
+          <li><strong>Modelli concordi, incerti, discordi</strong>: dice quanto i modelli sono d'accordo sul vento. Sotto i 4 nodi di scarto sono concordi, sotto i 7 incerti, oltre discordi: in quel caso fidati meno della previsione.</li>
+          <li><strong>Onde</strong>: altezza, periodo e direzione dai modelli marini MFWAM, ECMWF WAM e EWAM; il sito mostra il più alto dei tre.</li>
+          <li><strong>Meteo</strong>: sereno, poco nuvoloso, parzialmente nuvoloso, nuvoloso, nebbia, pioggia leggera, pioggia, temporale. Per la giornata conta la copertura media del cielo e in quante ore piove.</li>
+          <li><strong>Live</strong>: il pallino verde segna il vento misurato adesso, con raffica e direzione. Arriva dai bollettini METAR degli aeroporti di Palermo Punta Raisi e Trapani Birgi e dalle stazioni Windguru. Se la misura ha più di 90 minuti diventa grigia.</li>
+          <li>Le previsioni si aggiornano da sole ogni 30 minuti, il vento live ogni 10.</li>
+        </ul>
+      </section>
+    </div>
+    <p>Le previsioni sono indicative: in mare decidono sempre le condizioni reali, la tua esperienza e le regole locali.</p>
+    <div class="en" lang="en">
+      <h2>Foil Surf Sicily: wind, wave and weather forecast for foiling in Sicily</h2>
+      <p class="lead">Foil Surf Sicily is a free, single-page <strong>wind forecast</strong>, <strong>wave forecast</strong> and <strong>weather forecast</strong> for the <strong>wing foil</strong>, <strong>parawing</strong> and <strong>surf foil</strong> spots of western Sicily, with <strong>live wind</strong> readings. It is just as useful for kitesurfing, windsurfing, surfing and SUP. It covers today and the next six days, hour by hour, with no sign-up.</p>
+      <div class="cols">
+        <section>
+          <h3>How to use it</h3>
+          <ul>
+            <li>The <strong>map</strong> shows eight spots with wind in knots, wave height in metres, wave period in seconds, weather and two star ratings. Tap a spot to select it.</li>
+            <li>The <strong>week table</strong> shows the best spot of each day on top and the selected spot below. Tap a day column to switch day.</li>
+            <li>The <strong>hourly chart</strong> runs from 8 to 19. Drag the slider or tap an hour to see the whole map at that time.</li>
+            <li>Arrows point where the wind blows to and where the swell travels to.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Spots</h3>
+          <p>Mondello (Palermo), Isola delle Femmine, Magaggiari (Cinisi), Ciammarita (Trappeto), Salinelle (Lascari, near Cefalù), Lo Stagnone lagoon (Marsala), Puzziteddu (Campobello di Mazara) and Porto Palo di Menfi.</p>
+          <h3>Ratings</h3>
+          <p>Wind stars: one from 9 knots, two from 13, three from 16 to 22; red above 22 knots. Wave stars: one from 0.4 m, two from 0.7 m, three from 1 m, or from 0.5 m when the period is longer than 7 seconds; red from 2 m.</p>
+        </section>
+        <section>
+          <h3>Weather models and data</h3>
+          <p>Wind blends the Italian high-resolution ICON-2I model with the median of ICON-EU, ECMWF IFS, ARPEGE and GFS. Waves come from the MFWAM, ECMWF WAM and EWAM marine models. Live wind comes from the METAR reports of Palermo and Trapani airports and from Windguru stations. Forecast data is provided by Open-Meteo.</p>
+        </section>
+      </div>
+    </div>
+    <p class="src">Dati: Open-Meteo (ICON-2I, ICON-EU, ECMWF IFS, ARPEGE, GFS; onde MFWAM, ECMWF WAM, EWAM), METAR di Palermo Punta Raisi e Trapani Birgi tramite MET Norway, stazioni Windguru.</p>
   </footer>
 </div>
+<dialog id="camdlg" aria-labelledby="camtitle"><div class="camsheet"><div class="camhead"><h2 id="camtitle">Webcam</h2><button class="btn" id="camclose">Chiudi</button></div><div id="cambody"></div></div></dialog>
 <script>
 "use strict";
 const H0 = 7, HOURS = 13, B0 = 8, BN = 12;
@@ -342,18 +419,21 @@ const rank = j => (!j ? -1 : (j.ws + j.hs) * 1000 - (j.wr ? 500 : 0) - (j.hr ? 5
 const topOf = js => js.reduce((b, j, i) => (rank(j) > rank(js[b]) ? i : b), 0);
 
 // Stato: fc.days = ["2026-12-19", ...], fc.s[spot][giorno][ora-7]
-// Mondello e Isola: SkylineWebcams, anteprima e diretta sul loro sito (non permettono di incorporarla). Puzziteddu: la webcam del Wind Resort, in diretta qui dentro con il riquadro del suo fornitore.
-const CAMS = [
-  { name: "Mondello", what: "Spiaggia di Mondello", id: "_571", url: "https://www.skylinewebcams.com/it/webcam/italia/sicilia/palermo/spiaggia-mondello.html" },
-  { name: "Isola", what: "Isola delle Femmine", id: "_826", url: "https://www.skylinewebcams.com/it/webcam/italia/sicilia/palermo/isola-delle-femmine.html" },
-  { name: "Puzziteddu", what: "Wind Resort", url: "https://www.windresort.it/live-cam" },
-];
-function cams() { const el = document.getElementById("cams"), on = !el.hidden, stamp = Math.floor(Date.now() / 3600000);
-  document.getElementById("week").hidden = on; document.getElementById("camsbtn").setAttribute("aria-pressed", on); document.getElementById("camsbtn").textContent = on ? "Settimana" : "Webcam";
-  if (!on) { el.innerHTML = ""; return; }   // chiuso il pannello, si ferma anche il video
-  const camIcon = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="18" width="36" height="28" rx="8" fill="currentColor"/><path d="M42 28l14-8v24l-14-8z" fill="currentColor"/><circle cx="24" cy="32" r="8" fill="var(--chip)"/><circle cx="24" cy="32" r="4" fill="currentColor"/></svg>';
-  el.innerHTML = CAMS.map(c => '<a class="cam" target="_blank" rel="noopener" href="' + c.url + '"><span class="camic">' + camIcon + '<i></i></span><b>' + esc(c.name) + "</b><span>" + esc(c.what) + '</span><span class="live">Apri la webcam ↗</span></a>').join("")
-    + '<p class="camnote">Ogni icona apre la webcam in diretta sul sito di chi la gestisce. Gli altri spot non hanno una webcam.</p>'; }
+// Le webcam, per indice dello spot. Mondello e Isola: SkylineWebcams non permette di incorporare il video, solo l'ultima immagine; la diretta si apre sul loro sito.
+// Puzziteddu: la webcam del Wind Resort si può incorporare, quindi la diretta si vede qui dentro.
+const CAMS = { 0: { what: "Spiaggia di Mondello", img: "https://embed.skylinewebcams.com/img/571.jpg", url: "https://www.skylinewebcams.com/it/webcam/italia/sicilia/palermo/spiaggia-mondello.html", by: "SkylineWebcams" },
+  1: { what: "Isola delle Femmine", img: "https://embed.skylinewebcams.com/img/826.jpg", url: "https://www.skylinewebcams.com/it/webcam/italia/sicilia/palermo/isola-delle-femmine.html", by: "SkylineWebcams" },
+  3: { what: "Wind Resort, Puzziteddu", frame: "https://camsecure.uk/httpswebcam/windresort/windresort.html", url: "https://www.windresort.it/live-cam", by: "Wind Resort" } };
+const CAMIC = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="18" width="36" height="28" rx="8" fill="currentColor"/><path d="M42 28l14-8v24l-14-8z" fill="currentColor"/><circle cx="24" cy="32" r="7" fill="#FFD60A"/></svg>';
+// La webcam si apre in una scheda sopra la pagina, senza uscire dal sito
+function openCam(i) { const c = CAMS[i], d = document.getElementById("camdlg"); if (!c) return;
+  document.getElementById("camtitle").textContent = "Webcam · " + SPOTS[i].name;
+  const link = '<a class="btn go" target="_blank" rel="noopener" href="' + c.url + '">' + (c.frame ? "Apri sul sito del " + esc(c.by) : "Guarda la diretta su " + esc(c.by)) + " ↗</a>";
+  document.getElementById("cambody").innerHTML = c.frame
+    ? '<div class="camview"><iframe src="' + c.frame + '" title="Webcam in diretta: ' + esc(c.what) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="no-referrer"></iframe></div><p>In diretta dal ' + esc(c.by) + '. Se il video non parte, tocca il tasto play.</p>' + link
+    : '<a class="camview" target="_blank" rel="noopener" href="' + c.url + '"><img alt="Ultima immagine della webcam: ' + esc(c.what) + '" src="' + c.img + "?t=" + Math.floor(Date.now() / 120000) + '"></a><p>Ultima immagine della webcam di ' + esc(c.what) + ". " + esc(c.by) + " non permette di mostrare qui il video: la diretta si apre sul suo sito.</p>" + link;
+  if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
+function closeCam() { const d = document.getElementById("camdlg"); document.getElementById("cambody").innerHTML = ""; if (d.open && d.close) d.close(); else d.removeAttribute("open"); }   // tolto il contenuto, si ferma anche il video
 // Vento misurato adesso. Magaggiari: il METAR dell'aeroporto di Punta Raisi (LICJ), ogni 30 minuti, da api.met.no. Puzziteddu: la stazione Windguru del Wind Resort.
 const LIVE = {};   // indice dello spot -> { kn, gust, deg, at: Date, src }
 const romeKey = d => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).format(d).replace(" ", "T");
@@ -376,7 +456,7 @@ async function live() {
     got.sort((a, b) => b.at - a.at); if (got.length) LIVE[i] = got[0]; }));
   if (S.fc) render();
 }
-const S = { fc: null, day: 0, sel: null, hr: null, loaded: null, slot: null };
+const S = { fc: null, day: 0, sel: 0, hr: null, loaded: null, slot: null };
 const todayRome = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
 
 async function load() {
@@ -436,11 +516,11 @@ function view() {
 }
 
 function render() {
-  if (!S.fc) return; const v = view();
+  if (!S.fc) return; const v = view(), mapEl0 = document.getElementById("map");
   // Mappa
   const pos = i => big(...DOT[i]), midX = pos(1)[0];
   // I riquadri, ognuno vicino al suo spot: Magaggiari e Mondello in alto ai lati dei segni, Isola sotto il suo punto, Stagnone a sinistra al centro, Puzziteddu in basso, Salinelle a destra.
-  const box = ["left:65%;top:1.3%", "left:55.5%;top:39.5%", "right:53.2%;top:1.3%", "left:0.6%;bottom:0.8%", "left:0.6%;top:30%", "right:0.6%;top:61.5%", "left:31.2%;top:48.5%", "left:50%;top:71%"];
+  const box = ["left:65%;top:1.3%", "left:55.5%;top:48.5%", "right:53.2%;top:1.3%", "left:0.6%;bottom:0.8%", "left:0.6%;top:30%", "right:0.6%;top:71.5%", "left:31.2%;top:48.5%", "left:50%;top:71%"];
   const compact = matchMedia("(max-width: 700px)").matches, NUM = [1, 2, 3, 7, 6, 5, 4, 8];   // sul telefono i punti sono numerati: Mondello, Isola, Magaggiari, Ciammarita, Salinelle, Stagnone, Puzziteddu, Menfi
   let svg = '<svg viewBox="' + (compact ? "235 0 945 680" : "0 0 " + W + " " + H) + '" role="img" aria-label="Sicilia occidentale con gli otto spot"><path fill="var(--land)" d="' + path(big) + '"/>';
   svg += '<g id="links" fill="none" stroke="var(--edge)" stroke-width="1.5"></g>';
@@ -461,14 +541,19 @@ function render() {
       : (on ? '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="17" fill="var(--glyph)"/>' : "") + '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (on ? 12 : 10) + '" fill="' + fill + '"/>'; });
   // Il meteo di ogni spot accanto al suo punto, sulla terra: sotto per la costa nord, sopra per la costa sud, sotto anche per lo Stagnone
   const wxAt = i => wxOf(S.hr == null ? dayRows(S.fc.s[i][S.day]) : [S.fc.s[i][S.day]?.[S.hr - H0]]), wz = compact ? 42 : 28, off = (compact ? 19 : 12) + wz / 2 + 2;
-  SPOTS.forEach((_, i) => { const [x, y] = pos(i); svg += wxIcon(wxAt(i), wz, i === 6 && !compact ? [x + 27, y - 3] : [x + (i === 4 && !compact ? -3 : 0), y + (i === 3 || i === 7 ? -off : off)]); });   // Ciammarita su schermo grande: di fianco, perché sotto c'è il suo riquadro
+  // Le webcam: un tasto giallo accanto al meteo dello spot. In colonna con il meteo: sotto a nord, sopra a sud.
+  const vx0 = compact ? 235 : 0, vw = compact ? 945 : W, vh = compact ? 680 : H, camPx = compact ? 22 : 20, camVb = camPx * vw / (mapEl0.clientWidth || 1); let camsHtml = "";
+  SPOTS.forEach((_, i) => { const [x, y] = pos(i), south = i === 3 || i === 7;
+    if (CAMS[i]) { const cx = x + (i === 1 ? -1 : i === 0 ? 1 : 0) * (compact ? 6 : 3), cy = y + (south ? -1 : 1) * (off + wz / 2 + 3 + camVb / 2);
+      camsHtml += '<button class="cambtn" data-cam="' + i + '" style="left:' + ((cx - vx0) / vw * 100).toFixed(2) + "%;top:" + (cy / vh * 100).toFixed(2) + '%" aria-label="Apri la webcam di ' + esc(SPOTS[i].name) + '" title="Webcam di ' + esc(SPOTS[i].name) + '">' + CAMIC + "</button>"; }
+    svg += wxIcon(wxAt(i), wz, i === 6 && !compact ? [x + 27, y - 3] : [x + (i === 4 && !compact ? -3 : 0), y + (i === 3 || i === 7 ? -off : off)]); });   // Ciammarita su schermo grande: di fianco, perché sotto c'è il suo riquadro
   svg += "</svg>";
   const chipOf = (s, i) => { const j = v.spots[i], b = compact ? "" : box[i];
     const row = (sea, txt, deg, n, red, per) => '<span class="crow">' + icon(sea, sea ? "var(--surf)" : "var(--wing)") + '<span style="color:' + (n ? (sea ? "var(--surf)" : "var(--wing)") : "inherit") + '">' + txt + "</span>" + (arrow(deg, "currentColor", 15) || "<span></span>") + '<span class="per">' + (per == null ? "" : Math.round(per) + " s") + "</span>" + stars(n, red) + "</span>";
     return '<button class="chip' + (i === v.sel ? " on" : "") + (LIVE[i] ? " wide" : "") + '" data-spot="' + i + '" style="' + b + '"><span class="chead"><b>' + (compact ? '<i class="n"><b>' + NUM[i] + "</b></i>" : "") + esc(s.name) + "</b>" + wxIcon(wxAt(i), 18) + "</span>" + row(false, j ? Math.round(j.kn) : "–", j?.deg, j?.ws ?? 0, j?.wr) + row(true, j?.wh != null ? n1(j.wh) : "–", j?.wdeg, j?.hs ?? 0, j?.hr, j?.wt) + liveRow(i) + "</button>"; };
   const mapEl = document.getElementById("map"), grid = document.getElementById("chipgrid"); mapEl.classList.toggle("compact", compact); grid.hidden = !compact;
   grid.innerHTML = compact ? [0, 1, 2, 6, 5, 4, 3, 7].map(i => chipOf(SPOTS[i], i)).join("") : "";
-  mapEl.innerHTML = svg + (compact ? mapLive(2, "left:50.5%;top:1%;transform:translateX(-50%)", false, NUM[2]) + mapLive(3, "left:1%;bottom:1%", true, NUM[3]) : SPOTS.map(chipOf).join(""));
+  mapEl.innerHTML = svg + (compact ? mapLive(2, "left:50.5%;top:1%;transform:translateX(-50%)", false, NUM[2]) + mapLive(3, "left:1%;bottom:1%", true, NUM[3]) : SPOTS.map(chipOf).join("")) + camsHtml;
   // Le linee: dal punto al bordo del suo riquadro, misurato dov'è davvero
   const mw = mapEl.clientWidth || 1, mh = mapEl.clientHeight || 1; let links = "";
   mapEl.querySelectorAll(".chip").forEach((el, i) => { const [x, y] = pos(i), l = el.offsetLeft / mw * W, r = (el.offsetLeft + el.offsetWidth) / mw * W, t = el.offsetTop / mh * H, b = (el.offsetTop + el.offsetHeight) / mh * H;
@@ -480,11 +565,11 @@ function render() {
   // Settimana
   const c = (i, html, cls = "") => '<td data-day="' + i + '" class="' + cls + (i === S.day ? " col-on" : "") + '">' + html + "</td>", wk = v.week;
   const tr = (label, f, cls = "") => "<tr><td>" + label + "</td>" + wk.map((j, i) => c(i, j ? f(j) : "–", cls)).join("") + "</tr>";
-  document.getElementById("week").innerHTML = "<table><tr><th>Migliore</th>" + v.days.map((d, i) => '<th><button class="daybtn' + (i === S.day ? " on" : "") + '" data-day="' + i + '">' + esc(d.label) + "</button></th>").join("") + "</tr>"
+  document.getElementById("week").innerHTML = '<table><tr><th class="bestlab">Migliore<br>del giorno</th>' + v.days.map((d, i) => '<th><button class="daybtn' + (i === S.day ? " on" : "") + '" data-day="' + i + '">' + esc(d.label) + "</button></th>").join("") + "</tr>"
     + "<tr><td>" + SUNG + " meteo</td>" + v.days.map((d, i) => c(i, wxIcon(wxOf(S.fc.s.flatMap(sp => dayRows(sp[i]))), 18) || "–")).join("") + "</tr>"
     + "<tr><td>" + icon(false, "var(--gray)") + " vento</td>" + v.days.map((d, i) => c(i, stars(d.b?.ws ?? 0, d.b?.wr))).join("") + "</tr>"
     + "<tr><td>" + icon(true, "var(--gray)") + " onda</td>" + v.days.map((d, i) => c(i, stars(d.b?.hs ?? 0, d.b?.hr))).join("") + "</tr>"
-    + '<tr class="sep"><td>' + esc(SPOTS[v.sel].name) + "</td>" + wk.map((j, i) => c(i, j ? (j.verdict === "wing" ? "Wing" : j.verdict === "surf" ? "Surf" : "–") : "")).join("") + "</tr>"
+    + '<tr class="gap"><td colspan="' + (v.days.length + 1) + '"></td></tr><tr class="sep"><td>' + esc(SPOTS[v.sel].name) + "</td>" + wk.map((j, i) => c(i, j ? (j.verdict === "wing" ? "Wing" : j.verdict === "surf" ? "Surf" : "–") : "")).join("") + "</tr>"
     + "<tr><td>meteo</td>" + v.days.map((d, i) => c(i, wxIcon(wxOf(dayRows(S.fc.s[v.sel][i])), 18) || "–")).join("") + "</tr>"
     + tr("nodi", j => '<span style="color:' + WINDC(j.kn) + '">' + Math.round(j.kn) + "</span>", "num") + tr("raffica", j => Math.round(j.gust))
     + tr("dir. vento", j => arrow(j.deg, "var(--gray)")) + tr("metri", j => j.wh == null ? "–" : '<span style="color:' + SEAC(j.wh) + '">' + n1(j.wh) + "</span>", "num")
@@ -515,9 +600,10 @@ function slots(v) {
 }
 
 document.addEventListener("click", e => {
+  const cam = e.target.closest("[data-cam]"); if (cam) { openCam(+cam.dataset.cam); return; }
   const b = e.target.closest("[data-spot],[data-day],[data-hour]"); if (!b) return;
   if (b.dataset.spot != null) S.sel = +b.dataset.spot;
-  else if (b.dataset.day != null) { S.day = +b.dataset.day; S.sel = null; S.hr = null; }
+  else if (b.dataset.day != null) { S.day = +b.dataset.day; S.hr = null; }
   else { const h = +b.dataset.hour; S.hr = S.hr === h ? null : h; }
   render();
 });
@@ -534,7 +620,9 @@ function theme(t) { const b = document.getElementById("theme"); if (t === "light
   document.querySelector('meta[name="theme-color"]').content = t === "light" ? "#EDF2F9" : "#0B2A5C"; try { localStorage.setItem("foilsurf-theme", t); } catch (e) {} render(); }
 document.getElementById("theme").addEventListener("click", () => theme(light() ? "dark" : "light"));
 { let t = "dark"; try { t = localStorage.getItem("foilsurf-theme") || "dark"; } catch (e) {} theme(t); }
-document.getElementById("camsbtn").addEventListener("click", () => { const el = document.getElementById("cams"); el.hidden = !el.hidden; cams(); });
+document.getElementById("camclose").addEventListener("click", closeCam);
+document.getElementById("camdlg").addEventListener("click", e => { if (e.target.id === "camdlg") closeCam(); });   // un tocco fuori dalla scheda la chiude
+document.getElementById("camdlg").addEventListener("close", () => { document.getElementById("cambody").innerHTML = ""; });
 addEventListener("resize", render);
 load(); setInterval(load, 30 * 60 * 1000); setInterval(live, 10 * 60 * 1000);
 </script>
