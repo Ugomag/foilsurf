@@ -18,11 +18,11 @@
   --deep: #0B2A5C; --plate: #17376B; --sea: #17376B; --land: #2C63B5; --chip: #04112B; --chip-ink: #FFFFFF; --chip-line: transparent; --chip-on: #1B4FB0;
   --ink: #FFFFFF; --gray: #D3DBEA; --muted: #A3B2CF; --line: #FFFFFF24; --edge: #8FA6CC; --glyph: #FFFFFF; --nodot: #A9B8D3; --dotink: #04112B;
   --logo: #FFD60A; --accent: #FFD60A; --star: #FFD60A; --red: #FF5A4D; --wing: #4BF0B8; --surf: #7CD4FF; --errbg: #5C1B1B;
-  --live: #3DDC68; --ov0: #FFFFFF14; --ov1: #FFFFFF1F; --ov2: #FFFFFF33; --ov3: #FFFFFF4D; --ov4: #FFFFFF66;
+  --live: #3DDC68; --wx-sun: #FFD21F; --wx-cloud: #E6ECF7; --wx-dark: #9DB0D0; --wx-rain: #6CC4FF; --ov0: #FFFFFF14; --ov1: #FFFFFF1F; --ov2: #FFFFFF33; --ov3: #FFFFFF4D; --ov4: #FFFFFF66;
   --display: "Space Grotesk", "Avenir Next", system-ui, sans-serif;
   --body: "Inter", -apple-system, "Helvetica Neue", system-ui, sans-serif;
   /* La pagina sta in una finestra: la mappa prende l'altezza che resta, poi crescono le colonne delle ore. */
-  --maph: clamp(270px, calc(100vh - 350px), min(420px, 25vw, calc((min(1280px, 94vw) - 460px) / 2.26)));
+  --maph: clamp(270px, calc(100vh - 358px), min(420px, 25vw, calc((min(1280px, 94vw) - 460px) / 2.26)));
   --cell: clamp(62px, calc((100vh - 770px) / 2 + 62px), 96px);
 }
 /* Modalità chiara: scelta con il tasto in alto e ricordata */
@@ -31,7 +31,7 @@
   --deep: #EDF2F9; --plate: #FFFFFF; --sea: #D3E4F6; --land: #9DBBE2; --chip: #FFFFFF; --chip-ink: #0B2A5C; --chip-line: #B9C9DF; --chip-on: #0B2A5C;
   --ink: #0B2A5C; --gray: #3D5275; --muted: #5F7292; --line: #0B2A5C24; --edge: #5E769C; --glyph: #0B2A5C; --nodot: #8695AE; --dotink: #FFFFFF;
   --logo: #0B2A5C; --accent: #B07800; --star: #E0A200; --red: #D8342A; --wing: #0A8F66; --surf: #1670C4; --errbg: #FCE1DE;
-  --live: #17963F; --ov0: #0B2A5C0D; --ov1: #0B2A5C14; --ov2: #0B2A5C24; --ov3: #0B2A5C33; --ov4: #0B2A5C59;
+  --live: #17963F; --wx-sun: #F2A900; --wx-cloud: #A9B8CF; --wx-dark: #6F829F; --wx-rain: #1C7FD6; --ov0: #0B2A5C0D; --ov1: #0B2A5C14; --ov2: #0B2A5C24; --ov3: #0B2A5C33; --ov4: #0B2A5C59;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -67,7 +67,7 @@ select { font: inherit; height: 36px; border-radius: 10px; background: var(--ov1
 .map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .chip { position: absolute; width: 152px; padding: 3px 9px; border-radius: 10px; font-size: 13px; line-height: 1.2; background: var(--chip); color: var(--chip-ink); border: 2px solid var(--chip-line); text-align: left; display: grid; gap: 1px; }
 .chip:hover { border-color: var(--ov4); }
-.chip.on { background: var(--chip-on); border-color: var(--glyph); color: #FFFFFF; --live: #3DDC68; --wing: #4BF0B8; --surf: #7CD4FF; --star: #FFD60A; --red: #FF5A4D; }
+.chip.on { background: var(--chip-on); border-color: var(--glyph); color: #FFFFFF; --live: #3DDC68; --wx-sun: #FFD21F; --wx-cloud: #E6ECF7; --wx-dark: #9DB0D0; --wx-rain: #6CC4FF; --wing: #4BF0B8; --surf: #7CD4FF; --star: #FFD60A; --red: #FF5A4D; }
 :root[data-theme="light"] .chip.on { border-color: var(--sun); }
 .chip b { font: 600 13px/1.2 var(--body); }
 .crow { display: grid; grid-template-columns: 17px 30px 18px auto 1fr; align-items: center; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -137,11 +137,15 @@ td[data-day], th:has(.daybtn) { cursor: pointer; }
 .slider span { color: var(--muted); font-size: 13px; }
 input[type=range] { accent-color: var(--accent); margin: 0 calc(100% / 24 - 8px); width: calc(100% - 100% / 12 + 16px); }
 input[type=range].idle { opacity: 0.45; }
-.labs { display: grid; grid-template-rows: 18px var(--cell) var(--cell) 18px; row-gap: 3px; padding: 6px 0; }
+.labs { display: grid; grid-template-rows: 18px 20px var(--cell) var(--cell) 18px; row-gap: 3px; padding: 6px 0; }
 .lab { color: var(--gray); font-size: 13px; display: flex; align-items: flex-end; gap: 6px; padding-bottom: 18px; }
-.col { display: grid; grid-template-rows: 18px var(--cell) var(--cell) 18px; row-gap: 3px; border-radius: 10px; padding: 4px 0; border: 2px solid transparent; }
+.col { display: grid; grid-template-rows: 18px 20px var(--cell) var(--cell) 18px; row-gap: 3px; border-radius: 10px; padding: 4px 0; border: 2px solid transparent; }
 .col:hover { background: var(--ov0); }
 .col.on { background: var(--ov2); border-color: var(--accent); }
+.wx { vertical-align: -4px; flex: none; }
+.col .w { display: grid; place-items: center; }
+.wxpill { position: absolute; display: flex; align-items: center; gap: 4px; padding: 2px 8px 2px 5px; border-radius: 999px; background: var(--chip); color: var(--chip-ink); border: 1.5px solid var(--chip-line); font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; }
+.wxpill .wx { vertical-align: 0; }
 .col .h { color: var(--muted); font-size: 13px; text-align: center; }
 .col.on .h { color: var(--accent); font-weight: 600; }
 .col .per { text-align: center; font-weight: 600; color: var(--gray); font-variant-numeric: tabular-nums; align-self: center; }
@@ -226,7 +230,7 @@ input[type=range].idle { opacity: 0.45; }
     <div class="hhead"><h2 id="htitle">Ora per ora</h2><span class="now" id="hnow"></span><button class="btn" id="allday" hidden>Torna alla giornata intera</button><span class="hint">Trascina il cursore o clicca un'ora</span></div>
     <div class="grid">
       <div class="slider"><span>Ora</span><input type="range" id="cursor" min="8" max="19" step="1" value="8" aria-label="Ora della giornata"></div>
-      <div class="labs"><span class="lab" style="padding:0">h</span><span class="lab" id="labw"></span><span class="lab" id="labs"></span><span class="lab" style="padding:0;align-items:center"><span class="t">periodo</span><span class="s">s</span></span></div>
+      <div class="labs"><span class="lab" style="padding:0">h</span><span class="lab" id="labx" style="padding:0;align-items:center"></span><span class="lab" id="labw"></span><span class="lab" id="labs"></span><span class="lab" style="padding:0;align-items:center"><span class="t">periodo</span><span class="s">s</span></span></div>
       <div id="cols" style="display:contents"></div>
     </div>
   </div>
@@ -264,14 +268,16 @@ const WL = { bar: ["#C3CFDE", "#A6E0B9", "#5CCB85", "#1F9E4B", "#F08A1D", "#DD3A
 const SL = { bar: ["#C3CFDE", "#A2CEF5", "#55A6F0", "#2272E0", "#B79AF0", "#7C3AED"], txt: ["#51627D", "#2A7FCC", "#1C68C6", "#1450B8", "#8556D0", "#6A2BD0"] };
 const WINDC = (k, kind = "txt") => (light() ? WL[kind][k > 30 ? 5 : k > 20 ? 4 : k > 16 ? 3 : k > 13 ? 2 : k > 11 ? 1 : 0] : WINDC_D(k));
 const SEAC = (m, kind = "txt") => (light() ? SL[kind][m > 2 ? 5 : m > 1.5 ? 4 : m >= 1 ? 3 : m >= 0.5 ? 2 : m >= 0.25 ? 1 : 0] : SEAC_D(m));
-// Un'ora: [vento kn, raffica kn, direzione, scarto tra i modelli, onda m, periodo s, direzione onda]
+// Un'ora: [vento kn, raffica kn, direzione, scarto tra i modelli, onda m, periodo s, direzione onda, codice meteo, nuvole %, pioggia mm]
 const blend = (hw, hm, i, k) => {
   const ws = WIND.map(m => hw["wind_speed_10m_" + m]?.[i]), all = ws.filter(v => v != null); if (!all.length) return null;
   const rest = ws.slice(1).filter(v => v != null), med = rest.length ? median(rest) : null, i2 = ws[0];
   const est = i2 != null && med != null ? (i2 + med) / 2 : i2 ?? med, gusts = WIND.map(m => hw["wind_gusts_10m_" + m]?.[i]).filter(v => v != null);
   const wd = hw.wind_direction_10m_icon_eu?.[i] ?? hw.wind_direction_10m_ecmwf_ifs025?.[i] ?? null, r1 = v => (v == null ? null : Math.round(v * 10) / 10);
   const sea = k < 0 ? [] : WAVE.map(m => [hm["wave_height_" + m]?.[k], hm["wave_period_" + m]?.[k], hm["wave_direction_" + m]?.[k]]).filter(x => x[0] != null), top = sea.reduce((a, x) => (!a || x[0] > a[0] ? x : a), null);
-  return [r1(est), r1(gusts.length ? median(gusts) : null), wd, r1(Math.max(...all) - Math.min(...all)), top ? top[0] : null, top ? r1(top[1]) : null, top ? top[2] : null];
+  // Meteo: il codice dal primo modello che lo dà, le nuvole in media tra i modelli, la pioggia come mediana
+  const of = v => WIND.map(m => hw[v + "_" + m]?.[i]).filter(x => x != null), wc = ["icon_eu", "ecmwf_ifs025", "italia_meteo_arpae_icon_2i", "meteofrance_seamless", "gfs_seamless"].map(m => hw["weather_code_" + m]?.[i]).find(x => x != null) ?? null, cc = of("cloud_cover"), pr = of("precipitation");
+  return [r1(est), r1(gusts.length ? median(gusts) : null), wd, r1(Math.max(...all) - Math.min(...all)), top ? top[0] : null, top ? r1(top[1]) : null, top ? top[2] : null, wc, cc.length ? Math.round(mean(cc)) : null, pr.length ? r1(median(pr)) : null];
 };
 const rate = (kn, m, s) => { const k = Math.round(kn), h = m == null ? 0 : Math.round(m * 10) / 10;
   return { ws: k <= 8 ? 0 : k <= 12 ? 1 : k <= 15 ? 2 : 3, wr: k > 22, hs: h >= 1 || (h >= 0.5 && (s || 0) > 7) ? 3 : h >= 0.7 ? 2 : h >= 0.4 ? 1 : 0, hr: h >= 2 }; };
@@ -288,6 +294,18 @@ const judge = rows => {
     conf: spread < 4 ? "Modelli concordi" : spread < 7 ? "Modelli incerti" : "Modelli discordi", wh: top?.[4] ?? null, wt: top?.[5] ?? null, wdeg: top?.[6] ?? null };
 };
 const hourJ = r => (!r || r[0] == null ? null : { ...rate(r[0], r[4], r[5]), verdict: r[0] >= 11 && r[0] <= 25 ? "wing" : r[4] >= 0.5 && (r[5] || 0) >= 4 && r[0] < 12 ? "surf" : "no", kn: r[0], gust: r[1], deg: r[2], wh: r[4], wt: r[5], wdeg: r[6] });
+// Il meteo di un insieme di ore (un'ora, la giornata di uno spot, la giornata di più spot): è la media delle previsioni.
+// Temporale o pioggia se riguardano una buona parte delle ore; altrimenti decide la copertura media del cielo.
+const WX = { sun: "sereno", few: "poco nuvoloso", part: "parzialmente nuvoloso", cloud: "nuvoloso", fog: "nebbia", shower: "variabile con qualche pioggia", drizzle: "pioggia leggera", rain: "pioggia", storm: "temporale" };
+const wxOf = rows => { const v = (rows || []).filter(r => r && (r[7] != null || r[8] != null)); if (!v.length) return null;
+  const wet = r => (r[9] != null ? r[9] >= 0.1 : r[7] >= 51 && r[7] <= 99), share = f => v.filter(f).length / v.length, rain = v.filter(wet), rs = rain.length / v.length;
+  if (share(r => r[7] >= 95 && wet(r)) >= 0.25) return "storm";
+  if (rs >= 0.4) return mean(rain.map(r => r[9] ?? ([63, 65, 81, 82].includes(r[7]) ? 3 : 0.5))) >= 2 ? "rain" : "drizzle";
+  if (rs >= 0.15) return "shower";
+  if (share(r => r[7] === 45 || r[7] === 48) >= 0.5) return "fog";
+  const c = mean(v.map(r => r[8] ?? (r[7] >= 3 ? 100 : r[7] === 2 ? 60 : r[7] === 1 ? 30 : 0)));
+  return c < 20 ? "sun" : c < 45 ? "few" : c < 80 ? "part" : "cloud"; };
+const dayRows = rows => (rows || []).slice(8 - H0, 19 - H0);   // le ore di luce che contano: 8–18
 const rank = j => (!j ? -1 : (j.ws + j.hs) * 1000 - (j.wr ? 500 : 0) - (j.hr ? 500 : 0) + (j.verdict === "wing" ? 200 : j.verdict === "surf" ? 100 : 0) + j.kn);
 const topOf = js => js.reduce((b, j, i) => (rank(j) > rank(js[b]) ? i : b), 0);
 
@@ -336,7 +354,7 @@ async function load() {
     const q = "latitude=" + SPOTS.map(s => s.lat) + "&longitude=" + SPOTS.map(s => s.lon) + "&timezone=Europe%2FRome&forecast_days=7";
     const get = async url => { const r = await fetch(url); if (!r.ok) throw new Error("HTTP " + r.status); const d = await r.json(); return Array.isArray(d) ? d : [d]; };
     const [w, m] = await Promise.all([
-      get("https://api.open-meteo.com/v1/forecast?" + q + "&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m&wind_speed_unit=kn&cell_selection=sea&models=" + WIND),
+      get("https://api.open-meteo.com/v1/forecast?" + q + "&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code,cloud_cover,precipitation&wind_speed_unit=kn&cell_selection=sea&models=" + WIND),
       get("https://marine-api.open-meteo.com/v1/marine?" + q + "&hourly=wave_height,wave_period,wave_direction&models=" + WAVE)]);
     const days = [...new Set(w[0].hourly.time.map(x => x.slice(0, 10)))], idx = new Map(days.map((d, i) => [d, i]));
     const s = SPOTS.map((_, i) => { const hw = w[i].hourly, hm = m[i]?.hourly ?? { time: [] }, out = days.map(() => Array(HOURS).fill(null)), seaAt = new Map(hm.time.map((x, k) => [x, k]));
@@ -360,6 +378,16 @@ const arrow = (deg, color = "currentColor", size = 16) => deg == null ? "" : '<s
 const icon = (sea, color) => sea
   ? '<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="' + color + '" stroke-width="2" stroke-linecap="round"><path d="M2 6q4-3 8 0t8 0M2 10.5q4-3 8 0t8 0M2 15q4-3 8 0t8 0"/></svg>'
   : '<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="' + color + '" stroke-width="2" stroke-linecap="round"><path d="M2 8h10a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M2 16h5"/></svg>';
+// Le icone del meteo, a colori
+const wxIcon = (kind, size = 18) => { if (!kind) return "";
+  const sun = (x, y, r) => { let d = ""; for (let a = 0; a < 8; a++) { const c = Math.cos(a * Math.PI / 4), n = Math.sin(a * Math.PI / 4); d += "M" + (x + c * (r + 1.8)).toFixed(1) + " " + (y + n * (r + 1.8)).toFixed(1) + "L" + (x + c * (r + 3.6)).toFixed(1) + " " + (y + n * (r + 3.6)).toFixed(1); }
+      return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="var(--wx-sun)"/><path d="' + d + '" stroke="var(--wx-sun)" stroke-width="1.8" stroke-linecap="round"/>'; };
+  const cloud = (dy, c, k = 1, dx = 0) => '<path transform="translate(' + dx + " " + dy + ") scale(" + k + ')" fill="' + c + '" d="M7 19h10.5a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 7.3 9.6 4.7 4.7 0 0 0 7 19z"/>';
+  const drops = (n, long) => { let d = ""; for (let i = 0; i < n; i++) { const x = 12 + (i - (n - 1) / 2) * 4.4; d += "M" + (x + 0.7) + " 18.6l-" + (long ? 1.6 : 0.8) + " " + (long ? 4 : 2); } return '<path d="' + d + '" stroke="var(--wx-rain)" stroke-width="1.9" stroke-linecap="round"/>'; };
+  const g = { sun: sun(12, 12, 4.6), few: sun(10, 9.5, 4) + cloud(8.6, "var(--wx-cloud)", 0.62, 7.6), part: sun(8.2, 8, 3.2) + cloud(3, "var(--wx-cloud)", 0.92, 1.6), cloud: cloud(-2.5, "var(--wx-dark)", 0.7, 7.5) + cloud(2, "var(--wx-cloud)", 0.92, -0.5),
+    fog: cloud(-3.5, "var(--wx-cloud)") + '<path d="M5 18.5h14M7.5 22h9" stroke="var(--wx-dark)" stroke-width="1.8" stroke-linecap="round"/>', shower: sun(7.6, 6.6, 2.8) + cloud(-1.5, "var(--wx-cloud)", 0.92, 1.6) + drops(2, false),
+    drizzle: cloud(-3.5, "var(--wx-cloud)") + drops(2, false), rain: cloud(-3.5, "var(--wx-dark)") + drops(3, true), storm: cloud(-3.5, "var(--wx-dark)") + '<path d="M13 14.5l-3.2 4.3h2.6l-1.2 4 4-5h-2.6l1.4-3.3z" fill="var(--wx-sun)"/>' }[kind];
+  return '<svg class="wx" style="width:' + size + "px;height:" + size + 'px" viewBox="0 0 24 24" fill="none" role="img" aria-label="' + WX[kind] + '"><title>' + WX[kind] + "</title>" + g + "</svg>"; };
 // I segni sul mare: n frecce di vento, n creste d'onda con la punta bianca
 const gustG = (deg, n, color) => { let d = ""; for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 15; d += "M" + x + " 21V-21M" + (x - 6) + " -9L" + x + " -21L" + (x + 6) + " -9"; } return '<g transform="rotate(' + (deg + 180) + ')" fill="none" stroke="' + color + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></g>'; };
 const crestG = (deg, n, color) => { let d = ""; for (let i = 0; i < n; i++) { const y = -((i - (n - 1) / 2) * 12 - 5); d += "M-21 " + y + "q10.5 -9 21 0t21 0"; }
@@ -403,7 +431,10 @@ function render() {
     return '<button class="chip' + (i === v.sel ? " on" : "") + (LIVE[i] ? " wide" : "") + '" data-spot="' + i + '" style="' + b + '"><b>' + (compact ? '<i class="n"><b>' + NUM[i] + "</b></i>" : "") + esc(s.name) + "</b>" + row(false, j ? Math.round(j.kn) : "–", j?.deg, j?.ws ?? 0, j?.wr) + row(true, j?.wh != null ? n1(j.wh) : "–", j?.wdeg, j?.hs ?? 0, j?.hr, j?.wt) + liveRow(i) + "</button>"; };
   const mapEl = document.getElementById("map"), grid = document.getElementById("chipgrid"); mapEl.classList.toggle("compact", compact); grid.hidden = !compact;
   grid.innerHTML = compact ? [0, 1, 2, 6, 5, 4, 3, 7].map(i => chipOf(SPOTS[i], i)).join("") : "";
-  mapEl.innerHTML = svg + (compact ? mapLive(2, "left:50.5%;top:1%;transform:translateX(-50%)", false, NUM[2]) + mapLive(3, "left:1%;bottom:1%", true, NUM[3]) : SPOTS.map(chipOf).join(""));
+  // Il meteo a colpo d'occhio: la media degli spot di ogni tratto di costa, nella giornata o nell'ora scelta
+  const zone = (name, ids, style) => { const k = wxOf(ids.flatMap(i => S.hr == null ? dayRows(S.fc.s[i][S.day]) : [S.fc.s[i][S.day]?.[S.hr - H0]])); return k ? '<span class="wxpill" style="' + style + '" title="Meteo medio degli spot a ' + name.toLowerCase() + ": " + WX[k] + '">' + wxIcon(k, 20) + name + "</span>" : ""; };
+  const zones = zone("Ovest", [4], compact ? "left:1.5%;top:14%" : "left:0.6%;top:1.3%") + zone("Nord", [0, 1, 2, 6, 5], compact ? "right:1.5%;top:1%" : "right:0.6%;top:23%") + zone("Sud", [3, 7], compact ? "right:1.5%;bottom:1.5%" : "right:0.6%;bottom:0.8%");
+  mapEl.innerHTML = svg + zones + (compact ? mapLive(2, "left:50.5%;top:1%;transform:translateX(-50%)", false, NUM[2]) + mapLive(3, "left:1%;bottom:1%", true, NUM[3]) : SPOTS.map(chipOf).join(""));
   // Le linee: dal punto al bordo del suo riquadro, misurato dov'è davvero
   const mw = mapEl.clientWidth || 1, mh = mapEl.clientHeight || 1; let links = "";
   mapEl.querySelectorAll(".chip").forEach((el, i) => { const [x, y] = pos(i), l = el.offsetLeft / mw * W, r = (el.offsetLeft + el.offsetWidth) / mw * W, t = el.offsetTop / mh * H, b = (el.offsetTop + el.offsetHeight) / mh * H;
@@ -416,9 +447,11 @@ function render() {
   const c = (i, html, cls = "") => '<td data-day="' + i + '" class="' + cls + (i === S.day ? " col-on" : "") + '">' + html + "</td>", wk = v.week;
   const tr = (label, f, cls = "") => "<tr><td>" + label + "</td>" + wk.map((j, i) => c(i, j ? f(j) : "–", cls)).join("") + "</tr>";
   document.getElementById("week").innerHTML = "<table><tr><th>Migliore</th>" + v.days.map((d, i) => '<th><button class="daybtn' + (i === S.day ? " on" : "") + '" data-day="' + i + '">' + esc(d.label) + "</button></th>").join("") + "</tr>"
+    + "<tr><td>" + wxIcon("sun", 15) + " meteo</td>" + v.days.map((d, i) => c(i, wxIcon(wxOf(S.fc.s.flatMap(sp => dayRows(sp[i]))), 18) || "–")).join("") + "</tr>"
     + "<tr><td>" + icon(false, "var(--gray)") + " vento</td>" + v.days.map((d, i) => c(i, stars(d.b?.ws ?? 0, d.b?.wr))).join("") + "</tr>"
     + "<tr><td>" + icon(true, "var(--gray)") + " onda</td>" + v.days.map((d, i) => c(i, stars(d.b?.hs ?? 0, d.b?.hr))).join("") + "</tr>"
     + '<tr class="sep"><td>' + esc(SPOTS[v.sel].name) + "</td>" + wk.map((j, i) => c(i, j ? (j.verdict === "wing" ? "Wing" : j.verdict === "surf" ? "Surf" : "–") : "")).join("") + "</tr>"
+    + "<tr><td>" + wxIcon("sun", 15) + " meteo</td>" + v.days.map((d, i) => c(i, wxIcon(wxOf(dayRows(S.fc.s[v.sel][i])), 18) || "–")).join("") + "</tr>"
     + tr("nodi", j => '<span style="color:' + WINDC(j.kn) + '">' + Math.round(j.kn) + "</span>", "num") + tr("raffica", j => Math.round(j.gust))
     + tr("dir. vento", j => arrow(j.deg, "var(--gray)")) + tr("metri", j => j.wh == null ? "–" : '<span style="color:' + SEAC(j.wh) + '">' + n1(j.wh) + "</span>", "num")
     + tr("dir. onda", j => arrow(j.wdeg, "var(--gray)")) + tr("periodo", j => j.wt == null ? "–" : Math.round(j.wt) + " s") + tr("modelli", j => '<span class="conf">' + j.conf.replace("Modelli ", "") + "</span>") + "</table>";
@@ -426,12 +459,12 @@ function render() {
   // Ore
   const cell = (r, sea) => { const k = r?.[sea ? 4 : 0], deg = r?.[sea ? 6 : 2];
     return '<span class="cell"><span>' + (k == null ? "–" : sea ? n1(k) : Math.round(k)) + '</span><span class="bar" style="height:calc((var(--cell) - 36px) * ' + Math.min(1, (k || 0) / (sea ? 3 : 30)).toFixed(3) + ");background:" + (k == null ? "var(--ov3)" : (sea ? SEAC : WINDC)(k, "bar")) + '"></span>' + (arrow(deg, "var(--gray)", 14) || '<span style="height:14px"></span>') + "</span>"; };
-  let cols = ""; for (let h = B0; h < B0 + BN; h++) cols += '<button class="col' + (h === S.hr ? " on" : "") + '" data-hour="' + h + '" aria-pressed="' + (h === S.hr) + '"><span class="h">' + h + "</span>" + cell(v.rows[h - H0], false) + cell(v.rows[h - H0], true) + '<span class="per">' + (v.rows[h - H0]?.[5] == null ? "–" : Math.round(v.rows[h - H0][5]) + " s") + "</span></button>";
+  let cols = ""; for (let h = B0; h < B0 + BN; h++) cols += '<button class="col' + (h === S.hr ? " on" : "") + '" data-hour="' + h + '" aria-pressed="' + (h === S.hr) + '"><span class="h">' + h + '</span><span class="w">' + wxIcon(wxOf([v.rows[h - H0]]), 18) + "</span>" + cell(v.rows[h - H0], false) + cell(v.rows[h - H0], true) + '<span class="per">' + (v.rows[h - H0]?.[5] == null ? "–" : Math.round(v.rows[h - H0][5]) + " s") + "</span></button>";
   document.getElementById("cols").innerHTML = cols;
   document.getElementById("htitle").textContent = SPOTS[v.sel].name + " · " + v.days[S.day].label;
   document.getElementById("hnow").textContent = S.hr == null ? "Giornata intera" : "Ore " + S.hr + ":00 su tutta la mappa";
   document.getElementById("allday").hidden = S.hr == null;
-  document.getElementById("labw").innerHTML = icon(false, "var(--gray)") + '<span class="t">kn</span>'; document.getElementById("labs").innerHTML = icon(true, "var(--gray)") + '<span class="t">m</span>';
+  document.getElementById("labx").innerHTML = wxIcon("sun", 16) + '<span class="t">meteo</span>'; document.getElementById("labw").innerHTML = icon(false, "var(--gray)") + '<span class="t">kn</span>'; document.getElementById("labs").innerHTML = icon(true, "var(--gray)") + '<span class="t">m</span>';
   const cur = document.getElementById("cursor"); cur.classList.toggle("idle", S.hr == null); if (S.hr != null && +cur.value !== S.hr) cur.value = S.hr;
   slots(v);
 }
