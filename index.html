@@ -355,7 +355,7 @@ input[type=range].idle { opacity: 0.45; }
         <h3>Come si usa</h3>
         <ul>
           <li><strong>La mappa</strong> mostra gli otto spot, numerati. Sotto la mappa c'è un riquadro per ogni spot con lo stesso numero: vento in nodi con la direzione, altezza dell'onda in metri con il periodo in secondi, meteo e due voti da una a tre iconcine, uno per il vento e uno per l'onda. Tocca un riquadro o un punto per scegliere lo spot.</li>
-          <li><strong>Le linee sulla mappa</strong> mostrano il vento previsto su tutta la zona: scorrono verso dove soffia e hanno il colore della scala dei nodi. Con poco vento sono rade, lente e tenui; con vento forte sono tante, veloci e piene. Al largo il vento è spesso più forte che a riva: vicino a ogni spot le linee seguono la previsione di quello spot. Accanto a ogni spot, il segno dell'onda con la direzione, l'altezza in metri e il periodo in secondi.</li>
+          <li><strong>Il vento sulla mappa</strong>: il mare prende in trasparenza il colore della scala dei nodi e le linee bianche scorrono verso dove soffia. Con poco vento le linee sono rade, lente e tenui; con vento forte sono tante, veloci e piene. Vicino a ogni spot colore e linee seguono la previsione di quello spot. Accanto a ogni spot, il segno dell'onda con la direzione, l'altezza in metri e il periodo in secondi.</li>
           <li><strong>Zoom</strong>: sul telefono allarga la mappa con due dita e spostala con un dito; su computer usa i tasti + e − in alto a destra, che ingrandiscono attorno allo spot scelto. Il tasto con i quattro angoli riporta alla vista intera. Si arriva fino a 10 volte: i punti si spostano sulla posizione vera dello spot e il rilievo mostra golfi, promontori e isole. Il vento resta quello dei modelli meteo, che non vedono il singolo promontorio: vicino a ogni spot la mappa segue la previsione di quello spot.</li>
           <li><strong>La settimana</strong> mostra, giorno per giorno, il meteo medio di tutti gli spot e i voti di vento e onda dello spot migliore. Tocca la colonna di un giorno: la mappa e la tabella delle ore passano a quel giorno, su Mondello.</li>
           <li><strong>Ora per ora</strong>: la tabella in basso segue lo spot e il giorno scelti, dalle 8 alle 19, con meteo, nodi, metri d'onda, direzioni e periodo. Tocca un'ora e tutta la mappa passa a quell'ora; «Giornata intera» riporta al riassunto.</li>
@@ -381,7 +381,7 @@ input[type=range].idle { opacity: 0.45; }
         <h3>I voti e i colori</h3>
         <ul>
           <li><strong>Voto del vento</strong>, in iconcine di vento: nessuna fino a 8 nodi, una da 9 a 12, due da 13 a 15, tre da 16 nodi in su.</li>
-          <li><strong>Colore del vento</strong>, lo stesso nei numeri, nelle iconcine, nelle colonne delle ore e sulla mappa: viola e blu sotto i 9 nodi; verde da 9 a 23 nodi, dal più chiaro al più scuro; poi giallo, arancione, rosso e magenta per il vento forte.</li>
+          <li><strong>Colore del vento</strong>, lo stesso nei numeri, nelle iconcine, nelle colonne delle ore e sulla mappa: viola sotto i 9 nodi, dal più chiaro al più scuro; verde da 9 a 23 nodi, dal più chiaro al più scuro; poi giallo, arancione, rosso e magenta per il vento forte.</li>
           <li><strong>Onda</strong>, per altezza: fino a 0,3 m bianco, nessuna iconcina e una linea bianca sulla mappa; da 0,4 a 0,7 m azzurro chiaro, una iconcina e una linea; da 0,8 a 1,2 m blu cobalto, due iconcine e due linee; da 1,3 a 1,8 m blu scuro, tre iconcine e tre linee; da 1,9 a 2,5 m viola, tre e tre; da 2,6 m rosso, tre e tre. Il periodo è indicato accanto ma non cambia il voto.</li>
           <li><strong>Wing</strong> compare quando ci sono almeno due ore di fila tra 11 e 25 nodi fra le 10 e le 18, con raffiche entro i 35 nodi. <strong>Surf</strong> compare quando per tre ore di fila l'onda è almeno 0,5 m con periodo di almeno 4 secondi e il vento resta sotto i 12 nodi.</li>
           <li><strong>Il valore della giornata</strong>: per il vento è la media delle ore buone tra le 10 e le 18; per l'onda è l'ora con l'onda più alta tra le 8 e le 17.</li>
@@ -417,7 +417,7 @@ input[type=range].idle { opacity: 0.45; }
           <h3>Spots</h3>
           <p>Mondello (Palermo), Isola delle Femmine, Magaggiari (Cinisi), Ciammarita (Trappeto), Salinelle (Lascari, near Cefalù), Lo Stagnone lagoon (Marsala), Puzziteddu (Campobello di Mazara) and Porto Palo di Menfi.</p>
           <h3>Ratings</h3>
-          <p>Wind rating: one icon from 9 knots, two from 13, three from 16. Wind colour is the same everywhere: violet and blue below 9 knots, green from 9 to 23 knots (light to dark), then yellow, orange, red and magenta. Waves by height: white up to 0.3 m (no icon), light blue 0.4–0.7 m (one), cobalt 0.8–1.2 m (two), dark blue 1.3–1.8 m (three), violet 1.9–2.5 m, red from 2.6 m.</p>
+          <p>Wind rating: one icon from 9 knots, two from 13, three from 16. Wind colour is the same everywhere: violet below 9 knots (light to dark), green from 9 to 23 knots (light to dark), then yellow, orange, red and magenta. Waves by height: white up to 0.3 m (no icon), light blue 0.4–0.7 m (one), cobalt 0.8–1.2 m (two), dark blue 1.3–1.8 m (three), violet 1.9–2.5 m, red from 2.6 m.</p>
         </section>
         <section>
           <h3>Weather models and data</h3>
@@ -456,8 +456,8 @@ const card = d => ["N", "NE", "E", "SE", "S", "SO", "O", "NO"][Math.round(d / 45
 const median = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
 // Scala di colore del vento, una sola per tutto il sito: [nodi, sulla mappa, su fondo scuro, su fondo chiaro].
-// Viola e blu sotto i 9 nodi; da 9 a 23 un solo verde, dal più chiaro al più scuro; poi giallo, ocra, arancio, rosso, magenta.
-const WSC = [[0, "#7A4BC4", "#C3B0F5", "#6A3FB8"], [4, "#5A55C8", "#B4B8FA", "#4A50C0"], [8.4, "#4A78D0", "#A9C8FA", "#3566C4"],
+// Viola sotto i 9 nodi, dal più chiaro al più scuro; da 9 a 23 un solo verde, dal più chiaro al più scuro; poi giallo, ocra, arancio, rosso, magenta.
+const WSC = [[0, "#E6D9FF", "#EDE3FF", "#A98AE0"], [4.5, "#A67EEC", "#C4A6F8", "#7A4ECB"], [8.4, "#5A2CB0", "#9C6DEC", "#4A1F9C"],
   [9, "#C8F5BE", "#D4FACB", "#45AD62"], [13, "#8CE18C", "#9AE89A", "#2B9750"], [16, "#50C869", "#5CD06E", "#1C8242"], [19.5, "#28A550", "#2FB257", "#116B34"], [23, "#0E7834", "#17913F", "#0A4F22"],
   [27, "#C8CC55", "#D6D95C", "#7F8200"], [31, "#D4B048", "#E2BC4C", "#A07400"], [35, "#D99442", "#E89E46", "#B46000"], [39, "#D2783E", "#E48446", "#B84A1E"], [43, "#C45A40", "#EC6A50", "#B03028"], [47, "#B84858", "#F0607A", "#A82848"], [53, "#D058A8", "#F070C4", "#B03080"]];
 const hex3 = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -617,8 +617,8 @@ const wxIcon = (kind, size = 18, at) => { if (!kind) return "";
 const SUNG = '<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="var(--gray)" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="3.2"/><path d="M10 2v1.8M10 16.2V18M2 10h1.8M16.2 10H18M4.3 4.3l1.3 1.3M14.4 14.4l1.3 1.3M4.3 15.7l1.3-1.3M14.4 5.6l1.3-1.3"/></svg>';
 // I segni sul mare: n frecce di vento, n creste d'onda con la punta bianca
 const gustG = (deg, n, color) => { let d = ""; for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 15; d += "M" + x + " 21V-21M" + (x - 6) + " -9L" + x + " -21L" + (x + 6) + " -9"; } return '<g transform="rotate(' + (deg + 180) + ')" fill="none" stroke="' + color + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></g>'; };
-const crestG = (deg, n, color, halo) => { let d = ""; for (let i = 0; i < n; i++) { const y = -((i - (n - 1) / 2) * 12 - 5); d += "M-21 " + y + "q10.5 -9 21 0t21 0"; } const tip = "M-8 " + (-13 - (n - 1) * 6 + 12) + "L0 " + (-22 - (n - 1) * 6 + 12) + "L8 " + (-13 - (n - 1) * 6 + 12);
-  return '<g transform="rotate(' + (deg + 180) + ')" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="' + halo + '" stroke-width="7.5" d="' + d + tip + '"/><path stroke="' + color + '" stroke-width="4.4" d="' + d + tip + '"/></g>'; };
+const crestG = (deg, n, color) => { let d = ""; for (let i = 0; i < n; i++) { const y = -((i - (n - 1) / 2) * 12 - 5); d += "M-21 " + y + "q10.5 -9 21 0t21 0"; } const t = -(n - 1) * 6 - 7;   // la punta sta un po' staccata dalla prima cresta
+  return '<g transform="rotate(' + (deg + 180) + ')" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="' + color + '" stroke-width="4.6" d="' + d + "M-8 " + t + "L0 " + (t - 9) + "L8 " + t + '"/></g>'; };
 
 function view() {
   const fc = S.fc, di = S.day, pick = d => fc.s.map(s => judge(s[d]));
@@ -670,16 +670,18 @@ function localField(g, spots) { const R2 = 105 * 105, res = spots.map(sp => { co
     if (tw > 0) { const n = Math.max(1, tw); u += du / n; v += dv / n; sp = Math.max(0, sp + ds / n); }
     return [u, v, sp]; }; }
 const cellRnd = (ix, iy, s) => { let h = (Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + Math.imul(s + 1, 1274126177)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+let COAST2D = null;
 function drawField(cv, V, compact, spots, avoid) { if (!cv || !S.grid || !S.fc || !V.cw || !V.ch) return;
   const dpr = Math.min(2, window.devicePixelRatio || 1), k = V.cw * dpr / V.w; cv.width = Math.round(V.cw * dpr); cv.height = Math.round(V.ch * dpr);
   const ctx = cv.getContext("2d"), g0 = gridNow(), F = localField(g0, spots), VH = 680;
   // 1. il colore: una piccola immagine, un punto ogni 20 unità, poi ingrandita e sfumata dal browser. Viene solo dalla griglia, che varia dolcemente: niente aloni attorno agli spot.
   const step = 20, nx = W / step + 1, ny = VH / step + 1, small = document.createElement("canvas"); small.width = nx; small.height = ny; const sc = small.getContext("2d"), im = sc.createImageData(nx, ny);
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const sp = gridAt(g0.ws, i * step, j * step), o = (j * nx + i) * 4; if (sp == null) continue; const c = rampAt(RAMP_W, sp); im.data[o] = c[0]; im.data[o + 1] = c[1]; im.data[o + 2] = c[2]; im.data[o + 3] = c[3] * 255; }
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const f = F(i * step, j * step), o = (j * nx + i) * 4; if (!f) continue; const c = windRGB(f[2], 1); im.data[o] = c[0]; im.data[o + 1] = c[1]; im.data[o + 2] = c[2]; im.data[o + 3] = 150; }
   sc.putImageData(im, 0, 0);
   ctx.setTransform(k, 0, 0, k, -V.x * k, -V.y * k); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
-  ctx.globalAlpha = 0.3 * (1 - 0.62 * Math.min(1, (V.k - 1) / 2));   // solo un velo: l'intensità la dicono le frecce.   // ingrandendo il colore del vento si ritira quasi del tutto: da vicino contano mare, costa e rilievo, e la direzione la danno le linee
-  ctx.drawImage(small, -step / 2, -step / 2, nx * step, ny * step); ctx.globalAlpha = 1;
+  ctx.drawImage(small, -step / 2, -step / 2, nx * step, ny * step);
+  // solo il mare: la terra si toglie con il profilo della costa
+  ctx.globalCompositeOperation = "destination-out"; ctx.fill(COAST2D || (COAST2D = new Path2D(COASTP))); ctx.globalCompositeOperation = "source-over";
   startFlow(cv.nextElementSibling, V, F, avoid || []); }
 // 2. Le linee del vento: tante piccole scie che scorrono verso dove soffia. Colore dalla scala dei nodi; più vento, più scie e più veloci.
 const FLOW = { cv: null, V: null, F: null, P: [], raf: 0, last: 0, col: {} };
@@ -704,7 +706,7 @@ function flowStep(fade) { const ctx = FLOW.ctx, V = FLOW.V, F = FLOW.F, dpr = FL
     const k = Math.round(f[2]); (seg[k] || (seg[k] = [])).push((p.x - V.x) * kp, (p.y - V.y) * kp, (nx - V.x) * kp, (ny - V.y) * kp); p.x = nx; p.y = ny; p.life--; }
   ctx.lineCap = "round";
   // poco vento: scie rade, lente, sottili e tenui; vento forte: tante, veloci, spesse e piene
-  for (const k in seg) { const a = seg[k]; ctx.lineWidth = (1 + Math.min(1, k / 26) * 0.9) * dpr; ctx.globalAlpha = Math.min(1, 0.2 + k / 30); ctx.beginPath(); for (let i = 0; i < a.length; i += 4) { ctx.moveTo(a[i], a[i + 1]); ctx.lineTo(a[i + 2], a[i + 3]); } ctx.strokeStyle = flowCol(+k); ctx.stroke(); } ctx.globalAlpha = 1; }
+  for (const k in seg) { const a = seg[k]; ctx.lineWidth = (1 + Math.min(1, k / 26) * 1.1) * dpr; ctx.globalAlpha = Math.min(1, 0.3 + k / 26); ctx.beginPath(); for (let i = 0; i < a.length; i += 4) { ctx.moveTo(a[i], a[i + 1]); ctx.lineTo(a[i + 2], a[i + 3]); } ctx.strokeStyle = "#FFFFFF"; ctx.stroke(); } ctx.globalAlpha = 1; }
 
 // ---------- Zoom della mappa ----------
 // La vista: quale pezzo del disegno si vede. k = 1 è la vista intera; fino a ZMAX. Tutto ciò che sta sui punti (segni, numeri, meteo, webcam) resta della stessa misura sullo schermo: ingrandendo, gli spot si allontanano e i dettagli respirano.
@@ -774,11 +776,11 @@ function render() {
   SPOTS.forEach((_, i) => { const j = v.spots[i], [x, y] = pos(i), south = i === 3 || i === 7, on = i === v.sel;
     // Tutto ciò che sta attorno al punto è in un gruppo che resta della stessa misura sullo schermo, qualunque sia lo zoom
     svg += '<g data-spot="' + i + '" style="cursor:pointer" transform="translate(' + f1(x) + " " + f1(y) + ") scale(" + u.toFixed(4) + ')">';
-    if (j?.wdeg != null && j.wh != null) { const [dx, dy, where] = sign(i, x), lv = seaIdx(j.wh), col = SEA.map[lv], halo = lv < 2 ? "#04112BE6" : "#FFFFFFF0", tx = where === "left" ? dx - (compact ? 33 : 30) : dx, anchor = where === "left" ? "end" : "middle", ty = where === "up" ? dy - (compact ? 60 : 54) : where === "down" ? dy + (compact ? 48 : 44) : dy - 4;
+    if (j?.wdeg != null && j.wh != null) { const [dx, dy, where] = sign(i, x), lv = seaIdx(j.wh), col = SEA.map[lv], tx = where === "left" ? dx - (compact ? 33 : 30) : dx, anchor = where === "left" ? "end" : "middle", ty = where === "up" ? dy - (compact ? 60 : 54) : where === "down" ? dy + (compact ? 48 : 44) : dy - 4;
       // l'altezza in metri e, sotto, il periodo in secondi
       avoid.push([x + dx * u, y + dy * u, 36 * u], [x + (where === "left" ? tx + 28 : tx) * u, y + (ty + 6) * u, (where === "left" ? 36 : 40) * u]);
-      svg += '<g transform="translate(' + dx + " " + dy + ") scale(" + (compact ? 1.12 : 1) + ')" class="sg">' + crestG(j.wdeg, SEA.linee[lv], col, halo) + '</g><text x="' + tx + '" y="' + ty + '" text-anchor="' + anchor + '" font-size="' + (compact ? 25 : 22) + '" font-weight="700" fill="' + col + '" style="stroke:' + halo + '">' + n1(j.wh) + ' m</text>'
-        + (j.wt == null ? "" : '<text x="' + tx + '" y="' + (ty + (compact ? 25 : 22)) + '" text-anchor="' + anchor + '" font-size="' + (compact ? 22 : 19) + '" font-weight="600" fill="var(--glyph)">' + Math.round(j.wt) + " s</text>"); }
+      svg += '<g transform="translate(' + dx + " " + dy + ") scale(" + (compact ? 1.12 : 1) + ')" class="sg">' + crestG(j.wdeg, SEA.linee[lv], col) + '</g><text x="' + tx + '" y="' + ty + '" text-anchor="' + anchor + '" font-size="' + (compact ? 22 : 19) + '" font-weight="600" fill="var(--glyph)">' + n1(j.wh) + ' m</text>'
+        + (j.wt == null ? "" : '<text x="' + tx + '" y="' + (ty + (compact ? 22 : 19)) + '" text-anchor="' + anchor + '" font-size="' + (compact ? 22 : 19) + '" font-weight="600" fill="var(--glyph)">' + Math.round(j.wt) + " s</text>"); }
     const fill = j && j.verdict !== "no" ? (j.verdict === "wing" ? "var(--wing)" : "var(--surf)") : "var(--nodot)";
     svg += '<circle r="' + (compact ? 17 : 13) + '" fill="' + fill + '" stroke="' + (on ? "var(--glyph)" : "var(--sea)") + '" stroke-width="' + (on ? (compact ? 5 : 4) : 2) + '"/><text y="' + (compact ? 8 : 6.5) + '" text-anchor="middle" font-size="' + (compact ? 23 : 18) + '" font-weight="700" fill="var(--dotink)" style="stroke:none">' + NUM[i] + "</text>";
     // ingrandendo compare anche il nome accanto al punto
