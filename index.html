@@ -637,7 +637,7 @@ document.addEventListener("click", e => {
   const cam = e.target.closest("[data-cam]"); if (cam) { openCam(+cam.dataset.cam); return; }
   const b = e.target.closest("[data-spot],[data-day],[data-hour]"); if (!b) return;
   if (b.dataset.spot != null) S.sel = +b.dataset.spot;
-  else if (b.dataset.day != null) { S.day = +b.dataset.day; S.hr = null; }
+  else if (b.dataset.day != null) { S.day = +b.dataset.day; }   // l'ora scelta resta: si toglie solo con «Torna alla giornata intera»
   else { const h = +b.dataset.hour; S.hr = S.hr === h ? null : h; }
   render();
 });
