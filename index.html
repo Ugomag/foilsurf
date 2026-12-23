@@ -43,7 +43,7 @@
   --display: "Space Grotesk", "Avenir Next", system-ui, sans-serif;
   --body: "Inter", -apple-system, "Helvetica Neue", system-ui, sans-serif;
   /* La pagina sta in una finestra: la mappa prende l'altezza che resta, poi crescono le colonne delle ore. */
-  --maph: clamp(270px, calc(100vh - 358px), min(420px, 25vw, calc((min(1280px, 94vw) - 460px) / 2.26)));
+  --maph: clamp(282px, calc(100vh - 358px), min(420px, calc((min(1280px, 94vw) - 770px) / 1.39)));   /* mappa, due colonne di riquadri e settimana devono stare affiancati */
   --cell: clamp(62px, calc((100vh - 770px) / 2 + 62px), 96px);
 }
 /* Modalità chiara: scelta con il tasto in alto e ricordata */
@@ -57,7 +57,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { margin: 0; background: var(--deep); color: var(--ink); font: 15px/1.4 var(--body); }
-body { padding: max(12px, env(safe-area-inset-top, 0px)) max(16px, 3vw, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(16px, 3vw, env(safe-area-inset-left, 0px)); -webkit-text-size-adjust: 100%; }
+body { padding: max(12px, env(safe-area-inset-top, 0px)) max(16px, min(3vw, 24px), env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(16px, min(3vw, 24px), env(safe-area-inset-left, 0px)); -webkit-text-size-adjust: 100%; }
 button, a, select, input { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -81,14 +81,16 @@ h1 span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pa
 .agenda { display: flex; align-items: center; gap: 8px; color: var(--gray); font-size: 13px; }
 select { font: inherit; height: 36px; border-radius: 10px; background: var(--ov1); color: var(--ink); border: 0; padding: 0 8px; }
 
-.top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: stretch; }
-@media (max-width: 1100px) { .top { grid-template-columns: minmax(0, 1fr); } }
+/* In alto, su schermo grande: la mappa, accanto gli otto riquadri degli spot su due colonne alte quanto la mappa, poi la settimana. */
+.top { display: grid; grid-template-columns: auto 300px minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.mapcol { display: contents; }
+@media (max-width: 1150px) { .top { grid-template-columns: minmax(0, 1fr); } .mapcol { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 10px; align-items: stretch; } }
 .panel { background: var(--plate); border-radius: 18px; }
 
 /* Mappa */
 .mapbox { overflow-x: auto; border-radius: 18px; }
 /* La mappa: un rilievo ombreggiato della Sicilia occidentale (ricavato dai dati di quota), sopra il campo di vento o di onda disegnato su una tela, sopra ancora punti, segni e riquadri. È scura anche con il tema chiaro, come una vista dal satellite. */
-.map { position: relative; height: var(--maph); aspect-ratio: 1400 / 620; background: #0E2B5C; border-radius: 18px; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.map { position: relative; height: var(--maph); aspect-ratio: 945 / 680; background: #0E2B5C; border-radius: 18px; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .map.zoomed { touch-action: none; cursor: grab; }
 /* Lo strato che si ingrandisce: rilievo, vento, punti e webcam. Riquadri, temperature e legenda restano fermi sopra. */
 .zl { position: absolute; inset: 0; z-index: 0; isolation: isolate; transform-origin: 0 0; background: var(--relief) 0 0 / 100% auto no-repeat; }
@@ -122,8 +124,8 @@ select { font: inherit; height: 36px; border-radius: 10px; background: var(--ov1
 .chip b { font: 600 13px/1.2 var(--body); }
 .chead { display: flex; align-items: center; justify-content: space-between; gap: 4px; height: 17px; }
 .chead .wx { margin-right: 9px; }
-.crow { display: grid; grid-template-columns: 17px 30px 18px auto 1fr; align-items: center; font-weight: 600; font-variant-numeric: tabular-nums; }
-.crow .stars { justify-self: end; }
+.crow { display: grid; grid-template-columns: 30px 18px auto 1fr; align-items: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.crow .marks { justify-self: end; }
 .now-row { display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 15px; font-weight: 600; white-space: nowrap; border-top: 1px solid var(--line); padding-top: 1px; min-width: 0; overflow: hidden; }
 .now-row .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--live); flex: none; }
 .now-row .lv { color: var(--live); }
@@ -149,7 +151,7 @@ select { font: inherit; height: 36px; border-radius: 10px; background: var(--ov1
 
 /* Settimana */
 .week { padding: 8px 10px; overflow: auto; height: var(--maph); }
-@media (max-width: 1100px) { .week { height: auto; } }
+@media (max-width: 1150px) { .week { height: auto; } }
 table { border-collapse: collapse; width: 100%; height: 100%; font-size: 13px; line-height: 1.2; font-variant-numeric: tabular-nums; }
 th, td { text-align: center; padding: 1px 2px; white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; color: var(--gray); font-weight: 400; padding-left: 0; }
@@ -159,12 +161,20 @@ td + td, th + th { border-left: 1px solid var(--line); }
 .daybtn.on { background: var(--ov3); }
 tr.sep td { border-top: 2px solid var(--ov4); padding-top: 3px; }
 tr.gap td { height: 7px; padding: 0; border: 0 !important; }
-@media (min-width: 1101px) and (max-height: 720px) { .week table { font-size: 12px; line-height: 1.08; } .week td.num { font-size: 14px; } .week .daybtn { padding: 1px 0; } .week .wx { width: 16px !important; height: 16px !important; vertical-align: -3px; } tr.sep td:first-child { font-size: 14px; } tr.gap td { height: 5px; } }
+@media (min-width: 1151px) and (max-height: 720px) { .week table { font-size: 12px; line-height: 1.08; } .week td.num { font-size: 14px; } .week .daybtn { padding: 1px 0; } .week .wx { width: 16px !important; height: 16px !important; vertical-align: -3px; } tr.sep td:first-child { font-size: 14px; } tr.gap td { height: 5px; } }
 th.bestlab { font-size: 11px; line-height: 1.05; color: var(--gray); font-weight: 600; }
 tr.sep td:first-child { color: var(--ink); font: 600 15px/1.2 var(--body); }
 td.num { font-weight: 600; font-size: 15px; }
-.stars { letter-spacing: 1px; font-size: 12px; }
-.stars i { font-style: normal; opacity: 0.18; }
+.tc { color: var(--cd); }
+:root[data-theme="light"] .tc { color: var(--cl); }
+:root[data-theme="light"] .chip.on .tc, :root[data-theme="light"] .map .tc { color: var(--cd); }
+.marks { display: inline-flex; gap: 1px; vertical-align: middle; }
+.marks svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; flex: none; }
+.marks svg.off { opacity: 0.2; }
+.week .marks { gap: 0; } .week .marks svg { width: 12px; height: 12px; }
+td.spotname { height: 84px; padding: 4px 0; vertical-align: middle; }
+td.spotname span { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 600; font-size: 12.5px; color: var(--ink); letter-spacing: 0.01em; }
+tr.bestrow td:first-child { line-height: 1.1; font-weight: 600; }
 td.col-on { background: var(--ov0); }
 td[data-day], th:has(.daybtn) { cursor: pointer; }
 .maplive { position: absolute; display: grid; gap: 0; padding: 2px 6px; border-radius: 8px; background: var(--chip); color: var(--chip-ink); border: 1.5px solid var(--chip-line); font-size: clamp(9.5px, 2.9vw, 12px); line-height: 1.25; font-weight: 600; white-space: nowrap; cursor: pointer; }
@@ -218,16 +228,26 @@ input[type=range].idle { opacity: 0.45; }
 .cell { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; }
 .bar { width: 78%; border-radius: 4px; min-height: 4px; }
 .err { color: var(--ink); background: var(--errbg); border-radius: 12px; padding: 12px 16px; }
-.chipgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 8px; }
-.chipgrid .chip { position: static; width: auto; min-width: 0; padding: 8px 10px; }
-.chipgrid .now-row { font-size: 11px; gap: 3px; letter-spacing: -0.01em; }
+.chipgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.chipgrid .chip { position: static; width: auto; min-width: 0; padding: 0 8px; align-content: center; font-size: 12.5px; gap: 0; }
+.chipgrid .chead { height: 16px; min-width: 0; }
+.chipgrid .chead > b { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.chipgrid .chead .wx { width: 16px !important; height: 16px !important; margin-right: 8px; }
+.chipgrid .chip .n { width: 15px; height: 15px; font-size: 10.5px; margin-right: 4px; }
+.chipgrid .crow { line-height: 15px; }
+.chipgrid .now-row { font-size: 10.5px; line-height: 12px; padding-top: 0; gap: 3px; letter-spacing: -0.01em; }
+.chipgrid .now-row .t { display: none; }   /* accanto alla mappa i riquadri sono stretti: l'ora della misura si legge sull'etichetta live della mappa */
+@media (min-width: 1151px) { .chipgrid { height: var(--maph); } }
+/* Con tre colonne affiancate la settimana è stretta quanto su un telefono: stessi caratteri fitti */
+@media (min-width: 1151px) and (max-width: 1400px) { .week { padding: 8px; } .week table { font-size: 11.5px; } .week th, .week td { padding-left: 0; padding-right: 0; } .week th:first-child, .week td:first-child { padding-right: 4px; } .week td.num { font-size: 13px; } .week .conf { font-size: 8.5px; letter-spacing: -0.02em; } .week .daybtn { font-size: 11.5px; letter-spacing: -0.02em; padding-left: 0; padding-right: 0; } tr.sep td:first-child { font-size: 13px !important; } }
+@media (min-width: 701px) { .map.compact .zoomc button { width: 28px; height: 28px; } }
 .chip .n > b, .maplive .n > b { color: var(--chip); font: inherit; }
 .chip.on .n > b { color: var(--chip-on); }
 .maplive .n { width: 14px !important; height: 14px !important; font-size: 10px !important; margin-right: 1px !important; flex: none; }
   .chip .n, .maplive .n { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: currentColor; font: 700 12px/1 var(--body); margin-right: 6px; vertical-align: 1px; }
 .lab .s { display: none; }
-/* iPad in verticale e finestre strette: una colonna, la mappa a tutta larghezza */
-@media (max-width: 1100px) {
+/* iPad e finestre strette: la mappa con i riquadri accanto, poi la settimana a tutta larghezza */
+@media (max-width: 1150px) {
   .mapbox { overflow: visible; }
   .map { height: auto; width: 100%; }
 }
@@ -253,7 +273,16 @@ input[type=range].idle { opacity: 0.45; }
   #agslot { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 10px; }
   .agenda { gap: 6px; }
   .agenda .btn.go { margin-left: auto; white-space: nowrap; padding: 0 10px; font-size: 13.5px; }
-  .map.compact { aspect-ratio: 945 / 680; }
+  .mapcol { display: block; }
+  .chipgrid { grid-template-rows: none; gap: 8px; margin-top: 8px; }
+  .chipgrid .chip { padding: 8px 10px; font-size: 13px; gap: 1px; }
+  .chipgrid .chead { height: 17px; }
+  .chipgrid .chead > b { font-size: 13px; }
+  .chipgrid .chead .wx { width: 18px !important; height: 18px !important; margin-right: 9px; }
+  .chipgrid .chip .n { width: 18px; height: 18px; font-size: 12px; margin-right: 6px; }
+  .chipgrid .crow { line-height: 1.2; }
+  .chipgrid .now-row { font-size: 11px; line-height: 15px; padding-top: 1px; }
+  .chipgrid .now-row .t { display: inline; }
   .week { padding: 8px; }
   table { font-size: 11.5px; }
   th, td { padding: 3px 0; }
@@ -262,7 +291,9 @@ input[type=range].idle { opacity: 0.45; }
   td.num { font-size: 13px; }
   .conf { font-size: 8.5px; letter-spacing: -0.02em; }
   .week .ic { width: 13px; height: 13px; }
-  .stars { font-size: 9px; letter-spacing: 0; }
+  .marks svg { width: 12px; height: 12px; }
+  .week .marks svg { width: 10.5px; height: 10.5px; stroke-width: 2.8; }
+  td.spotname { height: 78px; } td.spotname span { font-size: 12px; }
   .daybtn { padding: 6px 0; font-size: 11.5px; letter-spacing: -0.02em; }
   .hours { padding: 10px 8px; }
   .hhead { height: auto; flex-wrap: wrap; white-space: normal; gap: 4px 10px; }
@@ -317,10 +348,10 @@ input[type=range].idle { opacity: 0.45; }
       <section>
         <h3>Come si usa</h3>
         <ul>
-          <li><strong>La mappa</strong> mostra gli otto spot. Ogni riquadro riporta il vento in nodi, l'altezza dell'onda in metri con il periodo in secondi, il meteo e due voti a stelle. Tocca un riquadro o un punto per scegliere lo spot.</li>
+          <li><strong>La mappa</strong> mostra gli otto spot, numerati. Accanto (sotto, sul telefono) c'è un riquadro per ogni spot con lo stesso numero: vento in nodi con la direzione, altezza dell'onda in metri con il periodo in secondi, meteo e due voti da una a tre iconcine, uno per il vento e uno per l'onda. Tocca un riquadro o un punto per scegliere lo spot.</li>
           <li><strong>I colori sulla mappa</strong> mostrano il vento previsto su tutta la zona: dal blu (poco) al verde, giallo, arancione e rosso (forte), con le scie bianche che si accendono verso dove soffia. Accanto a ogni spot, il segno dell'onda con la direzione, l'altezza in metri e il periodo in secondi.</li>
           <li><strong>Zoom</strong>: sul telefono allarga la mappa con due dita e spostala con un dito; su computer usa i tasti + e − in alto a destra, che ingrandiscono attorno allo spot scelto. Il tasto con i quattro angoli riporta alla vista intera. Si arriva fino a 10 volte: i punti si spostano sulla posizione vera dello spot e il rilievo mostra golfi, promontori e isole. Il vento resta quello dei modelli meteo, che non vedono il singolo promontorio: vicino a ogni spot la mappa segue la previsione di quello spot.</li>
-          <li><strong>La settimana</strong>: in alto il «migliore del giorno», cioè il meteo medio di tutti gli spot e le stelle dello spot migliore di ogni giornata; sotto, la settimana dello spot scelto. Tocca la colonna di un giorno per vederlo sulla mappa e nel grafico.</li>
+          <li><strong>La settimana</strong> mostra, giorno per giorno, il <strong>migliore spot</strong>: il suo nome, il meteo medio di tutti gli spot e i voti di vento e onda di quello spot. Tocca la colonna di un giorno per vederlo sulla mappa e nel grafico.</li>
           <li><strong>Ora per ora</strong>: il grafico in basso segue lo spot e il giorno scelti, dalle 8 alle 19. Trascina il cursore o tocca un'ora e tutta la mappa passa a quell'ora; «Torna alla giornata intera» riporta al riassunto.</li>
           <li><strong>Le frecce</strong> indicano verso dove soffia il vento e verso dove va l'onda. Sul mare, accanto a ogni spot, più frecce e più creste vogliono dire più vento e più onda.</li>
           <li><strong>Agenda</strong>: scegli la fascia oraria e con «Aggiungi a Calendar» salvi la sessione su Google Calendar. Le <strong>icone gialle delle webcam</strong> sulla mappa aprono, senza uscire dalla pagina, la webcam di Mondello, Isola delle Femmine, Stagnone e Puzziteddu.</li>
@@ -341,10 +372,11 @@ input[type=range].idle { opacity: 0.45; }
         </ul>
       </section>
       <section>
-        <h3>Le stelle e i colori</h3>
+        <h3>I voti e i colori</h3>
         <ul>
-          <li><strong>Stelle del vento</strong>: nessuna fino a 8 nodi, una da 9 a 12, due da 13 a 15, tre da 16 a 22. Sopra i 22 nodi le tre stelle diventano rosse: vento forte.</li>
-          <li><strong>Stelle dell'onda</strong>: nessuna fino a 0,3 m, una da 0,4 a 0,6 m, due da 0,7 a 0,9 m, tre da 1 m in su, oppure da 0,5 m se il periodo supera i 7 secondi. Da 2 m le stelle diventano rosse: mare grosso.</li>
+          <li><strong>Voto del vento</strong>, in iconcine di vento: nessuna fino a 8 nodi, una da 9 a 12, due da 13 a 15, tre da 16 nodi in su.</li>
+          <li><strong>Colore del vento</strong>, lo stesso nei numeri, nelle iconcine, nelle colonne delle ore e sulla mappa: viola e blu sotto i 9 nodi; verde da 9 a 23 nodi, dal più chiaro al più scuro; poi giallo, arancione, rosso e magenta per il vento forte.</li>
+          <li><strong>Voto dell'onda</strong>, in iconcine di onda: nessuna fino a 0,3 m, una da 0,4 a 0,6 m, due da 0,7 a 0,9 m, tre da 1 m in su, oppure da 0,5 m se il periodo supera i 7 secondi. Da 2 m le iconcine diventano rosse: mare grosso.</li>
           <li><strong>Wing</strong> compare quando ci sono almeno due ore di fila tra 11 e 25 nodi fra le 10 e le 18, con raffiche entro i 35 nodi. <strong>Surf</strong> compare quando per tre ore di fila l'onda è almeno 0,5 m con periodo di almeno 4 secondi e il vento resta sotto i 12 nodi.</li>
           <li><strong>Il valore della giornata</strong>: per il vento è la media delle ore buone tra le 10 e le 18; per l'onda è l'ora con l'onda più alta tra le 8 e le 17.</li>
           <li><strong>I colori</strong> dei numeri e delle barre crescono con l'intensità: per il vento dal chiaro al verde pieno (oltre 16 nodi), poi arancione (oltre 20) e rosso (oltre 30); per l'onda dall'azzurro al blu, poi lilla e viola sopra 1,5 e 2 metri.</li>
@@ -370,8 +402,8 @@ input[type=range].idle { opacity: 0.45; }
         <section>
           <h3>How to use it</h3>
           <ul>
-            <li>The <strong>map</strong> shows eight spots with wind in knots, wave height in metres, wave period in seconds, weather and two star ratings. Tap a spot to select it.</li>
-            <li>The <strong>week table</strong> shows the best spot of each day on top and the selected spot below. Tap a day column to switch day.</li>
+            <li>The <strong>map</strong> shows eight spots with wind in knots, wave height in metres, wave period in seconds, weather and two ratings shown as one to three small wind and wave icons. Tap a spot to select it.</li>
+            <li>The <strong>week table</strong> shows the best spot of each day: its name, the average weather and its wind and wave ratings. Tap a day column to switch day.</li>
             <li>The <strong>hourly chart</strong> runs from 8 to 19. Drag the slider or tap an hour to see the whole map at that time.</li>
             <li>Arrows point where the wind blows to and where the swell travels to.</li>
           </ul>
@@ -380,7 +412,7 @@ input[type=range].idle { opacity: 0.45; }
           <h3>Spots</h3>
           <p>Mondello (Palermo), Isola delle Femmine, Magaggiari (Cinisi), Ciammarita (Trappeto), Salinelle (Lascari, near Cefalù), Lo Stagnone lagoon (Marsala), Puzziteddu (Campobello di Mazara) and Porto Palo di Menfi.</p>
           <h3>Ratings</h3>
-          <p>Wind stars: one from 9 knots, two from 13, three from 16 to 22; red above 22 knots. Wave stars: one from 0.4 m, two from 0.7 m, three from 1 m, or from 0.5 m when the period is longer than 7 seconds; red from 2 m.</p>
+          <p>Wind rating: one icon from 9 knots, two from 13, three from 16. Wind colour is the same everywhere: violet and blue below 9 knots, green from 9 to 23 knots (light to dark), then yellow, orange, red and magenta. Wave rating: one icon from 0.4 m, two from 0.7 m, three from 1 m, or from 0.5 m when the period is longer than 7 seconds; red from 2 m.</p>
         </section>
         <section>
           <h3>Weather models and data</h3>
@@ -418,14 +450,23 @@ const n1 = v => v.toFixed(1).replace(".", ","), two = n => String(n).padStart(2,
 const card = d => ["N", "NE", "E", "SE", "S", "SO", "O", "NO"][Math.round(d / 45) % 8];
 const median = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
-const WINDC_D = k => (k > 30 ? "#FF5A4D" : k > 20 ? "#FF9A2E" : k > 16 ? "#2FC866" : k > 13 ? "#8EE9A6" : k > 11 ? "#C9F7D6" : "#F4FFF8");
+// Scala di colore del vento, una sola per tutto il sito: [nodi, sulla mappa, su fondo scuro, su fondo chiaro].
+// Viola e blu sotto i 9 nodi; da 9 a 23 un solo verde, dal più chiaro al più scuro; poi giallo, ocra, arancio, rosso, magenta.
+const WSC = [[0, "#7A4BC4", "#C3B0F5", "#6A3FB8"], [4, "#5A55C8", "#B4B8FA", "#4A50C0"], [8.4, "#4A78D0", "#A9C8FA", "#3566C4"],
+  [9, "#C8F5BE", "#D4FACB", "#45AD62"], [13, "#8CE18C", "#9AE89A", "#2B9750"], [16, "#50C869", "#5CD06E", "#1C8242"], [19.5, "#28A550", "#2FB257", "#116B34"], [23, "#0E7834", "#17913F", "#0A4F22"],
+  [27, "#C8CC55", "#D6D95C", "#7F8200"], [31, "#D4B048", "#E2BC4C", "#A07400"], [35, "#D99442", "#E89E46", "#B46000"], [39, "#D2783E", "#E48446", "#B84A1E"], [43, "#C45A40", "#EC6A50", "#B03028"], [47, "#B84858", "#F0607A", "#A82848"], [53, "#D058A8", "#F070C4", "#B03080"]];
+const hex3 = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const windRGB = (k, col) => { let i = 1; while (i < WSC.length - 1 && k > WSC[i][0]) i++; const a = WSC[i - 1], b = WSC[i], t = Math.min(1, Math.max(0, (k - a[0]) / (b[0] - a[0]))), A = hex3(a[col]), B = hex3(b[col]); return A.map((v, c) => Math.round(v + (B[c] - v) * t)); };
+const WINDC_D = k => "rgb(" + windRGB(k, 2).join(",") + ")";
 const SEAC_D = m => (m > 2 ? "#AE78FF" : m > 1.5 ? "#D9C4FF" : m >= 1 ? "#4F97FF" : m >= 0.5 ? "#7CC4FF" : m >= 0.25 ? "#BFE3FF" : "#EEF7FF");
 
 // Con il fondo chiaro servono altri toni: bar = le colonne, txt = numeri e segni sul mare (più scuri, per leggerli sul bianco).
 const light = () => document.documentElement.dataset.theme === "light";
 const WL = { bar: ["#C3CFDE", "#A6E0B9", "#5CCB85", "#1F9E4B", "#F08A1D", "#DD3A2E"], txt: ["#51627D", "#23915A", "#1A8046", "#126A36", "#C06600", "#C4281C"] };
 const SL = { bar: ["#C3CFDE", "#A2CEF5", "#55A6F0", "#2272E0", "#B79AF0", "#7C3AED"], txt: ["#51627D", "#2A7FCC", "#1C68C6", "#1450B8", "#8556D0", "#6A2BD0"] };
-const WINDC = (k, kind = "txt") => (light() ? WL[kind][k > 30 ? 5 : k > 20 ? 4 : k > 16 ? 3 : k > 13 ? 2 : k > 11 ? 1 : 0] : WINDC_D(k));
+const W2 = k => { k = Math.round(k); return "--cd:rgb(" + windRGB(k, 2).join(",") + ");--cl:rgb(" + windRGB(k, 3).join(",") + ")"; };
+const S2 = m => { const i = m > 2 ? 5 : m > 1.5 ? 4 : m >= 1 ? 3 : m >= 0.5 ? 2 : m >= 0.25 ? 1 : 0; return "--cd:" + SEAC_D(m) + ";--cl:" + SL.txt[i]; };
+const WINDC = k => (k == null ? "inherit" : "rgb(" + windRGB(Math.round(k), light() ? 3 : 2).join(",") + ")");
 const SEAC = (m, kind = "txt") => (light() ? SL[kind][m > 2 ? 5 : m > 1.5 ? 4 : m >= 1 ? 3 : m >= 0.5 ? 2 : m >= 0.25 ? 1 : 0] : SEAC_D(m));
 // Un'ora: [vento kn, raffica kn, direzione, scarto tra i modelli, onda m, periodo s, direzione onda, codice meteo, nuvole %, pioggia mm]
 const blend = (hw, hm, i, k) => {
@@ -532,6 +573,8 @@ async function load() {
     const first = Math.max(0, days.indexOf(todayRome()));
     S.fc = { days: days.slice(first), s: s.map(x => x.slice(first)) };
     S.day = Math.min(S.day, S.fc.days.length - 1); S.loaded = new Date(); er.hidden = true;
+    // All'apertura: Mondello, oggi, all'ora di adesso (ora italiana; prima delle 8 o dopo le 19 la più vicina del grafico). Poi decide chi usa il sito.
+    if (!S.started) { S.started = true; S.sel = 0; S.day = 0; S.hr = Math.min(B0 + BN - 1, Math.max(B0, +romeKey(new Date()).slice(11, 13))); }
     st.textContent = "Aggiornato alle " + two(S.loaded.getHours()) + ":" + two(S.loaded.getMinutes()); st.dataset.short = two(S.loaded.getHours()) + ":" + two(S.loaded.getMinutes());
     render(); live(); temps(); field();
   } catch (e) {
@@ -542,7 +585,10 @@ async function load() {
 }
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const stars = (n, red) => '<span class="stars" style="color:' + (red ? "var(--red)" : "var(--star)") + '" aria-label="' + n + ' stelle su 3' + (red ? ", troppo forte" : "") + '">' + "★".repeat(n) + "<i>" + "★".repeat(3 - n) + "</i></span>";
+// Il voto: tre iconcine di vento o di onda, accese da 0 a 3. Il vento prende il colore della scala dei nodi; l'onda quello della sua altezza, rosso se il mare è grosso.
+const RIC = [' viewBox="0 0 20 20"><path d="M2 8h10a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M2 16h5"/></svg>', ' viewBox="0 0 20 20"><path d="M2 6q4-3 8 0t8 0M2 10.5q4-3 8 0t8 0M2 15q4-3 8 0t8 0"/></svg>'];
+const marks = (sea, n, val, red) => { const col = sea ? (red ? "--cd:var(--red);--cl:var(--red)" : S2(val ?? 0)) : W2(val ?? 0); let h = ""; for (let i = 0; i < 3; i++) h += "<svg" + (i < n ? "" : ' class="off"') + RIC[sea ? 1 : 0];
+  return '<span class="marks' + (n ? ' tc" style="' + col : "") + '" role="img" aria-label="' + (sea ? "onda" : "vento") + " " + n + " su 3" + (sea && red ? ", mare grosso" : "") + '">' + h + "</span>"; };
 // Freccia verso dove vanno il vento o l'onda che arrivano da deg
 const arrow = (deg, color = "currentColor", size = 16) => deg == null ? "" : '<svg class="ic" style="width:' + size + "px;height:" + size + 'px" viewBox="-10 -10 20 20" aria-label="da ' + card(deg) + '"><g transform="rotate(' + (deg + 180) + ')" fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 8V-8M-5.5 -2.5L0 -8L5.5 -2.5"/></g></svg>';
 const icon = (sea, color) => sea
@@ -567,7 +613,7 @@ const crestG = (deg, n, color) => { let d = ""; for (let i = 0; i < n; i++) { co
 
 function view() {
   const fc = S.fc, di = S.day, pick = d => fc.s.map(s => judge(s[d]));
-  const days = fc.days.map((d, i) => { const js = pick(i); return { key: d, label: i === 0 ? "Oggi" : new Intl.DateTimeFormat("it", { weekday: "short", day: "numeric", timeZone: "UTC" }).format(new Date(d + "T00:00Z")).replace(".", ""), b: js[topOf(js)] }; });
+  const days = fc.days.map((d, i) => { const js = pick(i); return { key: d, label: i === 0 ? "Oggi" : new Intl.DateTimeFormat("it", { weekday: "short", day: "numeric", timeZone: "UTC" }).format(new Date(d + "T00:00Z")).replace(".", ""), b: js[topOf(js)], bi: topOf(js) }; });
   const daySpots = pick(di), best = topOf(daySpots), sel = S.sel ?? best, rows = fc.s[sel][di] || [];
   const spots = S.hr == null ? daySpots : fc.s.map(s => hourJ(s[di]?.[S.hr - H0]));
   return { days, daySpots, spots, best, sel, rows, j: daySpots[sel], week: fc.days.map((_, i) => judge(fc.s[sel][i])) };
@@ -592,11 +638,11 @@ async function field() { if (S.grid && Date.now() - S.gridAt < 2 * 3600e3) retur
     const a = await cachedJson("griglia", "https://api.open-meteo.com/v1/forecast?latitude=" + lats.join(",") + "&longitude=" + lons.join(",") + "&timezone=Europe%2FRome&forecast_days=7&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=kn", 120); if (!Array.isArray(a)) throw new Error("griglia");
     const idx = {}; a[0].hourly.time.forEach((t, i) => { idx[t] = i; });
     S.grid = { idx, w: a.map(p => p.hourly.wind_speed_10m), d: a.map(p => p.hourly.wind_direction_10m) }; S.gridAt = Date.now(); render(); } catch (e) {} }
-// Scala di colore del vento: [nodi, r, g, b, opacità]. Dal blu del poco vento al verde delle ore buone, poi giallo, arancione, rosso.
-const RAMP_W = [[0, 70, 120, 215, 0.08], [6, 60, 150, 225, 0.34], [10, 45, 190, 195, 0.46], [13, 60, 205, 120, 0.54], [17, 150, 215, 70, 0.6], [21, 245, 205, 55, 0.64], [26, 250, 135, 45, 0.7], [32, 240, 70, 60, 0.76], [42, 205, 60, 175, 0.8]];
+// Sulla mappa la stessa scala WSC, con un'opacità che cresce col vento: [nodi, r, g, b, opacità].
+const RAMP_W = WSC.map(r => [r[0]].concat(hex3(r[1]), [r[0] < 9 ? 0.1 + 0.03 * r[0] : Math.min(0.8, 0.44 + 0.012 * (r[0] - 9))]));
 const rampAt = (R, v) => { let k = 1; while (k < R.length - 1 && v > R[k][0]) k++; const a = R[k - 1], b = R[k], t = Math.min(1, Math.max(0, (v - a[0]) / (b[0] - a[0]))); return [1, 2, 3, 4].map(c => a[c] + (b[c] - a[c]) * t); };
-function legendHtml() { if (!S.grid) return ""; const max = 35, stops = []; for (let i = 0; i <= 14; i++) { const c = rampAt(RAMP_W, max * i / 14); stops.push("rgb(" + c.slice(0, 3).map(Math.round).join(",") + ") " + (i / 14 * 100).toFixed(0) + "%"); }
-  return '<div class="legend" aria-hidden="true"><span>kn</span><div class="tk"><i style="background:linear-gradient(90deg,' + stops.join(",") + ')"></i>' + [5, 10, 15, 20, 30].map(t => '<span style="left:' + (t / max * 100).toFixed(0) + '%">' + t + "</span>").join("") + "</div></div>"; }
+function legendHtml() { if (!S.grid) return ""; const max = 36, stops = []; for (let i = 0; i <= 36; i++) { const c = rampAt(RAMP_W, max * i / 36); stops.push("rgb(" + c.slice(0, 3).map(Math.round).join(",") + ") " + (i / 36 * 100).toFixed(1) + "%"); }
+  return '<div class="legend" aria-hidden="true"><span>kn</span><div class="tk"><i style="background:linear-gradient(90deg,' + stops.join(",") + ')"></i>' + [4, 9, 16, 23, 31].map(t => '<span style="left:' + (t / max * 100).toFixed(0) + '%">' + t + "</span>").join("") + "</div></div>"; }
 // I valori ai nodi della griglia per il momento scelto: l'ora, oppure la media tra le 10 e le 18. Le direzioni si mediano come vettori.
 function gridNow() { const g = S.grid, day = S.fc.days[S.day], hs = S.hr != null ? [S.hr] : [10, 11, 12, 13, 14, 15, 16, 17, 18], out = { wu: [], wv: [], ws: [] };
   for (let p = 0; p < GNX * GNY; p++) { let wu = 0, wv = 0, ws = 0, wn = 0;
@@ -690,7 +736,7 @@ function render() {
   // L'agenda: in alto su schermo grande, sotto il grafico delle ore sul telefono
   placeAgenda();
   // Mappa
-  const compact = matchMedia("(max-width: 700px)").matches, NUM = [1, 2, 3, 7, 6, 5, 4, 8];   // sul telefono i punti sono numerati: Mondello, Isola, Magaggiari, Ciammarita, Salinelle, Stagnone, Puzziteddu, Menfi
+  const phone = matchMedia("(max-width: 700px)").matches, compact = true, NUM = [1, 2, 3, 7, 6, 5, 4, 8];   // i riquadri stanno fuori dalla mappa su ogni schermo, e i punti sono numerati: Mondello, Isola, Magaggiari, Ciammarita, Salinelle, Stagnone, Puzziteddu, Menfi
   const mapEl = document.getElementById("map"), grid = document.getElementById("chipgrid"); mapEl.classList.toggle("compact", compact); grid.hidden = !compact;
   const V = viewOf(compact, mapEl), u = V.u, zoomed = V.k > 1; mapEl.classList.toggle("zoomed", zoomed); if (V.k > 1.25) needHD();
   const zt = Math.min(1, Math.max(0, (V.k - 1.2) / 1.8)), pos = i => { const a = big(...DOT[i]), b = big(...REAL[i]); return [a[0] + (b[0] - a[0]) * zt, a[1] + (b[1] - a[1]) * zt]; }, midX = pos(1)[0], f1 = n => n.toFixed(1);
@@ -723,14 +769,14 @@ function render() {
       if (lx > -3 && lx < 103 && ly > -3 && ly < 103) camsHtml += '<button class="cambtn" data-cam="' + i + '" style="left:' + lx.toFixed(2) + "%;top:" + ly.toFixed(2) + '%" aria-label="Apri la webcam di ' + esc(SPOTS[i].name) + '" title="Webcam di ' + esc(SPOTS[i].name) + '">' + CAMIC + "</button>"; } });
   svg += "</svg>";
   const chipOf = (s, i) => { const j = v.spots[i], b = compact ? "" : box[i];
-    const row = (sea, txt, deg, n, red, per) => '<span class="crow">' + icon(sea, sea ? "var(--surf)" : "var(--wing)") + '<span style="color:' + (n ? (sea ? "var(--surf)" : "var(--wing)") : "inherit") + '">' + txt + "</span>" + (arrow(deg, "currentColor", 15) || "<span></span>") + '<span class="per">' + (sea ? (per == null ? "" : Math.round(per) + " s") : (deg == null ? "" : card(deg))) + "</span>" + stars(n, red) + "</span>";   // accanto alla freccia: per il vento da dove viene, per l'onda il periodo
-    return '<button class="chip' + (i === v.sel ? " on" : "") + (LIVE[i] ? " wide" : "") + '" data-spot="' + i + '" style="' + b + '"><span class="chead"><b>' + (compact ? '<i class="n"><b>' + NUM[i] + "</b></i>" : "") + esc(s.name) + "</b>" + wxIcon(wxAt(i), 18) + "</span>" + row(false, j ? Math.round(j.kn) : "–", j?.deg, j?.ws ?? 0, j?.wr) + row(true, j?.wh != null ? n1(j.wh) : "–", j?.wdeg, j?.hs ?? 0, j?.hr, j?.wt) + liveRow(i) + "</button>"; };
+    const row = (sea, val, deg, n, red, per) => '<span class="crow"><span' + (val == null ? "" : ' class="tc" style="' + (sea ? S2(val) : W2(val)) + '"') + ">" + (val == null ? "–" : sea ? n1(val) : Math.round(val)) + "</span>" + (arrow(deg, "currentColor", 15) || "<span></span>") + '<span class="per">' + (sea ? (per == null ? "" : Math.round(per) + " s") : (deg == null ? "" : card(deg))) + "</span>" + marks(sea, n, val, red) + "</span>";   // accanto alla freccia: per il vento da dove viene, per l'onda il periodo
+    return '<button class="chip' + (i === v.sel ? " on" : "") + (LIVE[i] ? " wide" : "") + '" data-spot="' + i + '" style="' + b + '"><span class="chead"><b>' + (compact ? '<i class="n"><b>' + NUM[i] + "</b></i>" : "") + esc(s.name) + "</b>" + wxIcon(wxAt(i), 18) + "</span>" + row(false, j ? j.kn : null, j?.deg, j?.ws ?? 0, j?.wr) + row(true, j?.wh ?? null, j?.wdeg, j?.hs ?? 0, j?.hr, j?.wt) + liveRow(i) + "</button>"; };
   grid.innerHTML = compact ? [0, 1, 2, 6, 5, 4, 3, 7].map(i => chipOf(SPOTS[i], i)).join("") : "";
   // Il fondo: lo stesso rilievo, portato alla vista scelta; quello più definito appena è arrivato
   const layers = detailBg(V).concat([[HD.ready && V.k > 1.25 ? "url(relief-hd.webp)" : "var(--relief)", (W / V.w * 100).toFixed(2) + "% auto", f1(-V.x / V.w * V.cw) + "px " + f1(-V.y / V.h * V.ch) + "px"]]);
   const bg = "background-image:" + layers.map(l => l[0]).join(",") + ";background-size:" + layers.map(l => l[1]).join(",") + ";background-position:" + layers.map(l => l[2]).join(",");
   const RESET = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5"/></svg>';
-  const zoomHtml = compact ? (zoomed ? '<div class="zoomc"><button data-zoom="reset" aria-label="Torna alla vista intera" title="Vista intera">' + RESET + "</button></div>" : "")
+  const zoomHtml = phone ? (zoomed ? '<div class="zoomc"><button data-zoom="reset" aria-label="Torna alla vista intera" title="Vista intera">' + RESET + "</button></div>" : "")
     : '<div class="zoomc"><button data-zoom="in" aria-label="Ingrandisci la mappa sullo spot scelto" title="Ingrandisci"' + (V.k >= ZMAX ? " disabled" : "") + '>+</button><button data-zoom="out" aria-label="Rimpicciolisci la mappa" title="Rimpicciolisci"' + (zoomed ? "" : " disabled") + ">−</button>" + (zoomed ? '<button data-zoom="reset" aria-label="Torna alla vista intera" title="Vista intera">' + RESET + "</button>" : "") + "</div>";
   // Sul telefono le misure live stanno sulla mappa solo nella vista intera; ingrandendo lasciano spazio (restano nei riquadri sotto)
   const hud = !compact ? (zoomed ? chipOf(SPOTS[v.sel], v.sel).replace(/style="[^"]*"/, 'style="left:0.6%;bottom:0.8%"') : SPOTS.map(chipOf).join(""))   // ingrandendo su schermo grande resta solo il riquadro dello spot scelto, in basso a sinistra: gli altri si scelgono dai punti
@@ -750,21 +796,17 @@ function render() {
   drawField(mapEl.querySelector("canvas"), V, compact, spotW);
 
   // Settimana
-  const c = (i, html, cls = "") => '<td data-day="' + i + '" class="' + cls + (i === S.day ? " col-on" : "") + '">' + html + "</td>", wk = v.week;
-  const tr = (label, f, cls = "") => "<tr><td>" + label + "</td>" + wk.map((j, i) => c(i, j ? f(j) : "–", cls)).join("") + "</tr>";
-  document.getElementById("week").innerHTML = '<table><tr><th class="bestlab">Migliore<br>del giorno</th>' + v.days.map((d, i) => '<th><button class="daybtn' + (i === S.day ? " on" : "") + '" data-day="' + i + '">' + esc(d.label) + "</button></th>").join("") + "</tr>"
+  const c = (i, html, cls = "") => '<td data-day="' + i + '" class="' + cls + (i === S.day ? " col-on" : "") + '">' + html + "</td>";
+  const good = d => d.b && (d.b.ws || d.b.hs || d.b.verdict !== "no");   // se nessuno spot ha vento o onda, non c'è un migliore
+  document.getElementById("week").innerHTML = "<table><tr><th></th>" + v.days.map((d, i) => '<th><button class="daybtn' + (i === S.day ? " on" : "") + '" data-day="' + i + '">' + esc(d.label) + "</button></th>").join("") + "</tr>"
+    + '<tr class="bestrow"><td>migliore<br>spot</td>' + v.days.map((d, i) => c(i, good(d) ? "<span>" + esc(SPOTS[d.bi].name) + "</span>" : "–", "spotname")).join("") + "</tr>"
     + "<tr><td>" + SUNG + " meteo</td>" + v.days.map((d, i) => c(i, wxIcon(wxOf(S.fc.s.flatMap(sp => dayRows(sp[i]))), 18) || "–")).join("") + "</tr>"
-    + "<tr><td>" + icon(false, "var(--gray)") + " vento</td>" + v.days.map((d, i) => c(i, stars(d.b?.ws ?? 0, d.b?.wr))).join("") + "</tr>"
-    + "<tr><td>" + icon(true, "var(--gray)") + " onda</td>" + v.days.map((d, i) => c(i, stars(d.b?.hs ?? 0, d.b?.hr))).join("") + "</tr>"
-    + '<tr class="gap"><td colspan="' + (v.days.length + 1) + '"></td></tr><tr class="sep"><td>' + esc(SPOTS[v.sel].name) + "</td>" + wk.map((j, i) => c(i, j ? (j.verdict === "wing" ? "Wing" : j.verdict === "surf" ? "Surf" : "–") : "")).join("") + "</tr>"
-    + "<tr><td>meteo</td>" + v.days.map((d, i) => c(i, wxIcon(wxOf(dayRows(S.fc.s[v.sel][i])), 18) || "–")).join("") + "</tr>"
-    + tr("nodi", j => '<span style="color:' + WINDC(j.kn) + '">' + Math.round(j.kn) + "</span>", "num") + tr("raffica", j => Math.round(j.gust))
-    + tr("dir. vento", j => arrow(j.deg, "var(--gray)")) + tr("metri", j => j.wh == null ? "–" : '<span style="color:' + SEAC(j.wh) + '">' + n1(j.wh) + "</span>", "num")
-    + tr("dir. onda", j => arrow(j.wdeg, "var(--gray)")) + tr("periodo", j => j.wt == null ? "–" : Math.round(j.wt) + " s") + tr("modelli", j => '<span class="conf">' + j.conf.replace("Modelli ", "") + "</span>") + "</table>";
+    + "<tr><td>" + icon(false, "var(--gray)") + " vento</td>" + v.days.map((d, i) => c(i, marks(false, d.b?.ws ?? 0, d.b?.kn, d.b?.wr))).join("") + "</tr>"
+    + "<tr><td>" + icon(true, "var(--gray)") + " onda</td>" + v.days.map((d, i) => c(i, marks(true, d.b?.hs ?? 0, d.b?.wh, d.b?.hr))).join("") + "</tr></table>";
 
   // Ore
   const cell = (r, sea) => { const k = r?.[sea ? 4 : 0], deg = r?.[sea ? 6 : 2];
-    return '<span class="cell"><span>' + (k == null ? "–" : sea ? n1(k) : Math.round(k)) + '</span><span class="bar" style="height:calc((var(--cell) - 36px) * ' + Math.min(1, (k || 0) / (sea ? 3 : 30)).toFixed(3) + ");background:" + (k == null ? "var(--ov3)" : (sea ? SEAC : WINDC)(k, "bar")) + '"></span>' + (arrow(deg, "var(--gray)", 14) || '<span style="height:14px"></span>') + "</span>"; };
+    return '<span class="cell"><span>' + (k == null ? "–" : sea ? n1(k) : Math.round(k)) + '</span><span class="bar" style="height:calc((var(--cell) - 36px) * ' + Math.min(1, (k || 0) / (sea ? 3 : 30)).toFixed(3) + ");background:" + (k == null ? "var(--ov3)" : (sea ? SEAC(k, "bar") : WINDC(k))) + '"></span>' + (arrow(deg, "var(--gray)", 14) || '<span style="height:14px"></span>') + "</span>"; };
   let cols = ""; for (let h = B0; h < B0 + BN; h++) cols += '<button class="col' + (h === S.hr ? " on" : "") + '" data-hour="' + h + '" aria-pressed="' + (h === S.hr) + '"><span class="h">' + h + '</span><span class="w">' + wxIcon(wxOf([v.rows[h - H0]]), 18) + "</span>" + cell(v.rows[h - H0], false) + cell(v.rows[h - H0], true) + '<span class="per">' + (v.rows[h - H0]?.[5] == null ? "–" : Math.round(v.rows[h - H0][5]) + " s") + "</span></button>";
   document.getElementById("cols").innerHTML = cols;
   document.getElementById("htitle").textContent = SPOTS[v.sel].name + " · " + v.days[S.day].label;
