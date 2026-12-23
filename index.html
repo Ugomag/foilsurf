@@ -51,7 +51,7 @@
   color-scheme: light;
   --deep: #EDF2F9; --plate: #FFFFFF; --sea: #D3E4F6; --land: #9DBBE2; --chip: #FFFFFF; --chip-ink: #0B2A5C; --chip-line: #B9C9DF; --chip-on: #0B2A5C;
   --ink: #0B2A5C; --gray: #3D5275; --muted: #5F7292; --line: #0B2A5C24; --edge: #5E769C; --glyph: #0B2A5C; --nodot: #8695AE; --dotink: #FFFFFF;
-  --logo: #0B2A5C; --accent: #B07800; --star: #E0A200; --red: #D8342A; --wing: #0A8F66; --surf: #1670C4; --errbg: #FCE1DE;
+  --logo: #FFD60A; --accent: #B07800; --star: #E0A200; --red: #D8342A; --wing: #0A8F66; --surf: #1670C4; --errbg: #FCE1DE;
   --live: #17963F; --wx-sun: #F2A900; --wx-cloud: #A9B8CF; --wx-dark: #6F829F; --wx-rain: #1C7FD6; --ov0: #0B2A5C0D; --ov1: #0B2A5C14; --ov2: #0B2A5C24; --ov3: #0B2A5C33; --ov4: #0B2A5C59;
 }
 * { box-sizing: border-box; }
@@ -167,7 +167,7 @@ th.wsel span { display: block; margin-top: 2px; font-size: 12px; font-weight: 70
 .selname { color: var(--accent); }
 .allbtn { padding: 3px 8px; border-radius: 8px; font-size: 12px; font-weight: 600; background: var(--ov1); color: var(--gray); white-space: nowrap; }
 .allbtn:hover { background: var(--ov2); }
-.allbtn.on { background: var(--ink); color: var(--deep); }
+.allbtn.on { background: #FFD60A; color: #06142E; }
 .daybtn { width: 100%; padding: 3px 0; font-size: 13px; border-radius: 8px; font-weight: 600; }
 .daybtn:hover { background: var(--ov1); }
 .daybtn.on { background: var(--ov3); }
@@ -204,7 +204,8 @@ td[data-day], th:has(.daybtn) { cursor: pointer; }
 .map.compact .temps { font-size: clamp(9.5px, 2.9vw, 12px); left: 2.5%; top: 2.5%; }
 .cambtn { position: absolute; width: 20px; height: 20px; transform: translate(-50%, -50%); border-radius: 6px; display: grid; place-items: center; color: #0B2A5C; background: linear-gradient(145deg, #5FE08A, #23B257); box-shadow: 0 2px 6px #00000055; padding: 0; z-index: 2; }
 .cambtn::after { content: ""; position: absolute; inset: -7px; }
-.cambtn svg { width: 15px; height: 15px; }
+.cambtn svg { width: 18px; height: 18px; }
+.map.compact .cambtn svg { width: 19.5px; height: 19.5px; }
 .cambtn:hover { transform: translate(-50%, -50%) scale(1.12); }
 .map.compact .cambtn { width: 22px; height: 22px; }
 #camdlg { border: 0; padding: 0; background: transparent; color: var(--ink); width: min(920px, 100vw - 24px); max-width: none; max-height: none; margin: auto; }
