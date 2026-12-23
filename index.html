@@ -88,31 +88,33 @@ select { font: inherit; height: 36px; border-radius: 10px; background: var(--ov1
 /* Mappa */
 .mapbox { overflow-x: auto; border-radius: 18px; }
 /* La mappa: un rilievo ombreggiato della Sicilia occidentale (ricavato dai dati di quota), sopra il campo di vento o di onda disegnato su una tela, sopra ancora punti, segni e riquadri. È scura anche con il tema chiaro, come una vista dal satellite. */
-.map { position: relative; height: var(--maph); aspect-ratio: 1400 / 620; background: #0E2B5C var(--relief) 0 0 / 100% auto no-repeat; border-radius: 18px; overflow: hidden; }
-.map.compact { background-size: 148.15% auto; background-position: 51.65% 0; }
-.map > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.map > svg .sg { filter: drop-shadow(0 0 1.6px #04112B) drop-shadow(0 0 1px #04112B); }
-.map > svg text { paint-order: stroke; stroke: #04112BCC; stroke-width: 4px; stroke-linejoin: round; }
-.map > svg svg.wx { filter: drop-shadow(0 0 1.5px #04112BAA); }
+.map { position: relative; height: var(--maph); aspect-ratio: 1400 / 620; background: #0E2B5C; border-radius: 18px; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.map.zoomed { touch-action: none; cursor: grab; }
+/* Lo strato che si ingrandisce: rilievo, vento, punti e webcam. Riquadri, temperature e legenda restano fermi sopra. */
+.zl { position: absolute; inset: 0; z-index: 0; isolation: isolate; transform-origin: 0 0; background: var(--relief) 0 0 / 100% auto no-repeat; }
+.zl > canvas, .zl > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.zl > svg .sg { filter: drop-shadow(0 0 1.6px #04112B) drop-shadow(0 0 1px #04112B); }
+.zl > svg text { paint-order: stroke; stroke: #04112BCC; stroke-width: 4px; stroke-linejoin: round; }
+.zl > svg svg.wx { filter: drop-shadow(0 0 1.5px #04112BAA); }
 :root[data-theme="light"] .map { color-scheme: dark; color: #FFFFFF;
   --sea: #17376B; --chip: #04112B; --chip-ink: #FFFFFF; --chip-line: transparent; --chip-on: #1B4FB0; --ink: #FFFFFF; --gray: #D3DBEA; --muted: #A3B2CF; --line: #FFFFFF24; --edge: #8FA6CC; --glyph: #FFFFFF; --nodot: #A9B8D3; --dotink: #04112B;
   --accent: #FFD60A; --star: #FFD60A; --red: #FF5A4D; --wing: #4BF0B8; --surf: #7CD4FF; --live: #3DDC68; --wx-sun: #FFD21F; --wx-cloud: #E6ECF7; --wx-dark: #9DB0D0; --wx-rain: #6CC4FF; --ov0: #FFFFFF14; --ov1: #FFFFFF1F; --ov2: #FFFFFF33; --ov3: #FFFFFF4D; --ov4: #FFFFFF66; }
 .map .chip { background: #04112BC7; -webkit-backdrop-filter: blur(7px) saturate(1.2); backdrop-filter: blur(7px) saturate(1.2); }
 .map .chip.on { background: #1B4FB0E0; }
 .map .maplive { background: #04112BC7; -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
-/* Il selettore dello strato, sotto le temperature: vento, onda o tutti e due */
-.layers { position: absolute; left: 1.2%; top: calc(1.6% + 36px); display: flex; padding: 2px; gap: 2px; border-radius: 9px; background: #04112BC7; -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); z-index: 2; }
-.layers button { height: 24px; min-width: 28px; padding: 0 5px; border-radius: 7px; display: flex; align-items: center; justify-content: center; gap: 1px; color: #A3B2CF; }
-.layers button .ic { width: 15px; height: 15px; }
-.layers button[aria-pressed="true"] { background: #FFFFFF24; color: #FFFFFF; }
-.layers button::after { content: ""; position: absolute; }
-.map.compact .layers { left: 2.5%; top: calc(2.5% + 2.6em + 6px); font-size: clamp(9.5px, 2.9vw, 12px); }
+/* Zoom: su schermo grande due tasti in alto a destra; sul telefono si allarga con due dita e compare solo il tasto per tornare alla vista intera */
+.zoomc { position: absolute; right: 0.8%; top: 1.6%; display: grid; gap: 4px; z-index: 3; }
+.zoomc button { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: #04112BC7; -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); color: #FFFFFF; font: 600 18px/1 var(--body); }
+.zoomc button:disabled { opacity: 0.4; cursor: default; }
+.zoomc button svg { width: 15px; height: 15px; }
+.map.compact .zoomc { right: 2%; top: 2.5%; }
+.map > .chip, .map > .maplive, .map > .temps, .map > .legend { z-index: 1; }
+.map.compact .zoomc button { width: 32px; height: 32px; }
 .legend { position: absolute; right: 8px; bottom: 5px; display: flex; align-items: center; gap: 5px; font-size: 9.5px; font-weight: 600; color: #FFFFFFD9; text-shadow: 0 0 3px #04112B, 0 0 2px #04112B; pointer-events: none; z-index: 1; }
 .legend .tk { position: relative; width: 112px; height: 12px; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px #04112B80; }
 .legend .tk i { position: absolute; inset: 0; }
 .legend .tk span { position: absolute; top: 0; line-height: 12px; transform: translateX(-50%); font-size: 8.5px; font-weight: 700; color: #04112B; text-shadow: none; }
 .temps { text-shadow: 0 0 3px #04112B, 0 0 2px #04112B; }
-.map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .chip { position: absolute; width: 152px; padding: 3px 9px; border-radius: 10px; font-size: 13px; line-height: 1.2; background: var(--chip); color: var(--chip-ink); border: 2px solid var(--chip-line); text-align: left; display: grid; gap: 1px; }
 .chip:hover { border-color: var(--ov4); }
 .chip.on { background: var(--chip-on); border-color: var(--glyph); color: #FFFFFF; --live: #3DDC68; --wx-sun: #FFD21F; --wx-cloud: #E6ECF7; --wx-dark: #9DB0D0; --wx-rain: #6CC4FF; --wing: #4BF0B8; --surf: #7CD4FF; --star: #FFD60A; --red: #FF5A4D; }
@@ -316,7 +318,8 @@ input[type=range].idle { opacity: 0.45; }
         <h3>Come si usa</h3>
         <ul>
           <li><strong>La mappa</strong> mostra gli otto spot. Ogni riquadro riporta il vento in nodi, l'altezza dell'onda in metri con il periodo in secondi, il meteo e due voti a stelle. Tocca un riquadro o un punto per scegliere lo spot.</li>
-          <li><strong>I colori sul mare e sulla terra</strong> mostrano la previsione su tutta la zona: per il vento dal blu (poco) al verde, giallo, arancione e rosso (forte), con le frecce bianche che indicano verso dove soffia; per l'onda dall'azzurro al viola, con piccole creste che avanzano nella direzione dell'onda. Con i tre tasti in alto a sinistra scegli se vedere il vento, l'onda o tutti e due.</li>
+          <li><strong>I colori sulla mappa</strong> mostrano il vento previsto su tutta la zona: dal blu (poco) al verde, giallo, arancione e rosso (forte), con le scie bianche che si accendono verso dove soffia. Accanto a ogni spot, il segno dell'onda con la direzione, l'altezza in metri e il periodo in secondi.</li>
+          <li><strong>Zoom</strong>: sul telefono allarga la mappa con due dita e spostala con un dito; su computer usa i tasti + e − in alto a destra, che ingrandiscono attorno allo spot scelto. Il tasto con i quattro angoli riporta alla vista intera.</li>
           <li><strong>La settimana</strong>: in alto il «migliore del giorno», cioè il meteo medio di tutti gli spot e le stelle dello spot migliore di ogni giornata; sotto, la settimana dello spot scelto. Tocca la colonna di un giorno per vederlo sulla mappa e nel grafico.</li>
           <li><strong>Ora per ora</strong>: il grafico in basso segue lo spot e il giorno scelti, dalle 8 alle 19. Trascina il cursore o tocca un'ora e tutta la mappa passa a quell'ora; «Torna alla giornata intera» riporta al riassunto.</li>
           <li><strong>Le frecce</strong> indicano verso dove soffia il vento e verso dove va l'onda. Sul mare, accanto a ogni spot, più frecce e più creste vogliono dire più vento e più onda.</li>
@@ -502,8 +505,7 @@ async function live() {
     got.sort((a, b) => b.at - a.at); if (got.length) LIVE[i] = got[0]; }));
   if (S.fc) render();
 }
-const S = { fc: null, day: 0, sel: 0, hr: null, loaded: null, slot: null, layer: "both", grid: null, gridAt: 0 };
-try { const l = localStorage.getItem("foilsurf-strato"); if (l === "wind" || l === "wave" || l === "both") S.layer = l; } catch (e) {}
+const S = { fc: null, day: 0, sel: 0, hr: null, loaded: null, slot: null, grid: null, gridAt: 0, zoom: { k: 1, x: 0, y: 0, compact: null } };
 const todayRome = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
 
 async function load() {
@@ -574,120 +576,150 @@ function tempLabel() { if (!S.temp) return ""; const day = S.fc.days[S.day], at 
   if (air == null && sea == null) return "";
   return '<div class="temps" title="Temperature a Mondello' + (S.hr == null ? ": acqua media e aria massima tra le 8 e le 18" : " alle " + S.hr) + '">' + (sea == null ? "" : "<span>Acqua " + Math.round(sea) + "°</span>") + (air == null ? "" : "<span>Aria " + Math.round(air) + "°</span>") + "</div>"; }
 
-// ---------- Il campo di vento e di onda sulla mappa ----------
+// ---------- Il vento su tutta la mappa ----------
 // Una griglia di 8 × 5 punti su tutta la zona (Open-Meteo, un modello solo): basta per colorare la mappa e dare la direzione. I numeri nei riquadri restano quelli, più curati, dei singoli spot.
 const GX0 = 11.7, GDX = 0.4, GNX = 8, GY0 = 37.3, GDY = 0.34, GNY = 5;
 async function field() { if (S.grid && Date.now() - S.gridAt < 2 * 3600e3) return;
   try { const lons = [], lats = []; for (let j = 0; j < GNY; j++) for (let i = 0; i < GNX; i++) { lons.push((GX0 + i * GDX).toFixed(2)); lats.push((GY0 + j * GDY).toFixed(2)); }
-    const q = "latitude=" + lats.join(",") + "&longitude=" + lons.join(",") + "&timezone=Europe%2FRome&forecast_days=7", get = async u => { const r = await fetch(u); if (!r.ok) throw new Error(r.status); const d = await r.json(); if (!Array.isArray(d)) throw new Error("griglia"); return d; };
-    const [a, m] = await Promise.all([get("https://api.open-meteo.com/v1/forecast?" + q + "&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=kn"), get("https://marine-api.open-meteo.com/v1/marine?" + q + "&hourly=wave_height,wave_direction")]);
+    const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lats.join(",") + "&longitude=" + lons.join(",") + "&timezone=Europe%2FRome&forecast_days=7&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=kn"); if (!r.ok) throw new Error(r.status);
+    const a = await r.json(); if (!Array.isArray(a)) throw new Error("griglia");
     const idx = {}; a[0].hourly.time.forEach((t, i) => { idx[t] = i; });
-    S.grid = { idx, w: a.map(p => p.hourly.wind_speed_10m), d: a.map(p => p.hourly.wind_direction_10m), h: m.map(p => p.hourly.wave_height), wd: m.map(p => p.hourly.wave_direction) }; S.gridAt = Date.now(); render(); } catch (e) {} }
-// Scale di colore: [valore, r, g, b, opacità]. Il vento va dal blu del poco vento al verde delle ore buone, poi giallo, arancione, rosso; l'onda dall'azzurro al blu, al viola.
+    S.grid = { idx, w: a.map(p => p.hourly.wind_speed_10m), d: a.map(p => p.hourly.wind_direction_10m) }; S.gridAt = Date.now(); render(); } catch (e) {} }
+// Scala di colore del vento: [nodi, r, g, b, opacità]. Dal blu del poco vento al verde delle ore buone, poi giallo, arancione, rosso.
 const RAMP_W = [[0, 70, 120, 215, 0.08], [6, 60, 150, 225, 0.34], [10, 45, 190, 195, 0.46], [13, 60, 205, 120, 0.54], [17, 150, 215, 70, 0.6], [21, 245, 205, 55, 0.64], [26, 250, 135, 45, 0.7], [32, 240, 70, 60, 0.76], [42, 205, 60, 175, 0.8]];
-const RAMP_S = [[0, 120, 205, 255, 0], [0.3, 110, 200, 250, 0.28], [0.7, 70, 160, 255, 0.5], [1, 70, 110, 250, 0.6], [1.5, 140, 110, 250, 0.68], [2, 185, 100, 245, 0.74], [3, 235, 90, 200, 0.8]];
 const rampAt = (R, v) => { let k = 1; while (k < R.length - 1 && v > R[k][0]) k++; const a = R[k - 1], b = R[k], t = Math.min(1, Math.max(0, (v - a[0]) / (b[0] - a[0]))); return [1, 2, 3, 4].map(c => a[c] + (b[c] - a[c]) * t); };
-function legendHtml() { if (!S.grid) return ""; const wave = S.layer === "wave", R = wave ? RAMP_S : RAMP_W, max = wave ? 3.3 : 35, ticks = wave ? [0.5, 1, 2, 3] : [5, 10, 15, 20, 30];
-  const stops = []; for (let i = 0; i <= 14; i++) { const c = rampAt(R, max * i / 14); stops.push("rgb(" + c.slice(0, 3).map(Math.round).join(",") + ") " + (i / 14 * 100).toFixed(0) + "%"); }
-  return '<div class="legend" aria-hidden="true"><span>' + (wave ? "m" : "kn") + '</span><div class="tk"><i style="background:linear-gradient(90deg,' + stops.join(",") + ')"></i>' + ticks.map(t => '<span style="left:' + (t / max * 100).toFixed(0) + '%">' + String(t).replace(".", ",") + "</span>").join("") + "</div></div>"; }
+function legendHtml() { if (!S.grid) return ""; const max = 35, stops = []; for (let i = 0; i <= 14; i++) { const c = rampAt(RAMP_W, max * i / 14); stops.push("rgb(" + c.slice(0, 3).map(Math.round).join(",") + ") " + (i / 14 * 100).toFixed(0) + "%"); }
+  return '<div class="legend" aria-hidden="true"><span>kn</span><div class="tk"><i style="background:linear-gradient(90deg,' + stops.join(",") + ')"></i>' + [5, 10, 15, 20, 30].map(t => '<span style="left:' + (t / max * 100).toFixed(0) + '%">' + t + "</span>").join("") + "</div></div>"; }
 // I valori ai nodi della griglia per il momento scelto: l'ora, oppure la media tra le 10 e le 18. Le direzioni si mediano come vettori.
-function gridNow() { const g = S.grid, day = S.fc.days[S.day], hs = S.hr != null ? [S.hr] : [10, 11, 12, 13, 14, 15, 16, 17, 18], n = GNX * GNY, out = { wu: [], wv: [], ws: [], su: [], sv: [], sh: [] };
-  for (let p = 0; p < n; p++) { let wu = 0, wv = 0, ws = 0, wn = 0, su = 0, sv = 0, sh = 0, sn = 0;
-    hs.forEach(h => { const i = g.idx[day + "T" + two(h) + ":00"]; if (i == null) return; const k = g.w[p]?.[i], d = g.d[p]?.[i], hh = g.h[p]?.[i], wd = g.wd[p]?.[i];
-      if (k != null && d != null) { const a = d * Math.PI / 180; wu += -Math.sin(a) * k; wv += Math.cos(a) * k; ws += k; wn++; }   // verso dove va, con la y dello schermo che scende
-      if (hh != null && wd != null) { const a = wd * Math.PI / 180; su += -Math.sin(a); sv += Math.cos(a); sh += hh; sn++; } });
-    out.wu.push(wn ? wu / wn : null); out.wv.push(wn ? wv / wn : null); out.ws.push(wn ? ws / wn : null); out.su.push(sn ? su / sn : null); out.sv.push(sn ? sv / sn : null); out.sh.push(sn ? sh / sn : null); }
-  // I nodi senza onda (sulla terra) prendono la media dei vicini, così vicino alla costa il colore non si interrompe
-  for (let pass = 0; pass < 3; pass++) ["su", "sv", "sh"].forEach(key => { const src = out[key].slice(); for (let p = 0; p < n; p++) if (src[p] == null) { const i = p % GNX, j = (p - i) / GNX; let t = 0, c = 0;
-    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, b]) => { const x = i + a, y = j + b; if (x >= 0 && x < GNX && y >= 0 && y < GNY && src[y * GNX + x] != null) { t += src[y * GNX + x]; c++; } }); if (c) out[key][p] = t / c; } });
+function gridNow() { const g = S.grid, day = S.fc.days[S.day], hs = S.hr != null ? [S.hr] : [10, 11, 12, 13, 14, 15, 16, 17, 18], out = { wu: [], wv: [], ws: [] };
+  for (let p = 0; p < GNX * GNY; p++) { let wu = 0, wv = 0, ws = 0, wn = 0;
+    hs.forEach(h => { const i = g.idx[day + "T" + two(h) + ":00"]; if (i == null) return; const k = g.w[p]?.[i], d = g.d[p]?.[i];
+      if (k != null && d != null) { const a = d * Math.PI / 180; wu += -Math.sin(a) * k; wv += Math.cos(a) * k; ws += k; wn++; } });   // verso dove va, con la y dello schermo che scende
+    out.wu.push(wn ? wu / wn : null); out.wv.push(wn ? wv / wn : null); out.ws.push(wn ? ws / wn : null); }
   return out; }
 // Interpolazione bilineare in un punto della mappa (coordinate del disegno)
 const gridAt = (arr, x, y) => { const lon = 11.65 + x / 500, lat = 38.62 - y / 516.7, fx = Math.min(GNX - 1.001, Math.max(0, (lon - GX0) / GDX)), fy = Math.min(GNY - 1.001, Math.max(0, (lat - GY0) / GDY)), i = Math.floor(fx), j = Math.floor(fy), tx = fx - i, ty = fy - j;
   const a = arr[j * GNX + i], b = arr[j * GNX + i + 1], c = arr[(j + 1) * GNX + i], d = arr[(j + 1) * GNX + i + 1]; if (a == null || b == null || c == null || d == null) return null;
   return (a * (1 - tx) + b * tx) * (1 - ty) + (c * (1 - tx) + d * tx) * ty; };
-let LANDP = null; try { LANDP = new Path2D(COASTP); } catch (e) {}
-const rnd = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-function drawField(cv, compact) { if (!cv || !S.grid || !S.fc) return; const cw = cv.clientWidth, chh = cv.clientHeight; if (!cw || !chh) return;
-  const dpr = Math.min(2, window.devicePixelRatio || 1), vx0 = compact ? 235 : 0, vw = compact ? 945 : W, k = cw * dpr / vw; cv.width = Math.round(cw * dpr); cv.height = Math.round(chh * dpr);
-  const ctx = cv.getContext("2d"), g = gridNow(), wave = S.layer === "wave", both = S.layer === "both", VH = 680;
+const cellRnd = (ix, iy, s) => { let h = (Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + Math.imul(s + 1, 1274126177)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+function drawField(cv, V, compact) { if (!cv || !S.grid || !S.fc || !V.cw || !V.ch) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1), k = V.cw * dpr / V.w; cv.width = Math.round(V.cw * dpr); cv.height = Math.round(V.ch * dpr);
+  const ctx = cv.getContext("2d"), g = gridNow(), VH = 680;
   // 1. il colore: una piccola immagine, un punto ogni 20 unità, poi ingrandita e sfumata dal browser
   const step = 20, nx = W / step + 1, ny = VH / step + 1, small = document.createElement("canvas"); small.width = nx; small.height = ny; const sc = small.getContext("2d"), im = sc.createImageData(nx, ny);
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const v = wave ? gridAt(g.sh, i * step, j * step) : gridAt(g.ws, i * step, j * step), o = (j * nx + i) * 4; if (v == null) continue; const c = rampAt(wave ? RAMP_S : RAMP_W, v); im.data[o] = c[0]; im.data[o + 1] = c[1]; im.data[o + 2] = c[2]; im.data[o + 3] = c[3] * 255; }
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const v = gridAt(g.ws, i * step, j * step), o = (j * nx + i) * 4; if (v == null) continue; const c = rampAt(RAMP_W, v); im.data[o] = c[0]; im.data[o + 1] = c[1]; im.data[o + 2] = c[2]; im.data[o + 3] = c[3] * 255; }
   sc.putImageData(im, 0, 0);
-  ctx.setTransform(k, 0, 0, k, -vx0 * k, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+  ctx.setTransform(k, 0, 0, k, -V.x * k, -V.y * k); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
   ctx.drawImage(small, -step / 2, -step / 2, nx * step, ny * step);
-  if (wave && LANDP) { ctx.globalCompositeOperation = "destination-out"; ctx.fill(LANDP); ctx.globalCompositeOperation = "source-over"; }   // le onde solo sul mare
+  // 2. le scie bianche: seguono il flusso, più lunghe dove soffia di più, e si accendono verso dove va il vento. Stanno su una trama fissata alla mappa, più fitta a ogni raddoppio dello zoom, così spostandosi non saltano.
   ctx.lineCap = "round"; ctx.lineJoin = "round";
-  // 2. il vento: scie bianche che seguono il flusso, più lunghe dove soffia di più, più luminose in testa
-  if (!wave) { const r = rnd(7), gap = compact ? 46 : 54, lw = 1.3 * dpr / k;
-    for (let y0 = gap / 2; y0 < VH; y0 += gap) for (let x0 = vx0 + gap / 2; x0 < vx0 + vw; x0 += gap) { let x = x0 + (r() - 0.5) * gap * 0.9, y = y0 + (r() - 0.5) * gap * 0.9; const s0 = gridAt(g.ws, x, y); if (s0 == null) continue;
-      const len = Math.min(150, 16 + s0 * 5), n = 10, pts = [[x, y]]; for (let q = 0; q < n; q++) { const u = gridAt(g.wu, x, y), v = gridAt(g.wv, x, y); if (u == null) break; const m = Math.hypot(u, v) || 1; x += u / m * len / n; y += v / m * len / n; pts.push([x, y]); }
-      if (pts.length < 3) continue; const cut = [0, Math.floor(pts.length * 0.4), Math.floor(pts.length * 0.7), pts.length - 1], al = [0.16, 0.42, 0.85];
-      for (let c = 0; c < 3; c++) { ctx.beginPath(); ctx.moveTo(pts[cut[c]][0], pts[cut[c]][1]); for (let q = cut[c] + 1; q <= cut[c + 1]; q++) ctx.lineTo(pts[q][0], pts[q][1]); ctx.strokeStyle = "rgba(255,255,255," + al[c] + ")"; ctx.lineWidth = lw * (0.8 + c * 0.25); ctx.stroke(); }
-      // la punta, per leggere il verso senza dubbi
-      const e = pts[pts.length - 1], f = pts[pts.length - 2], dx = e[0] - f[0], dy = e[1] - f[1], dm = Math.hypot(dx, dy) || 1, ux = dx / dm, uy = dy / dm, hd = Math.min(7, 3.5 + s0 * 0.18);
-      ctx.beginPath(); ctx.moveTo(e[0] - ux * hd - uy * hd * 0.6, e[1] - uy * hd + ux * hd * 0.6); ctx.lineTo(e[0], e[1]); ctx.lineTo(e[0] - ux * hd + uy * hd * 0.6, e[1] - uy * hd - ux * hd * 0.6); ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = lw * 1.3; ctx.stroke(); } }
-  // 3. le onde: piccole creste ad arco che avanzano nella loro direzione, una in più sopra 1 m e sopra 2 m
-  if (wave || both) { const r = rnd(23), gap = both ? (compact ? 86 : 98) : (compact ? 52 : 58), lw = 1.5 * dpr / k, id = ctx.getTransform(); 
-    for (let y0 = gap / 2; y0 < VH; y0 += gap) for (let x0 = vx0 + gap / 2; x0 < vx0 + vw; x0 += gap) { const x = x0 + (r() - 0.5) * gap * 0.7, y = y0 + (r() - 0.5) * gap * 0.7, h = gridAt(g.sh, x, y), u = gridAt(g.su, x, y), v = gridAt(g.sv, x, y); if (h == null || u == null || h < 0.15) continue;
-      if (LANDP) { ctx.setTransform(1, 0, 0, 1, 0, 0); const onLand = ctx.isPointInPath(LANDP, x, y); ctx.setTransform(id); if (onLand) continue; }
-      const m = Math.hypot(u, v) || 1, tx = u / m, ty = v / m, px = -ty, py = tx, L = Math.min(15, 6 + h * 5), nc = h >= 2 ? 3 : h >= 1 ? 2 : 1;
-      for (let c = 0; c < nc; c++) { const cx = x - tx * c * 7, cy = y - ty * c * 7; ctx.beginPath(); ctx.moveTo(cx - px * L, cy - py * L); ctx.quadraticCurveTo(cx + tx * L * 0.75, cy + ty * L * 0.75, cx + px * L, cy + py * L);
-        ctx.strokeStyle = both ? "rgba(150,215,255," + (0.8 - c * 0.22) + ")" : "rgba(255,255,255," + (0.85 - c * 0.24) + ")"; ctx.lineWidth = lw; ctx.stroke(); } } } }
+  const lev = Math.max(0, Math.round(Math.log2(V.k))), gap = (compact ? 46 : 54) / Math.pow(2, lev), lw = 1.3 * dpr / k, u = V.u;
+  for (let iy = Math.floor(V.y / gap) - 1; iy <= Math.ceil((V.y + V.h) / gap); iy++) for (let ix = Math.floor(V.x / gap) - 1; ix <= Math.ceil((V.x + V.w) / gap); ix++) {
+    let x = (ix + 0.5 + (cellRnd(ix, iy, lev) - 0.5) * 0.9) * gap, y = (iy + 0.5 + (cellRnd(iy, ix, lev + 7) - 0.5) * 0.9) * gap; const s0 = gridAt(g.ws, x, y); if (s0 == null) continue;
+    const len = Math.min(150, 16 + s0 * 5) * u, n = 10, pts = [[x, y]]; for (let q = 0; q < n; q++) { const a = gridAt(g.wu, x, y), b = gridAt(g.wv, x, y); if (a == null) break; const m = Math.hypot(a, b) || 1; x += a / m * len / n; y += b / m * len / n; pts.push([x, y]); }
+    if (pts.length < 4) continue; const cutAt = [0, Math.floor(pts.length * 0.35), Math.floor(pts.length * 0.68), pts.length - 1], al = [0.13, 0.4, 0.92], wd = [0.7, 1, 1.45];
+    for (let c = 0; c < 3; c++) { ctx.beginPath(); ctx.moveTo(pts[cutAt[c]][0], pts[cutAt[c]][1]); for (let q = cutAt[c] + 1; q <= cutAt[c + 1]; q++) ctx.lineTo(pts[q][0], pts[q][1]); ctx.strokeStyle = "rgba(255,255,255," + al[c] + ")"; ctx.lineWidth = lw * wd[c]; ctx.stroke(); } } }
+
+// ---------- Zoom della mappa ----------
+// La vista: quale pezzo del disegno si vede. k = 1 è la vista intera; fino a ZMAX. Tutto ciò che sta sui punti (segni, numeri, meteo, webcam) resta della stessa misura sullo schermo: ingrandendo, gli spot si allontanano e i dettagli respirano.
+const ZMAX = 5;
+function viewOf(compact, mapEl) { const z = S.zoom, bx = compact ? 235 : 0, bw = compact ? 945 : W, bh = compact ? 680 : H;
+  if (z.compact !== compact) { z.compact = compact; z.k = 1; }
+  if (z.k <= 1) { z.k = 1; z.x = bx; z.y = 0; }
+  const w = bw / z.k, h = bh / z.k; z.x = Math.min(bx + bw - w, Math.max(bx, z.x)); z.y = Math.min(bh - h, Math.max(0, z.y));
+  return { x: z.x, y: z.y, w, h, k: z.k, u: 1 / z.k, bx, bw, bh, cw: mapEl.clientWidth, ch: mapEl.clientHeight }; }
+// Il rilievo più definito si scarica solo la prima volta che si ingrandisce
+const HD = { asked: false, ready: false };
+function needHD() { if (HD.asked) return; HD.asked = true; const im = new Image(); im.onload = () => { HD.ready = true; render(); }; im.src = "relief-hd.webp"; }
+// Le dita e il mouse. Durante il gesto si sposta e si scala lo strato così com'è; quando finisce si ridisegna tutto alla nuova misura.
+const G = { pts: new Map(), on: false, pending: false, swallow: 0, T: { s: 1, tx: 0, ty: 0 }, seg: null, rect: null, V: null, far: false };
+function gCentroid() { const a = [...G.pts.values()], c = [0, 0]; a.forEach(p => { c[0] += p[0] / a.length; c[1] += p[1] / a.length; }); const d = a.length >= 2 ? Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) : 0; return { c, d, n: a.length }; }
+function gSegment() { const m = gCentroid(); G.seg = { c: m.c, d: m.d, n: m.n, T: { ...G.T } }; }
+function gApply() { const zl = document.querySelector("#map .zl"); if (zl) zl.style.transform = "translate(" + G.T.tx.toFixed(1) + "px," + G.T.ty.toFixed(1) + "px) scale(" + G.T.s.toFixed(4) + ")"; }
+function gEnd() { const T = G.T, V = G.V, z = S.zoom; G.on = false; G.seg = null;
+  if (V && (T.s !== 1 || T.tx || T.ty)) { const nk = Math.min(ZMAX, Math.max(1, V.k * T.s)); z.x = V.x + (-T.tx / T.s) / V.cw * V.w; z.y = V.y + (-T.ty / T.s) / V.ch * V.h; z.k = nk < 1.04 ? 1 : nk; G.swallow = Date.now(); }
+  G.T = { s: 1, tx: 0, ty: 0 }; G.pending = false; render(); }
+{ const mapEl = document.getElementById("map");
+  mapEl.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button !== 0) return; if (e.target.closest(".zoomc")) return;
+    const r = mapEl.getBoundingClientRect(); if (!G.pts.size) { G.rect = r; G.V = viewOf(S.zoom.compact, mapEl); G.T = { s: 1, tx: 0, ty: 0 }; G.far = false; }
+    G.pts.set(e.pointerId, [e.clientX - G.rect.left, e.clientY - G.rect.top]); gSegment(); });
+  const move = e => { if (!G.pts.has(e.pointerId) || !G.seg) return; G.pts.set(e.pointerId, [e.clientX - G.rect.left, e.clientY - G.rect.top]); const m = gCentroid(), sg = G.seg;
+    if (m.n < 2 && G.V.k <= 1) return;   // un dito sulla vista intera: la pagina scorre come sempre
+    if (m.n !== sg.n) { gSegment(); return; }
+    const moved = Math.hypot(m.c[0] - sg.c[0], m.c[1] - sg.c[1]); if (!G.on && moved < 5 && (m.n < 2 || Math.abs(m.d - sg.d) < 5)) return;
+    G.on = true; e.preventDefault();
+    const s = Math.min(ZMAX / G.V.k, Math.max(0.8 / G.V.k, sg.T.s * (m.n >= 2 && sg.d > 10 ? m.d / sg.d : 1))), r = s / sg.T.s;
+    G.T = { s, tx: m.c[0] + r * (sg.T.tx - sg.c[0]), ty: m.c[1] + r * (sg.T.ty - sg.c[1]) }; gApply(); };
+  const up = e => { if (!G.pts.has(e.pointerId)) return; G.pts.delete(e.pointerId); if (G.pts.size) { gSegment(); return; } if (G.on) gEnd(); else if (G.pending) { G.pending = false; render(); } };
+  addEventListener("pointermove", move, { passive: false }); addEventListener("pointerup", up); addEventListener("pointercancel", up);
+  // trackpad e rotella con Ctrl o Cmd: zoom attorno al puntatore
+  mapEl.addEventListener("wheel", e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const V = viewOf(S.zoom.compact, mapEl), r = mapEl.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height, z = S.zoom;
+    const nk = Math.min(ZMAX, Math.max(1, V.k * Math.exp(-e.deltaY * 0.012))), px = V.x + fx * V.w, py = V.y + fy * V.h; z.k = nk < 1.03 ? 1 : nk; z.x = px - fx * V.bw / z.k; z.y = py - fy * V.bh / z.k; render(); }, { passive: false });
+  ["gesturestart", "gesturechange"].forEach(t => mapEl.addEventListener(t, e => e.preventDefault())); }
+
 function placeAgenda() { const ag = document.querySelector(".agenda"), slot = document.getElementById("agslot"), small = matchMedia("(max-width: 700px)").matches;
   if (small && ag.parentNode !== slot) slot.appendChild(ag); else if (!small && ag.parentNode === slot) document.querySelector("header").insertBefore(ag, document.getElementById("refresh")); }
 function render() {
-  if (!S.fc) return; const v = view(), mapEl0 = document.getElementById("map");
+  if (!S.fc) return; if (G.on) { G.pending = true; return; }   // durante un gesto sulla mappa non si ridisegna: lo si fa alla fine
+  const v = view();
   // L'agenda: in alto su schermo grande, sotto il grafico delle ore sul telefono
   placeAgenda();
   // Mappa
-  const pos = i => big(...DOT[i]), midX = pos(1)[0];
+  const compact = matchMedia("(max-width: 700px)").matches, NUM = [1, 2, 3, 7, 6, 5, 4, 8];   // sul telefono i punti sono numerati: Mondello, Isola, Magaggiari, Ciammarita, Salinelle, Stagnone, Puzziteddu, Menfi
+  const mapEl = document.getElementById("map"), grid = document.getElementById("chipgrid"); mapEl.classList.toggle("compact", compact); grid.hidden = !compact;
+  const V = viewOf(compact, mapEl), u = V.u, zoomed = V.k > 1; mapEl.classList.toggle("zoomed", zoomed); if (V.k > 1.25) needHD();
+  const pos = i => big(...DOT[i]), midX = pos(1)[0], f1 = n => n.toFixed(1);
   // I riquadri, ognuno vicino al suo spot: Magaggiari e Mondello in alto ai lati dei segni, Isola sotto il suo punto, Stagnone a sinistra al centro, Puzziteddu in basso, Salinelle a destra.
   const box = ["left:65%;top:1.3%", "left:55.5%;top:49%", "right:53.2%;top:1.3%", "left:0.6%;bottom:0.8%", "left:0.6%;top:30%", "right:0.6%;top:71.5%", "left:31.2%;top:49%", "left:50%;top:71%"];
-  const compact = matchMedia("(max-width: 700px)").matches, NUM = [1, 2, 3, 7, 6, 5, 4, 8];   // sul telefono i punti sono numerati: Mondello, Isola, Magaggiari, Ciammarita, Salinelle, Stagnone, Puzziteddu, Menfi
-  let svg = '<svg viewBox="' + (compact ? "235 0 945 680" : "0 0 " + W + " " + H) + '" role="img" aria-label="Sicilia occidentale con gli otto spot"><path fill="none" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round" d="' + COASTP + '"/>';
-  svg += '<g id="links" fill="none" stroke="var(--edge)" stroke-width="1.5"></g>';
-  // I segni: per Magaggiari, Isola e Mondello tre colonne sopra i punti, nello stesso ordine; Salinelle sopra il suo punto; Stagnone e Puzziteddu a sinistra del punto, sul mare.
-  // Dove stanno i segni di ogni spot: [onda x, onda y, vento x, vento y]. Sempre sul mare, vicino al punto e fuori dai riquadri.
-  const signs = (i, x, y) => i < 3 ? [midX + [72, 0, -72][i], y - 56, midX + [72, 0, -72][i], y - 124]   // Mondello, Isola, Magaggiari: tre colonne sopra i punti
-    : i === 5 ? [x, y - 56, x, y - 124]            // Salinelle: sopra il punto
-    : i === 3 ? [x - 44, y - 34, x - 94, y - 34]   // Puzziteddu: a sinistra del punto, sopra la linea del riquadro
-    : i === 4 ? [x - 56, y + 9, x - 118, y + 9]    // Stagnone: a sinistra del punto
-    : i === 6 ? [x - 48, y - 30, x - 56, y - 78]   // Ciammarita: nel golfo, a sinistra del punto
-    : [x - 22, y + 26, x - 78, y + 26];            // Menfi: sotto la costa sud
-  SPOTS.forEach((_, i) => { const j = v.spots[i], [x, y] = pos(i), [gx, gy, wx, wy] = signs(i, x, y);
-    if (S.layer !== "wind" && j?.wdeg != null && j.wh != null) { const a = j.wdeg * Math.PI / 180;   // il periodo dietro le creste, dalla parte opposta alla punta
-      svg += '<g transform="translate(' + gx.toFixed(1) + " " + gy.toFixed(1) + ') scale(0.85)" class="sg">' + crestG(j.wdeg, Math.max(1, j.hs), j.hr ? "var(--red)" : SEAC_D(j.wh)) + "</g>" + (j.wt == null ? "" : '<text x="' + (gx + 33 * Math.sin(a)).toFixed(1) + '" y="' + Math.min(H - 8, Math.max(20, gy - 33 * Math.cos(a) + 7)).toFixed(1) + '" text-anchor="middle" font-size="20" font-weight="600" fill="var(--glyph)">' + Math.round(j.wt) + " s</text>"); }
-    if (S.layer !== "wave" && j?.deg != null) svg += '<g transform="translate(' + wx.toFixed(1) + " " + wy.toFixed(1) + ') scale(0.85)" class="sg">' + gustG(j.deg, Math.max(1, j.ws), j.wr ? "var(--red)" : WINDC_D(j.kn)) + "</g>";
-    const on = i === v.sel, fill = j && j.verdict !== "no" ? (j.verdict === "wing" ? "var(--wing)" : "var(--surf)") : "var(--nodot)";
-    svg += compact ? '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="17" fill="' + fill + '" stroke="' + (on ? "var(--glyph)" : "var(--sea)") + '" stroke-width="' + (on ? 5 : 2) + '"/><text x="' + x.toFixed(1) + '" y="' + (y + 8).toFixed(1) + '" text-anchor="middle" font-size="23" font-weight="700" fill="var(--dotink)">' + NUM[i] + "</text>"
-      : (on ? '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="17" fill="var(--glyph)"/>' : "") + '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (on ? 12 : 10) + '" fill="' + fill + '"/>'; });
-  // Il meteo di ogni spot accanto al suo punto, sulla terra: sotto per la costa nord, sopra per la costa sud, sotto anche per lo Stagnone
+  let svg = '<svg viewBox="' + f1(V.x) + " " + f1(V.y) + " " + f1(V.w) + " " + f1(V.h) + '" role="img" aria-label="Sicilia occidentale con gli otto spot"><path fill="none" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round" d="' + COASTP + '"/>';
+  svg += '<g id="links" fill="none" stroke="var(--edge)" stroke-width="1.5" vector-effect="non-scaling-stroke"></g>';
+  // Il segno dell'onda di ogni spot, sempre sul mare: [spostamento x, y dal punto, dove va il testo]. Mondello, Isola e Magaggiari in tre colonne sopra i punti; Salinelle sopra; gli altri a sinistra o sotto.
+  const colw = compact ? 80 : 72, sign = (i, x) => i < 3 ? [midX + [colw, 0, -colw][i] - x, -62, "up"] : i === 5 ? [0, -62, "up"] : i === 3 ? [-52, -32, compact ? "left" : "up"] : i === 4 ? [-60, 6, compact ? "down" : "left"] : i === 6 ? [-52, -30, "left"] : [-28, 36, "left"];
   const wxAt = i => wxOf(S.hr == null ? dayRows(S.fc.s[i][S.day]) : [S.fc.s[i][S.day]?.[S.hr - H0]]), wz = compact ? 42 : 28, off = (compact ? 19 : 12) + wz / 2 + 2;
   // Le webcam: un tasto giallo accanto al meteo dello spot. In colonna con il meteo: sotto a nord, sopra a sud.
-  const vx0 = compact ? 235 : 0, vw = compact ? 945 : W, vh = compact ? 680 : H, camPx = compact ? 22 : 20, camVb = camPx * vw / (mapEl0.clientWidth || 1); let camsHtml = "";
-  SPOTS.forEach((_, i) => { const [x, y] = pos(i), south = i === 3 || i === 7;
+  const camPx = compact ? 22 : 20, camU = camPx * V.bw / (V.cw || 1); let camsHtml = "";
+  SPOTS.forEach((_, i) => { const j = v.spots[i], [x, y] = pos(i), south = i === 3 || i === 7, on = i === v.sel;
+    // Tutto ciò che sta attorno al punto è in un gruppo che resta della stessa misura sullo schermo, qualunque sia lo zoom
+    svg += '<g data-spot="' + i + '" style="cursor:pointer" transform="translate(' + f1(x) + " " + f1(y) + ") scale(" + u.toFixed(4) + ')">';
+    if (j?.wdeg != null && j.wh != null) { const [dx, dy, where] = sign(i, x), col = j.hr ? "var(--red)" : SEAC_D(j.wh), tx = where === "left" ? dx - (compact ? 33 : 30) : dx, anchor = where === "left" ? "end" : "middle", ty = where === "up" ? dy - (compact ? 60 : 54) : where === "down" ? dy + (compact ? 48 : 44) : dy - 4;
+      // l'altezza in metri e, sotto, il periodo in secondi
+      svg += '<g transform="translate(' + dx + " " + dy + ") scale(" + (compact ? 1.12 : 1) + ')" class="sg">' + crestG(j.wdeg, Math.max(1, j.hs), col) + '</g><text x="' + tx + '" y="' + ty + '" text-anchor="' + anchor + '" font-size="' + (compact ? 25 : 22) + '" font-weight="700" fill="' + col + '">' + n1(j.wh) + ' m</text>'
+        + (j.wt == null ? "" : '<text x="' + tx + '" y="' + (ty + (compact ? 25 : 22)) + '" text-anchor="' + anchor + '" font-size="' + (compact ? 22 : 19) + '" font-weight="600" fill="var(--glyph)">' + Math.round(j.wt) + " s</text>"); }
+    const fill = j && j.verdict !== "no" ? (j.verdict === "wing" ? "var(--wing)" : "var(--surf)") : "var(--nodot)";
+    svg += compact ? '<circle r="17" fill="' + fill + '" stroke="' + (on ? "var(--glyph)" : "var(--sea)") + '" stroke-width="' + (on ? 5 : 2) + '"/><text y="8" text-anchor="middle" font-size="23" font-weight="700" fill="var(--dotink)" style="stroke:none">' + NUM[i] + "</text>"
+      : (on ? '<circle r="17" fill="var(--glyph)"/>' : "") + '<circle r="' + (on ? 12 : 10) + '" fill="' + fill + '"/>';
+    // ingrandendo compare anche il nome accanto al punto
+    if (V.k >= 1.5) svg += '<text x="' + (south ? 0 : 26) + '" y="' + (south ? 42 : 8) + '" text-anchor="' + (south ? "middle" : "start") + '" font-size="21" font-weight="700" fill="var(--glyph)">' + esc(SPOTS[i].name) + "</text>";
+    const wxo = i === 6 && !compact && !zoomed ? [27, 5] : [i === 4 && !compact ? -3 : 0, south ? -off : off];   // Ciammarita su schermo grande: di fianco, perché sotto c'è il suo riquadro
+    svg += wxIcon(wxAt(i), wz, wxo) + "</g>";
     if (CAMS[i]) { const side = (i === 3 && !compact) || (i === 4 && compact),   // Puzziteddu, e lo Stagnone sul telefono: di fianco al meteo, così le due webcam vicine non si confondono
-        cx = side ? x + wz / 2 + 3 + camVb / 2 : x + (i === 4 ? 16 : (i === 1 ? -1 : i === 0 ? 1 : 0) * (compact ? 8 : 3)), cy = side ? y + (south ? -off : off) : y + (south ? -1 : 1) * (off + wz / 2 + 3 + camVb / 2);
-      camsHtml += '<button class="cambtn" data-cam="' + i + '" style="left:' + ((cx - vx0) / vw * 100).toFixed(2) + "%;top:" + (cy / vh * 100).toFixed(2) + '%" aria-label="Apri la webcam di ' + esc(SPOTS[i].name) + '" title="Webcam di ' + esc(SPOTS[i].name) + '">' + CAMIC + "</button>"; }
-    svg += wxIcon(wxAt(i), wz, i === 6 && !compact ? [x + 27, y + 5] : [x + (i === 4 && !compact ? -3 : 0), y + (i === 3 || i === 7 ? -off : off)]); });   // Ciammarita su schermo grande: di fianco, perché sotto c'è il suo riquadro
+        ox = side ? wz / 2 + 3 + camU / 2 : (i === 4 ? 16 : (i === 1 ? -1 : i === 0 ? 1 : 0) * (compact ? 8 : 3)), oy = side ? (south ? -off : off) : (south ? -1 : 1) * (off + wz / 2 + 3 + camU / 2),
+        lx = (x + ox * u - V.x) / V.w * 100, ly = (y + oy * u - V.y) / V.h * 100;
+      if (lx > -3 && lx < 103 && ly > -3 && ly < 103) camsHtml += '<button class="cambtn" data-cam="' + i + '" style="left:' + lx.toFixed(2) + "%;top:" + ly.toFixed(2) + '%" aria-label="Apri la webcam di ' + esc(SPOTS[i].name) + '" title="Webcam di ' + esc(SPOTS[i].name) + '">' + CAMIC + "</button>"; } });
   svg += "</svg>";
   const chipOf = (s, i) => { const j = v.spots[i], b = compact ? "" : box[i];
     const row = (sea, txt, deg, n, red, per) => '<span class="crow">' + icon(sea, sea ? "var(--surf)" : "var(--wing)") + '<span style="color:' + (n ? (sea ? "var(--surf)" : "var(--wing)") : "inherit") + '">' + txt + "</span>" + (arrow(deg, "currentColor", 15) || "<span></span>") + '<span class="per">' + (per == null ? "" : Math.round(per) + " s") + "</span>" + stars(n, red) + "</span>";
     return '<button class="chip' + (i === v.sel ? " on" : "") + (LIVE[i] ? " wide" : "") + '" data-spot="' + i + '" style="' + b + '"><span class="chead"><b>' + (compact ? '<i class="n"><b>' + NUM[i] + "</b></i>" : "") + esc(s.name) + "</b>" + wxIcon(wxAt(i), 18) + "</span>" + row(false, j ? Math.round(j.kn) : "–", j?.deg, j?.ws ?? 0, j?.wr) + row(true, j?.wh != null ? n1(j.wh) : "–", j?.wdeg, j?.hs ?? 0, j?.hr, j?.wt) + liveRow(i) + "</button>"; };
-  const mapEl = document.getElementById("map"), grid = document.getElementById("chipgrid"); mapEl.classList.toggle("compact", compact); grid.hidden = !compact;
   grid.innerHTML = compact ? [0, 1, 2, 6, 5, 4, 3, 7].map(i => chipOf(SPOTS[i], i)).join("") : "";
-  const lbtn = (k, label, inner) => '<button data-layer="' + k + '" aria-pressed="' + (S.layer === k) + '" aria-label="' + label + '" title="' + label + '">' + inner + "</button>";
-  const layersHtml = '<div class="layers" role="group" aria-label="Cosa mostrare sulla mappa">' + lbtn("wind", "Mostra il vento", icon(false, "currentColor")) + lbtn("wave", "Mostra le onde", icon(true, "currentColor")) + lbtn("both", "Mostra vento e onde", icon(false, "currentColor") + icon(true, "currentColor")) + "</div>";
-  mapEl.innerHTML = '<canvas aria-hidden="true"></canvas>' + svg + layersHtml + legendHtml() + (compact ? mapLive(2, "left:50.5%;top:1%;transform:translateX(-50%)", false, NUM[2]) + mapLive(3, "left:1%;bottom:1%", true, NUM[3]) + mapLive(4, "left:1%;top:37%", true, NUM[4]) : SPOTS.map(chipOf).join("")) + camsHtml + tempLabel();
-  // Le linee: dal punto al bordo del suo riquadro, misurato dov'è davvero
-  const mw = mapEl.clientWidth || 1, mh = mapEl.clientHeight || 1; let links = "";
-  mapEl.querySelectorAll(".chip").forEach((el, i) => { const [x, y] = pos(i), l = el.offsetLeft / mw * W, r = (el.offsetLeft + el.offsetWidth) / mw * W, t = el.offsetTop / mh * H, b = (el.offsetTop + el.offsetHeight) / mh * H;
-    // Mondello gira sotto i suoi segni; gli altri vanno dritti al punto più vicino del riquadro
-    const pts = i === 0 ? [[x, y], [l + 28, y], [l + 28, b]] : [[x, y], [Math.min(r - 6, Math.max(l + 6, x)), Math.min(b, Math.max(t, y))]];
-    links += '<polyline points="' + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ") + '"/>'; });
+  // Il fondo: lo stesso rilievo, portato alla vista scelta; quello più definito appena è arrivato
+  const bg = "background-size:" + (W / V.w * 100).toFixed(2) + "% auto;background-position:" + f1(-V.x / V.w * V.cw) + "px " + f1(-V.y / V.h * V.ch) + "px" + (HD.ready && V.k > 1.25 ? ";background-image:url(relief-hd.webp)" : "");
+  const RESET = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5"/></svg>';
+  const zoomHtml = compact ? (zoomed ? '<div class="zoomc"><button data-zoom="reset" aria-label="Torna alla vista intera" title="Vista intera">' + RESET + "</button></div>" : "")
+    : '<div class="zoomc"><button data-zoom="in" aria-label="Ingrandisci la mappa sullo spot scelto" title="Ingrandisci"' + (V.k >= ZMAX ? " disabled" : "") + '>+</button><button data-zoom="out" aria-label="Rimpicciolisci la mappa" title="Rimpicciolisci"' + (zoomed ? "" : " disabled") + ">−</button>" + (zoomed ? '<button data-zoom="reset" aria-label="Torna alla vista intera" title="Vista intera">' + RESET + "</button>" : "") + "</div>";
+  // Sul telefono le misure live stanno sulla mappa solo nella vista intera; ingrandendo lasciano spazio (restano nei riquadri sotto)
+  const hud = !compact ? (zoomed ? chipOf(SPOTS[v.sel], v.sel).replace(/style="[^"]*"/, 'style="left:0.6%;bottom:0.8%"') : SPOTS.map(chipOf).join(""))   // ingrandendo su schermo grande resta solo il riquadro dello spot scelto, in basso a sinistra: gli altri si scelgono dai punti
+    : (zoomed ? "" : mapLive(2, "right:53.5%;top:16%", true, NUM[2]) + mapLive(3, "left:1%;bottom:1%", true, NUM[3]) + mapLive(4, "left:1%;top:38%", true, NUM[4]));
+  mapEl.innerHTML = '<div class="zl" style="' + bg + '"><canvas aria-hidden="true"></canvas>' + svg + camsHtml + "</div>" + legendHtml() + hud + tempLabel() + zoomHtml;
+  // Le linee: dal punto al bordo del suo riquadro, misurato dov'è davvero. Se il punto è fuori dalla vista, niente linea.
+  const mw = V.cw || 1, mh = V.ch || 1; let links = "";
+  if (!zoomed) mapEl.querySelectorAll(".chip").forEach((el, i) => { const [x, y] = pos(i); if (x < V.x || x > V.x + V.w || y < V.y || y > V.y + V.h) return;
+    const l = V.x + el.offsetLeft / mw * V.w, r = V.x + (el.offsetLeft + el.offsetWidth) / mw * V.w, t = V.y + el.offsetTop / mh * V.h, b = V.y + (el.offsetTop + el.offsetHeight) / mh * V.h;
+    if (x > l && x < r && y > t && y < b) return;   // il punto è finito sotto il suo riquadro
+    // Nella vista intera Mondello gira sotto i suoi segni; gli altri vanno dritti al punto più vicino del riquadro
+    const pts = i === 0 && !zoomed ? [[x, y], [l + 28, y], [l + 28, b]] : [[x, y], [Math.min(r - 6 * u, Math.max(l + 6 * u, x)), Math.min(b, Math.max(t, y))]];
+    links += '<polyline points="' + pts.map(p => f1(p[0]) + "," + f1(p[1])).join(" ") + '" vector-effect="non-scaling-stroke"/>'; });
   mapEl.querySelector("#links").innerHTML = links;
-  drawField(mapEl.querySelector("canvas"), compact);
+  drawField(mapEl.querySelector("canvas"), V, compact);
 
   // Settimana
   const c = (i, html, cls = "") => '<td data-day="' + i + '" class="' + cls + (i === S.day ? " col-on" : "") + '">' + html + "</td>", wk = v.week;
@@ -727,10 +759,13 @@ function slots(v) {
 }
 
 document.addEventListener("click", e => {
+  if (Date.now() - G.swallow < 400) return;   // il dito ha appena trascinato o allargato la mappa: non è un tocco
   const cam = e.target.closest("[data-cam]"); if (cam) { openCam(+cam.dataset.cam); return; }
-  const lay = e.target.closest("[data-layer]"); if (lay) { S.layer = lay.dataset.layer; try { localStorage.setItem("foilsurf-strato", S.layer); } catch (err) {} render(); return; }
+  const zb = e.target.closest("[data-zoom]"); if (zb) { const z = S.zoom, mapEl = document.getElementById("map"), V = viewOf(z.compact, mapEl), [sx, sy] = big(...DOT[view().sel]);
+    if (zb.dataset.zoom === "reset") { z.k = 1; } else { const nk = Math.min(ZMAX, Math.max(1, z.k * (zb.dataset.zoom === "in" ? 1.7 : 1 / 1.7))); z.k = nk < 1.05 ? 1 : nk; z.x = sx - V.bw / z.k / 2; z.y = sy - V.bh / z.k / 2; }   // si ingrandisce attorno allo spot scelto
+    render(); return; }
   const b = e.target.closest("[data-spot],[data-day],[data-hour]"); if (!b) return;
-  if (b.dataset.spot != null) S.sel = +b.dataset.spot;
+  if (b.dataset.spot != null) { S.sel = +b.dataset.spot; const z = S.zoom; if (z.k > 1) { const V = viewOf(z.compact, document.getElementById("map")), [sx, sy] = big(...DOT[S.sel]); z.x = sx - V.w / 2; z.y = sy - V.h / 2; } }   // con la mappa ingrandita, lo spot scelto va al centro
   else if (b.dataset.day != null) { S.day = +b.dataset.day; }   // l'ora scelta resta: si toglie solo con «Torna alla giornata intera»
   else { const h = +b.dataset.hour; S.hr = S.hr === h ? null : h; }
   render();
