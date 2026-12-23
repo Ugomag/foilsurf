@@ -381,7 +381,7 @@ input[type=range].idle { opacity: 0.45; }
         <h3>I voti e i colori</h3>
         <ul>
           <li><strong>Voto del vento</strong>, in iconcine di vento: nessuna fino a 8 nodi, una da 9 a 12, due da 13 a 15, tre da 16 nodi in su.</li>
-          <li><strong>Colore del vento</strong>, lo stesso nei numeri, nelle iconcine, nelle colonne delle ore e sulla mappa: viola sotto i 9 nodi, dal più scuro al più chiaro, che sfuma nel verde; verde da 9 a 23 nodi, dal più chiaro al più scuro; poi giallo, arancione, rosso e magenta per il vento forte.</li>
+          <li><strong>Colore del vento</strong>, lo stesso nei numeri, nelle iconcine, nella tabella delle ore e sul mare della mappa: viola che schiarisce fino al bianco dei 10 nodi; da 11 nodi un verde chiarissimo che diventa via via più pieno fino al verde scuro dei 23; poi giallo chiaro, giallo scuro, arancione e rosso per il vento forte.</li>
           <li><strong>Onda</strong>, per altezza: fino a 0,3 m bianco, nessuna iconcina e una linea bianca sulla mappa; da 0,4 a 0,7 m azzurro chiaro, una iconcina e una linea; da 0,8 a 1,2 m blu cobalto, due iconcine e due linee; da 1,3 a 1,8 m blu scuro, tre iconcine e tre linee; da 1,9 a 2,5 m viola, tre e tre; da 2,6 m rosso, tre e tre. Il periodo è indicato accanto ma non cambia il voto.</li>
           <li><strong>Wing</strong> compare quando ci sono almeno due ore di fila tra 11 e 25 nodi fra le 10 e le 18, con raffiche entro i 35 nodi. <strong>Surf</strong> compare quando per tre ore di fila l'onda è almeno 0,5 m con periodo di almeno 4 secondi e il vento resta sotto i 12 nodi.</li>
           <li><strong>Il valore della giornata</strong>: per il vento è la media delle ore buone tra le 10 e le 18; per l'onda è l'ora con l'onda più alta tra le 8 e le 17.</li>
@@ -417,7 +417,7 @@ input[type=range].idle { opacity: 0.45; }
           <h3>Spots</h3>
           <p>Mondello (Palermo), Isola delle Femmine, Magaggiari (Cinisi), Ciammarita (Trappeto), Salinelle (Lascari, near Cefalù), Lo Stagnone lagoon (Marsala), Puzziteddu (Campobello di Mazara) and Porto Palo di Menfi.</p>
           <h3>Ratings</h3>
-          <p>Wind rating: one icon from 9 knots, two from 13, three from 16. Wind colour is the same everywhere: violet below 9 knots (dark to light, blending into green), green from 9 to 23 knots (light to dark), then yellow, orange, red and magenta. Waves by height: white up to 0.3 m (no icon), light blue 0.4–0.7 m (one), cobalt 0.8–1.2 m (two), dark blue 1.3–1.8 m (three), violet 1.9–2.5 m, red from 2.6 m.</p>
+          <p>Wind rating: one icon from 9 knots, two from 13, three from 16. Wind colour is the same everywhere: violet fading to white at 10 knots, a very light green from 11 deepening to dark green at 23, then light yellow, dark yellow, orange and red. Waves by height: white up to 0.3 m (no icon), light blue 0.4–0.7 m (one), cobalt 0.8–1.2 m (two), dark blue 1.3–1.8 m (three), violet 1.9–2.5 m, red from 2.6 m.</p>
         </section>
         <section>
           <h3>Weather models and data</h3>
@@ -456,10 +456,10 @@ const card = d => ["N", "NE", "E", "SE", "S", "SO", "O", "NO"][Math.round(d / 45
 const median = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
 // Scala di colore del vento, una sola per tutto il sito: [nodi, sulla mappa, su fondo scuro, su fondo chiaro].
-// Viola sotto i 9 nodi, dal più scuro al più chiaro, che tra 7 e 9 nodi sfuma nel verde chiaro; da 9 a 23 un solo verde, dal più chiaro al più scuro; poi giallo, ocra, arancio, rosso, magenta.
-const WSC = [[0, "#5A2CB0", "#9C6DEC", "#4A1F9C"], [4, "#A67EEC", "#C4A6F8", "#7A4ECB"], [7, "#DCCBFF", "#E6DAFF", "#9A7BDA"],
-  [9, "#C8F5BE", "#D4FACB", "#45AD62"], [13, "#8CE18C", "#9AE89A", "#2B9750"], [16, "#50C869", "#5CD06E", "#1C8242"], [19.5, "#28A550", "#2FB257", "#116B34"], [23, "#0E7834", "#17913F", "#0A4F22"],
-  [27, "#C8CC55", "#D6D95C", "#7F8200"], [31, "#D4B048", "#E2BC4C", "#A07400"], [35, "#D99442", "#E89E46", "#B46000"], [39, "#D2783E", "#E48446", "#B84A1E"], [43, "#C45A40", "#EC6A50", "#B03028"], [47, "#B84858", "#F0607A", "#A82848"], [53, "#D058A8", "#F070C4", "#B03080"]];
+// Viola che schiarisce fino al bianco dei 10 nodi; da 11 un verde chiarissimo che si fa via via più pieno fino al verde scuro dei 23; poi giallo chiaro, giallo scuro, arancione, rosso. Ogni nodo ha la sua sfumatura.
+const WSC = [[0, "#6A3CC0", "#A074EE", "#4A1F9C"], [3, "#9A72E4", "#BC9CF5", "#6A44C0"], [6, "#CDB8F7", "#DACBFA", "#8E72D2"], [8, "#E9DFFD", "#EEE7FE", "#A294D8"], [10, "#FFFFFF", "#FFFFFF", "#98A2B6"],
+  [11, "#E9FBE4", "#E9FBE4", "#5DB878"], [13, "#BEF0B4", "#C4F3BA", "#3FA65C"], [15, "#8FE08C", "#98E495", "#2B9750"], [17, "#5FCB6B", "#68D174", "#1F8645"], [19, "#38B254", "#40BA5B", "#15753A"], [21, "#1E9644", "#28A54E", "#0E642F"], [23, "#0E7834", "#17913F", "#0A4F22"],
+  [25, "#6FA235", "#86B840", "#4F7410"], [27, "#F3EC8A", "#F6F09A", "#8A8500"], [30, "#EBCB3A", "#F0D145", "#A07A00"], [34, "#EDA034", "#F2A840", "#B46000"], [39, "#E26F2E", "#EC7C3A", "#B84A1E"], [45, "#D2463A", "#F06050", "#B03028"], [53, "#C03A78", "#F070A8", "#A82858"]];
 const hex3 = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const windRGB = (k, col) => { let i = 1; while (i < WSC.length - 1 && k > WSC[i][0]) i++; const a = WSC[i - 1], b = WSC[i], t = Math.min(1, Math.max(0, (k - a[0]) / (b[0] - a[0]))), A = hex3(a[col]), B = hex3(b[col]); return A.map((v, c) => Math.round(v + (B[c] - v) * t)); };
 const WINDC_D = k => "rgb(" + windRGB(k, 2).join(",") + ")";
@@ -617,8 +617,8 @@ const wxIcon = (kind, size = 18, at) => { if (!kind) return "";
 const SUNG = '<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="var(--gray)" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="3.2"/><path d="M10 2v1.8M10 16.2V18M2 10h1.8M16.2 10H18M4.3 4.3l1.3 1.3M14.4 14.4l1.3 1.3M4.3 15.7l1.3-1.3M14.4 5.6l1.3-1.3"/></svg>';
 // I segni sul mare: n frecce di vento, n creste d'onda con la punta bianca
 const gustG = (deg, n, color) => { let d = ""; for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 15; d += "M" + x + " 21V-21M" + (x - 6) + " -9L" + x + " -21L" + (x + 6) + " -9"; } return '<g transform="rotate(' + (deg + 180) + ')" fill="none" stroke="' + color + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></g>'; };
-const crestG = (deg, n, color) => { let d = ""; for (let i = 0; i < n; i++) { const y = -((i - (n - 1) / 2) * 12 - 5); d += "M-21 " + y + "q10.5 -9 21 0t21 0"; } const t = -(n - 1) * 6 - 7;   // la punta sta un po' staccata dalla prima cresta
-  return '<g transform="rotate(' + (deg + 180) + ')" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="' + color + '" stroke-width="4.6" d="' + d + "M-8 " + t + "L0 " + (t - 9) + "L8 " + t + '"/></g>'; };
+const crestG = (deg, n, color, edge) => { let d = ""; for (let i = 0; i < n; i++) { const y = -((i - (n - 1) / 2) * 12 - 5); d += "M-21 " + y + "q10.5 -9 21 0t21 0"; } const t = -(n - 1) * 6 - 7;   // la punta sta un po' staccata dalla prima cresta
+  return '<g transform="rotate(' + (deg + 180) + ')" fill="none" stroke-linecap="round" stroke-linejoin="round">' + (edge ? '<path stroke="#04112BD9" stroke-width="6.6" d="' + d + "M-8 " + t + "L0 " + (t - 9) + "L8 " + t + '"/>' : "") + '<path stroke="' + color + '" stroke-width="4.6" d="' + d + "M-8 " + t + "L0 " + (t - 9) + "L8 " + t + '"/></g>'; };
 
 function view() {
   const fc = S.fc, di = S.day, pick = d => fc.s.map(s => judge(s[d]));
@@ -651,7 +651,7 @@ async function field() { if (S.grid && Date.now() - S.gridAt < 2 * 3600e3) retur
 const RAMP_W = WSC.map(r => [r[0]].concat(hex3(r[1]), [r[0] < 9 ? 0.1 + 0.03 * r[0] : Math.min(0.8, 0.44 + 0.012 * (r[0] - 9))]));
 const rampAt = (R, v) => { let k = 1; while (k < R.length - 1 && v > R[k][0]) k++; const a = R[k - 1], b = R[k], t = Math.min(1, Math.max(0, (v - a[0]) / (b[0] - a[0]))); return [1, 2, 3, 4].map(c => a[c] + (b[c] - a[c]) * t); };
 function legendHtml() { const sea = '<div class="legend"><span>m</span><div class="tk sea">' + ["0", "0,4", "0,8", "1,3", "1,9", "2,6"].map((t, i) => '<span style="background:' + SEA.map[i] + (i > 1 ? ";color:#fff" : "") + '">' + t + "</span>").join("") + "</div></div>"; if (!S.grid) return '<div class="legends" aria-hidden="true">' + sea + "</div>"; const max = 36, stops = []; for (let i = 0; i <= 36; i++) { const c = rampAt(RAMP_W, max * i / 36); stops.push("rgb(" + c.slice(0, 3).map(Math.round).join(",") + ") " + (i / 36 * 100).toFixed(1) + "%"); }
-  return '<div class="legends" aria-hidden="true"><div class="legend"><span>kn</span><div class="tk"><i style="background:linear-gradient(90deg,' + stops.join(",") + ')"></i>' + [4, 9, 16, 23, 31].map(t => '<span style="left:' + (t / max * 100).toFixed(0) + '%">' + t + "</span>").join("") + "</div></div>" + sea + "</div>"; }
+  return '<div class="legends" aria-hidden="true"><div class="legend"><span>kn</span><div class="tk"><i style="background:linear-gradient(90deg,' + stops.join(",") + ')"></i>' + [5, 10, 15, 23, 30].map(t => '<span style="left:' + (t / max * 100).toFixed(0) + '%">' + t + "</span>").join("") + "</div></div>" + sea + "</div>"; }
 // I valori ai nodi della griglia per il momento scelto: l'ora, oppure la media tra le 10 e le 18. Le direzioni si mediano come vettori.
 function gridNow() { const g = S.grid, day = S.fc.days[S.day], hs = S.hr != null ? [S.hr] : [10, 11, 12, 13, 14, 15, 16, 17, 18], out = { wu: [], wv: [], ws: [] };
   for (let p = 0; p < GNX * GNY; p++) { let wu = 0, wv = 0, ws = 0, wn = 0;
@@ -776,11 +776,11 @@ function render() {
   SPOTS.forEach((_, i) => { const j = v.spots[i], [x, y] = pos(i), south = i === 3 || i === 7, on = i === v.sel;
     // Tutto ciò che sta attorno al punto è in un gruppo che resta della stessa misura sullo schermo, qualunque sia lo zoom
     svg += '<g data-spot="' + i + '" style="cursor:pointer" transform="translate(' + f1(x) + " " + f1(y) + ") scale(" + u.toFixed(4) + ')">';
-    if (j?.wdeg != null && j.wh != null) { const [dx, dy, where] = sign(i, x), lv = seaIdx(j.wh), col = SEA.map[lv], tx = where === "left" ? dx - (compact ? 33 : 30) : dx, anchor = where === "left" ? "end" : "middle", ty = where === "up" ? dy - (compact ? 60 : 54) : where === "down" ? dy + (compact ? 48 : 44) : dy - 4;
+    if (j?.wdeg != null && j.wh != null) { const [dx, dy, where] = sign(i, x), lv = seaIdx(j.wh), col = SEA.map[lv], tst = lv < 2 ? "stroke:#04112BD9;stroke-width:2.6px" : "stroke:none", tx = where === "left" ? dx - (compact ? 33 : 30) : dx, anchor = where === "left" ? "end" : "middle", ty = where === "up" ? dy - (compact ? 60 : 54) : where === "down" ? dy + (compact ? 48 : 44) : dy - 4;
       // l'altezza in metri e, sotto, il periodo in secondi
       avoid.push([x + dx * u, y + dy * u, 36 * u], [x + (where === "left" ? tx + 28 : tx) * u, y + (ty + 6) * u, (where === "left" ? 36 : 40) * u]);
-      svg += '<g transform="translate(' + dx + " " + dy + ") scale(" + (compact ? 1.12 : 1) + ')" class="sg">' + crestG(j.wdeg, SEA.linee[lv], col) + '</g><text x="' + tx + '" y="' + ty + '" text-anchor="' + anchor + '" font-size="' + (compact ? 22 : 19) + '" font-weight="600" fill="var(--glyph)">' + n1(j.wh) + ' m</text>'
-        + (j.wt == null ? "" : '<text x="' + tx + '" y="' + (ty + (compact ? 22 : 19)) + '" text-anchor="' + anchor + '" font-size="' + (compact ? 22 : 19) + '" font-weight="600" fill="var(--glyph)">' + Math.round(j.wt) + " s</text>"); }
+      svg += '<g transform="translate(' + dx + " " + dy + ") scale(" + (compact ? 1.12 : 1) + ')" class="sg">' + crestG(j.wdeg, SEA.linee[lv], col, lv < 2) + '</g><text x="' + tx + '" y="' + ty + '" text-anchor="' + anchor + '" font-size="' + (compact ? 22 : 19) + '" font-weight="700" fill="' + col + '" style="' + tst + '">' + n1(j.wh) + ' m</text>'
+        + (j.wt == null ? "" : '<text x="' + tx + '" y="' + (ty + (compact ? 22 : 19)) + '" text-anchor="' + anchor + '" font-size="' + (compact ? 22 : 19) + '" font-weight="700" fill="' + col + '" style="' + tst + '">' + Math.round(j.wt) + " s</text>"); }
     const fill = j && j.verdict !== "no" ? (j.verdict === "wing" ? "var(--wing)" : "var(--surf)") : "var(--nodot)";
     svg += '<circle r="' + (compact ? 17 : 13) + '" fill="' + fill + '" stroke="' + (on ? "var(--glyph)" : "var(--sea)") + '" stroke-width="' + (on ? (compact ? 5 : 4) : 2) + '"/><text y="' + (compact ? 8 : 6.5) + '" text-anchor="middle" font-size="' + (compact ? 23 : 18) + '" font-weight="700" fill="var(--dotink)" style="stroke:none">' + NUM[i] + "</text>";
     // ingrandendo compare anche il nome accanto al punto
