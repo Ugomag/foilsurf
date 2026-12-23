@@ -43,7 +43,7 @@
   --display: "Space Grotesk", "Avenir Next", system-ui, sans-serif;
   --body: "Inter", -apple-system, "Helvetica Neue", system-ui, sans-serif;
   /* La pagina sta in una finestra: la mappa prende l'altezza che resta, poi crescono le colonne delle ore. */
-  --maph: clamp(282px, calc(100vh - 358px), min(420px, calc((min(1280px, 94vw) - 770px) / 1.39)));   /* mappa, due colonne di riquadri e settimana devono stare affiancati */
+  --maph: clamp(250px, calc(100vh - 384px), min(420px, 30vw));   /* la mappa accanto alla settimana; sotto, la riga dei riquadri */
   --cell: clamp(62px, calc((100vh - 770px) / 2 + 62px), 96px);
 }
 /* Modalità chiara: scelta con il tasto in alto e ricordata */
@@ -81,10 +81,12 @@ h1 span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pa
 .agenda { display: flex; align-items: center; gap: 8px; color: var(--gray); font-size: 13px; }
 select { font: inherit; height: 36px; border-radius: 10px; background: var(--ov1); color: var(--ink); border: 0; padding: 0 8px; }
 
-/* In alto, su schermo grande: la mappa, accanto gli otto riquadri degli spot su due colonne alte quanto la mappa, poi la settimana. */
-.top { display: grid; grid-template-columns: auto 300px minmax(0, 1fr); gap: 10px; align-items: stretch; }
+/* In alto, su schermo grande: la mappa e accanto la settimana; sotto, gli otto riquadri degli spot su una riga (due righe da quattro se lo spazio non basta). */
+.top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: stretch; }
 .mapcol { display: contents; }
-@media (max-width: 1150px) { .top { grid-template-columns: minmax(0, 1fr); } .mapcol { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 10px; align-items: stretch; } }
+.mapbox { grid-area: 1 / 1; } .week { grid-area: 1 / 2; } .chipgrid { grid-area: 2 / 1 / 3 / 3; }
+@media (max-width: 1150px) { .top { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
+@media (max-width: 899px) { .top { grid-template-columns: minmax(0, 1fr); } .mapbox, .week, .chipgrid { grid-area: auto; } }
 .panel { background: var(--plate); border-radius: 18px; }
 
 /* Mappa */
@@ -228,8 +230,9 @@ input[type=range].idle { opacity: 0.45; }
 .cell { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; }
 .bar { width: 78%; border-radius: 4px; min-height: 4px; }
 .err { color: var(--ink); background: var(--errbg); border-radius: 12px; padding: 12px 16px; }
-.chipgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.chipgrid .chip { position: static; width: auto; min-width: 0; padding: 0 8px; align-content: center; font-size: 12.5px; gap: 0; }
+.chipgrid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 1150px) { .chipgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.chipgrid .chip { position: static; width: auto; min-width: 0; padding: 4px 8px; align-content: start; font-size: 12.5px; gap: 0; }
 .chipgrid .chead { height: 16px; min-width: 0; }
 .chipgrid .chead > b { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .chipgrid .chead .wx { width: 16px !important; height: 16px !important; margin-right: 8px; }
@@ -237,16 +240,16 @@ input[type=range].idle { opacity: 0.45; }
 .chipgrid .crow { line-height: 15px; }
 .chipgrid .now-row { font-size: 10.5px; line-height: 12px; padding-top: 0; gap: 3px; letter-spacing: -0.01em; }
 .chipgrid .now-row .t { display: none; }   /* accanto alla mappa i riquadri sono stretti: l'ora della misura si legge sull'etichetta live della mappa */
-@media (min-width: 1151px) { .chipgrid { height: var(--maph); } }
-/* Con tre colonne affiancate la settimana è stretta quanto su un telefono: stessi caratteri fitti */
-@media (min-width: 1151px) and (max-width: 1400px) { .week { padding: 8px; } .week table { font-size: 11.5px; } .week th, .week td { padding-left: 0; padding-right: 0; } .week th:first-child, .week td:first-child { padding-right: 4px; } .week td.num { font-size: 13px; } .week .conf { font-size: 8.5px; letter-spacing: -0.02em; } .week .daybtn { font-size: 11.5px; letter-spacing: -0.02em; padding-left: 0; padding-right: 0; } tr.sep td:first-child { font-size: 13px !important; } }
+/* Con la settimana larga i nomi degli spot stanno in orizzontale */
+@media (min-width: 1151px) { td.spotname { height: auto; } td.spotname span { writing-mode: horizontal-tb; transform: none; font-size: 13px; } }
+
 @media (min-width: 701px) { .map.compact .zoomc button { width: 28px; height: 28px; } }
 .chip .n > b, .maplive .n > b { color: var(--chip); font: inherit; }
 .chip.on .n > b { color: var(--chip-on); }
 .maplive .n { width: 14px !important; height: 14px !important; font-size: 10px !important; margin-right: 1px !important; flex: none; }
   .chip .n, .maplive .n { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: currentColor; font: 700 12px/1 var(--body); margin-right: 6px; vertical-align: 1px; }
 .lab .s { display: none; }
-/* iPad e finestre strette: la mappa con i riquadri accanto, poi la settimana a tutta larghezza */
+/* iPad e finestre strette: la mappa prende la larghezza della sua colonna */
 @media (max-width: 1150px) {
   .mapbox { overflow: visible; }
   .map { height: auto; width: 100%; }
@@ -274,7 +277,7 @@ input[type=range].idle { opacity: 0.45; }
   .agenda { gap: 6px; }
   .agenda .btn.go { margin-left: auto; white-space: nowrap; padding: 0 10px; font-size: 13.5px; }
   .mapcol { display: block; }
-  .chipgrid { grid-template-rows: none; gap: 8px; margin-top: 8px; }
+  .chipgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 8px; }
   .chipgrid .chip { padding: 8px 10px; font-size: 13px; gap: 1px; }
   .chipgrid .chead { height: 17px; }
   .chipgrid .chead > b { font-size: 13px; }
@@ -348,10 +351,10 @@ input[type=range].idle { opacity: 0.45; }
       <section>
         <h3>Come si usa</h3>
         <ul>
-          <li><strong>La mappa</strong> mostra gli otto spot, numerati. Accanto (sotto, sul telefono) c'è un riquadro per ogni spot con lo stesso numero: vento in nodi con la direzione, altezza dell'onda in metri con il periodo in secondi, meteo e due voti da una a tre iconcine, uno per il vento e uno per l'onda. Tocca un riquadro o un punto per scegliere lo spot.</li>
-          <li><strong>I colori sulla mappa</strong> mostrano il vento previsto su tutta la zona: dal blu (poco) al verde, giallo, arancione e rosso (forte), con le scie bianche che si accendono verso dove soffia. Accanto a ogni spot, il segno dell'onda con la direzione, l'altezza in metri e il periodo in secondi.</li>
+          <li><strong>La mappa</strong> mostra gli otto spot, numerati. Sotto la mappa c'è un riquadro per ogni spot con lo stesso numero: vento in nodi con la direzione, altezza dell'onda in metri con il periodo in secondi, meteo e due voti da una a tre iconcine, uno per il vento e uno per l'onda. Tocca un riquadro o un punto per scegliere lo spot.</li>
+          <li><strong>Le frecce sulla mappa</strong> mostrano il vento previsto su tutta la zona: puntano verso dove soffia, hanno il colore della scala dei nodi e sono tanto più numerose quanto più il vento è forte. Accanto a ogni spot, il segno dell'onda con la direzione, l'altezza in metri e il periodo in secondi.</li>
           <li><strong>Zoom</strong>: sul telefono allarga la mappa con due dita e spostala con un dito; su computer usa i tasti + e − in alto a destra, che ingrandiscono attorno allo spot scelto. Il tasto con i quattro angoli riporta alla vista intera. Si arriva fino a 10 volte: i punti si spostano sulla posizione vera dello spot e il rilievo mostra golfi, promontori e isole. Il vento resta quello dei modelli meteo, che non vedono il singolo promontorio: vicino a ogni spot la mappa segue la previsione di quello spot.</li>
-          <li><strong>La settimana</strong> mostra, giorno per giorno, il <strong>migliore spot</strong>: il suo nome, il meteo medio di tutti gli spot e i voti di vento e onda di quello spot. Tocca la colonna di un giorno per vederlo sulla mappa e nel grafico.</li>
+          <li><strong>La settimana</strong> mostra, giorno per giorno, il meteo medio di tutti gli spot e i voti di vento e onda dello spot migliore. Tocca la colonna di un giorno: la mappa e il grafico passano a quel giorno e allo spot migliore di quel giorno.</li>
           <li><strong>Ora per ora</strong>: il grafico in basso segue lo spot e il giorno scelti, dalle 8 alle 19. Trascina il cursore o tocca un'ora e tutta la mappa passa a quell'ora; «Torna alla giornata intera» riporta al riassunto.</li>
           <li><strong>Le frecce</strong> indicano verso dove soffia il vento e verso dove va l'onda. Sul mare, accanto a ogni spot, più frecce e più creste vogliono dire più vento e più onda.</li>
           <li><strong>Agenda</strong>: scegli la fascia oraria e con «Aggiungi a Calendar» salvi la sessione su Google Calendar. Le <strong>icone gialle delle webcam</strong> sulla mappa aprono, senza uscire dalla pagina, la webcam di Mondello, Isola delle Femmine, Stagnone e Puzziteddu.</li>
@@ -403,7 +406,7 @@ input[type=range].idle { opacity: 0.45; }
           <h3>How to use it</h3>
           <ul>
             <li>The <strong>map</strong> shows eight spots with wind in knots, wave height in metres, wave period in seconds, weather and two ratings shown as one to three small wind and wave icons. Tap a spot to select it.</li>
-            <li>The <strong>week table</strong> shows the best spot of each day: its name, the average weather and its wind and wave ratings. Tap a day column to switch day.</li>
+            <li>The <strong>week table</strong> shows, for each day, the average weather and the wind and wave ratings of the best spot. Tap a day column to switch to that day and to its best spot.</li>
             <li>The <strong>hourly chart</strong> runs from 8 to 19. Drag the slider or tap an hour to see the whole map at that time.</li>
             <li>Arrows point where the wind blows to and where the swell travels to.</li>
           </ul>
@@ -669,20 +672,24 @@ function drawField(cv, V, compact, spots) { if (!cv || !S.grid || !S.fc || !V.cw
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const sp = gridAt(g0.ws, i * step, j * step), o = (j * nx + i) * 4; if (sp == null) continue; const c = rampAt(RAMP_W, sp); im.data[o] = c[0]; im.data[o + 1] = c[1]; im.data[o + 2] = c[2]; im.data[o + 3] = c[3] * 255; }
   sc.putImageData(im, 0, 0);
   ctx.setTransform(k, 0, 0, k, -V.x * k, -V.y * k); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
-  ctx.globalAlpha = 1 - 0.62 * Math.min(1, (V.k - 1) / 2);   // ingrandendo il colore del vento si ritira quasi del tutto: da vicino contano mare, costa e rilievo, e la direzione la danno le linee
+  ctx.globalAlpha = 0.3 * (1 - 0.62 * Math.min(1, (V.k - 1) / 2));   // solo un velo: l'intensità la dicono le frecce.   // ingrandendo il colore del vento si ritira quasi del tutto: da vicino contano mare, costa e rilievo, e la direzione la danno le linee
   ctx.drawImage(small, -step / 2, -step / 2, nx * step, ny * step); ctx.globalAlpha = 1;
   // 2. le scie bianche: seguono il flusso, più lunghe dove soffia di più, e si accendono verso dove va il vento. Stanno su una trama fissata alla mappa, più fitta a ogni raddoppio dello zoom, così spostandosi non saltano.
   ctx.lineCap = "round"; ctx.lineJoin = "round";
   // Poche e sottili: a ogni raddoppio dello zoom la trama si infittisce sulla mappa ma si dirada sullo schermo, e le linee si assottigliano, per lasciare leggere costa e rilievo.
-  const lev = Math.max(0, Math.round(Math.log2(V.k))), gap = (compact ? 60 : 70) * (1 + 0.5 * lev) / Math.pow(2, lev), lw = (lev ? 0.95 : 1.1) * dpr / k, u = V.u, dim = lev >= 2 ? 0.82 : 1;
+  // Le frecce prendono il colore della scala dei nodi e sono tanto più numerose quanto più soffia: la trama è fitta, e ogni casella ne ha una con probabilità che cresce col vento.
+  const lev = Math.max(0, Math.round(Math.log2(V.k))), gap = (compact ? 60 : 70) * 0.6 * (1 + 0.5 * lev) / Math.pow(2, lev), lw = (lev ? 1.05 : 1.2) * dpr / k, u = V.u, dim = lev >= 2 ? 0.85 : 1;
   for (let iy = Math.floor(V.y / gap) - 1; iy <= Math.ceil((V.y + V.h) / gap); iy++) for (let ix = Math.floor(V.x / gap) - 1; ix <= Math.ceil((V.x + V.w) / gap); ix++) {
     let x = (ix + 0.5 + (cellRnd(ix, iy, lev) - 0.5) * 0.9) * gap, y = (iy + 0.5 + (cellRnd(iy, ix, lev + 7) - 0.5) * 0.9) * gap; const f0 = F(x, y); if (!f0) continue;
-    const len = Math.min(150, 16 + f0[2] * 5) * u, n = 10, pts = [[x, y]]; for (let q = 0; q < n; q++) { const f = F(x, y); if (!f) break; const m = Math.hypot(f[0], f[1]) || 1; x += f[0] / m * len / n; y += f[1] / m * len / n; pts.push([x, y]); }
-    if (pts.length < 4) continue; const cutAt = [0, Math.floor(pts.length * 0.35), Math.floor(pts.length * 0.68), pts.length - 1], al = [0.1, 0.32, 0.82], wd = [0.6, 0.85, 1.25];
-    for (let c = 0; c < 3; c++) { ctx.beginPath(); ctx.moveTo(pts[cutAt[c]][0], pts[cutAt[c]][1]); for (let q = cutAt[c] + 1; q <= cutAt[c + 1]; q++) ctx.lineTo(pts[q][0], pts[q][1]); ctx.strokeStyle = "rgba(255,255,255," + (al[c] * dim).toFixed(2) + ")"; ctx.lineWidth = lw * wd[c]; ctx.stroke(); }
-    // una punta piccolissima in testa, solo per leggere il verso
-    const e = pts[pts.length - 1], b = pts[pts.length - 3], dx = e[0] - b[0], dy = e[1] - b[1], dm = Math.hypot(dx, dy) || 1, ux = dx / dm, uy = dy / dm, hd = 3.3 * dpr / k;
-    ctx.beginPath(); ctx.moveTo(e[0] - ux * hd - uy * hd * 0.62, e[1] - uy * hd + ux * hd * 0.62); ctx.lineTo(e[0], e[1]); ctx.lineTo(e[0] - ux * hd + uy * hd * 0.62, e[1] - uy * hd - ux * hd * 0.62); ctx.strokeStyle = "rgba(255,255,255," + (0.82 * dim).toFixed(2) + ")"; ctx.lineWidth = lw * 1.1; ctx.stroke(); } }
+    if (cellRnd(ix + 31, iy - 17, lev + 13) > Math.min(1, 0.14 + 0.86 * Math.pow(Math.min(1, f0[2] / 24), 1.15))) continue;
+    const rgb = windRGB(f0[2], 2).join(","), len = Math.min(84, 15 + f0[2] * 3.1) * u, n = 8, pts = [[x, y]]; for (let q = 0; q < n; q++) { const f = F(x, y); if (!f) break; const m = Math.hypot(f[0], f[1]) || 1; x += f[0] / m * len / n; y += f[1] / m * len / n; pts.push([x, y]); }
+    if (pts.length < 4) continue; const cutAt = [0, Math.floor(pts.length * 0.35), Math.floor(pts.length * 0.68), pts.length - 1], al = [0.22, 0.55, 0.95], wd = [0.7, 0.95, 1.3];
+    const e = pts[pts.length - 1], b = pts[pts.length - 3], dx = e[0] - b[0], dy = e[1] - b[1], dm = Math.hypot(dx, dy) || 1, ux = dx / dm, uy = dy / dm, hd = 3.6 * dpr / k;
+    const head = () => { ctx.beginPath(); ctx.moveTo(e[0] - ux * hd - uy * hd * 0.62, e[1] - uy * hd + ux * hd * 0.62); ctx.lineTo(e[0], e[1]); ctx.lineTo(e[0] - ux * hd + uy * hd * 0.62, e[1] - uy * hd - ux * hd * 0.62); };
+    // sotto, un filo scuro: stacca la freccia dal rilievo e dal mare qualunque sia il suo colore
+    ctx.beginPath(); ctx.moveTo(pts[cutAt[1]][0], pts[cutAt[1]][1]); for (let q = cutAt[1] + 1; q < pts.length; q++) ctx.lineTo(pts[q][0], pts[q][1]); ctx.strokeStyle = "rgba(4,18,44," + (0.42 * dim).toFixed(2) + ")"; ctx.lineWidth = lw * 2.5; ctx.stroke(); head(); ctx.stroke();
+    for (let c = 0; c < 3; c++) { ctx.beginPath(); ctx.moveTo(pts[cutAt[c]][0], pts[cutAt[c]][1]); for (let q = cutAt[c] + 1; q <= cutAt[c + 1]; q++) ctx.lineTo(pts[q][0], pts[q][1]); ctx.strokeStyle = "rgba(" + rgb + "," + (al[c] * dim).toFixed(2) + ")"; ctx.lineWidth = lw * wd[c]; ctx.stroke(); }
+    head(); ctx.strokeStyle = "rgba(" + rgb + "," + (0.95 * dim).toFixed(2) + ")"; ctx.lineWidth = lw * 1.3; ctx.stroke(); } }
 
 // ---------- Zoom della mappa ----------
 // La vista: quale pezzo del disegno si vede. k = 1 è la vista intera; fino a ZMAX. Tutto ciò che sta sui punti (segni, numeri, meteo, webcam) resta della stessa misura sullo schermo: ingrandendo, gli spot si allontanano e i dettagli respirano.
@@ -797,9 +804,7 @@ function render() {
 
   // Settimana
   const c = (i, html, cls = "") => '<td data-day="' + i + '" class="' + cls + (i === S.day ? " col-on" : "") + '">' + html + "</td>";
-  const good = d => d.b && (d.b.ws || d.b.hs || d.b.verdict !== "no");   // se nessuno spot ha vento o onda, non c'è un migliore
   document.getElementById("week").innerHTML = "<table><tr><th></th>" + v.days.map((d, i) => '<th><button class="daybtn' + (i === S.day ? " on" : "") + '" data-day="' + i + '">' + esc(d.label) + "</button></th>").join("") + "</tr>"
-    + '<tr class="bestrow"><td>migliore<br>spot</td>' + v.days.map((d, i) => c(i, good(d) ? "<span>" + esc(SPOTS[d.bi].name) + "</span>" : "–", "spotname")).join("") + "</tr>"
     + "<tr><td>" + SUNG + " meteo</td>" + v.days.map((d, i) => c(i, wxIcon(wxOf(S.fc.s.flatMap(sp => dayRows(sp[i]))), 18) || "–")).join("") + "</tr>"
     + "<tr><td>" + icon(false, "var(--gray)") + " vento</td>" + v.days.map((d, i) => c(i, marks(false, d.b?.ws ?? 0, d.b?.kn, d.b?.wr))).join("") + "</tr>"
     + "<tr><td>" + icon(true, "var(--gray)") + " onda</td>" + v.days.map((d, i) => c(i, marks(true, d.b?.hs ?? 0, d.b?.wh, d.b?.hr))).join("") + "</tr></table>";
@@ -836,7 +841,7 @@ document.addEventListener("click", e => {
     render(); return; }
   const b = e.target.closest("[data-spot],[data-day],[data-hour]"); if (!b) return;
   if (b.dataset.spot != null) { S.sel = +b.dataset.spot; const z = S.zoom; if (z.k > 1) { const V = viewOf(z.compact, document.getElementById("map")), [sx, sy] = big(...REAL[S.sel]); z.x = sx - V.w / 2; z.y = sy - V.h / 2; } }   // con la mappa ingrandita, lo spot scelto va al centro
-  else if (b.dataset.day != null) { S.day = +b.dataset.day; }   // l'ora scelta resta: si toglie solo con «Torna alla giornata intera»
+  else if (b.dataset.day != null) { S.day = +b.dataset.day; const d = view().days[S.day]; if (d && d.b && (d.b.ws || d.b.hs || d.b.verdict !== "no")) S.sel = d.bi; }   // scegliendo un giorno si passa al suo spot migliore (se quel giorno ce n'è uno)   // l'ora scelta resta: si toglie solo con «Torna alla giornata intera»
   else { const h = +b.dataset.hour; S.hr = S.hr === h ? null : h; }
   render();
 });
