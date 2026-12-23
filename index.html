@@ -294,7 +294,7 @@ input[type=range].idle { opacity: 0.45; }
           <li><strong>La settimana</strong>: in alto il «migliore del giorno», cioè il meteo medio di tutti gli spot e le stelle dello spot migliore di ogni giornata; sotto, la settimana dello spot scelto. Tocca la colonna di un giorno per vederlo sulla mappa e nel grafico.</li>
           <li><strong>Ora per ora</strong>: il grafico in basso segue lo spot e il giorno scelti, dalle 8 alle 19. Trascina il cursore o tocca un'ora e tutta la mappa passa a quell'ora; «Torna alla giornata intera» riporta al riassunto.</li>
           <li><strong>Le frecce</strong> indicano verso dove soffia il vento e verso dove va l'onda. Sul mare, accanto a ogni spot, più frecce e più creste vogliono dire più vento e più onda.</li>
-          <li><strong>Agenda</strong>: scegli la fascia oraria e con «Aggiungi a Calendar» salvi la sessione su Google Calendar. Le <strong>icone gialle delle webcam</strong> sulla mappa aprono, senza uscire dalla pagina, la webcam di Mondello, Isola delle Femmine e Puzziteddu.</li>
+          <li><strong>Agenda</strong>: scegli la fascia oraria e con «Aggiungi a Calendar» salvi la sessione su Google Calendar. Le <strong>icone gialle delle webcam</strong> sulla mappa aprono, senza uscire dalla pagina, la webcam di Mondello, Isola delle Femmine, Stagnone e Puzziteddu.</li>
           <li>Il tasto con il sole passa dal tema scuro al tema chiaro. Su iPhone e iPad puoi aggiungere il sito alla schermata Home e usarlo come un'app.</li>
         </ul>
       </section>
@@ -442,6 +442,7 @@ const topOf = js => js.reduce((b, j, i) => (rank(j) > rank(js[b]) ? i : b), 0);
 // Puzziteddu: la webcam del Wind Resort si può incorporare, quindi la diretta si vede qui dentro.
 const CAMS = { 0: { what: "Spiaggia di Mondello", img: "https://embed.skylinewebcams.com/img/571.jpg", url: "https://www.skylinewebcams.com/it/webcam/italia/sicilia/palermo/spiaggia-mondello.html", by: "SkylineWebcams" },
   1: { what: "Isola delle Femmine", img: "https://embed.skylinewebcams.com/img/826.jpg", url: "https://www.skylinewebcams.com/it/webcam/italia/sicilia/palermo/isola-delle-femmine.html", by: "SkylineWebcams" },
+  4: { what: "Riserva dello Stagnone, Marsala", img: "https://embed.skylinewebcams.com/img/4348.jpg", url: "https://www.skylinewebcams.com/it/webcam/italia/sicilia/trapani/marsala-riserva-naturale-dello-stagnone.html", by: "SkylineWebcams" },
   3: { what: "Wind Resort, Puzziteddu", frame: "https://camsecure.uk/httpswebcam/windresort/windresort.html", url: "https://www.windresort.it/live-cam", by: "Wind Resort" } };
 const CAMIC = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="18" width="36" height="28" rx="8" fill="currentColor"/><path d="M42 28l14-8v24l-14-8z" fill="currentColor"/><circle cx="24" cy="32" r="7" fill="#FFD60A"/></svg>';
 // La webcam si apre in una scheda sopra la pagina, senza uscire dal sito
@@ -578,7 +579,8 @@ function render() {
   // Le webcam: un tasto giallo accanto al meteo dello spot. In colonna con il meteo: sotto a nord, sopra a sud.
   const vx0 = compact ? 235 : 0, vw = compact ? 945 : W, vh = compact ? 680 : H, camPx = compact ? 22 : 20, camVb = camPx * vw / (mapEl0.clientWidth || 1); let camsHtml = "";
   SPOTS.forEach((_, i) => { const [x, y] = pos(i), south = i === 3 || i === 7;
-    if (CAMS[i]) { const cx = x + (i === 1 ? -1 : i === 0 ? 1 : 0) * (compact ? 6 : 3), cy = y + (south ? -1 : 1) * (off + wz / 2 + 3 + camVb / 2);
+    if (CAMS[i]) { const side = i === 3 || (i === 4 && compact),   // Puzziteddu, e lo Stagnone sul telefono: di fianco al meteo, così le due webcam vicine non si confondono
+        cx = side ? x + wz / 2 + 3 + camVb / 2 : x + (i === 4 ? 22 : (i === 1 ? -1 : i === 0 ? 1 : 0) * (compact ? 8 : 3)), cy = side ? y + (south ? -off : off) : y + (south ? -1 : 1) * (off + wz / 2 + 3 + camVb / 2);
       camsHtml += '<button class="cambtn" data-cam="' + i + '" style="left:' + ((cx - vx0) / vw * 100).toFixed(2) + "%;top:" + (cy / vh * 100).toFixed(2) + '%" aria-label="Apri la webcam di ' + esc(SPOTS[i].name) + '" title="Webcam di ' + esc(SPOTS[i].name) + '">' + CAMIC + "</button>"; }
     svg += wxIcon(wxAt(i), wz, i === 6 && !compact ? [x + 27, y - 3] : [x + (i === 4 && !compact ? -3 : 0), y + (i === 3 || i === 7 ? -off : off)]); });   // Ciammarita su schermo grande: di fianco, perché sotto c'è il suo riquadro
   svg += "</svg>";
