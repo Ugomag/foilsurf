@@ -510,15 +510,21 @@ async function live() {
 const S = { fc: null, day: 0, sel: 0, hr: null, loaded: null, slot: null, grid: null, gridAt: 0, zoom: { k: 1, x: 0, y: 0, compact: null } };
 const todayRome = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
 
+// Le risposte di Open-Meteo restano nel browser per qualche minuto: chi ricarica la pagina di continuo non le richiede di nuovo e non supera i limiti del servizio. Non è uno storico: ogni risposta nuova sostituisce la vecchia.
+async function cachedJson(key, url, minutes) { const k = "foilsurf-tmp-" + key;
+  try { const c = JSON.parse(localStorage.getItem(k) || "null"); if (c && c.u === url && Date.now() - c.t < minutes * 60000) return c.d; } catch (e) {}
+  const r = await fetch(url); if (!r.ok) throw new Error(r.status === 429 ? "troppe richieste in poco tempo, riprova tra un minuto" : "HTTP " + r.status); const d = await r.json();
+  try { localStorage.setItem(k, JSON.stringify({ t: Date.now(), u: url, d })); } catch (e) { try { localStorage.removeItem(k); } catch (e2) {} }
+  return d; }
 async function load() {
   const st = document.getElementById("status"), er = document.getElementById("error");
   st.textContent = "Carico le previsioni…"; st.dataset.short = "…"; document.getElementById("refresh").classList.add("busy");
   try {
     const q = "latitude=" + SPOTS.map(s => s.lat) + "&longitude=" + SPOTS.map(s => s.lon) + "&timezone=Europe%2FRome&forecast_days=7";
-    const get = async url => { const r = await fetch(url); if (!r.ok) throw new Error("HTTP " + r.status); const d = await r.json(); return Array.isArray(d) ? d : [d]; };
+    const get = async (key, url) => { const d = await cachedJson(key, url, 10); return Array.isArray(d) ? d : [d]; };
     const [w, m] = await Promise.all([
-      get("https://api.open-meteo.com/v1/forecast?" + q + "&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code,cloud_cover,precipitation&wind_speed_unit=kn&cell_selection=sea&models=" + WIND),
-      get("https://marine-api.open-meteo.com/v1/marine?" + q + "&hourly=wave_height,wave_period,wave_direction&models=" + WAVE)]);
+      get("vento", "https://api.open-meteo.com/v1/forecast?" + q + "&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code,cloud_cover,precipitation&wind_speed_unit=kn&cell_selection=sea&models=" + WIND),
+      get("onda", "https://marine-api.open-meteo.com/v1/marine?" + q + "&hourly=wave_height,wave_period,wave_direction&models=" + WAVE)]);
     const days = [...new Set(w[0].hourly.time.map(x => x.slice(0, 10)))], idx = new Map(days.map((d, i) => [d, i]));
     const s = SPOTS.map((_, i) => { const hw = w[i].hourly, hm = m[i]?.hourly ?? { time: [] }, out = days.map(() => Array(HOURS).fill(null)), seaAt = new Map(hm.time.map((x, k) => [x, k]));
       hw.time.forEach((x, k) => { const h = +x.slice(11, 13); if (h < H0 || h >= H0 + HOURS) return; out[idx.get(x.slice(0, 10))][h - H0] = blend(hw, hm, k, seaAt.get(x) ?? -1); });
@@ -568,8 +574,8 @@ function view() {
 }
 
 // Temperatura dell'aria e dell'acqua a Mondello, come riferimento per tutta la zona. Se non arriva, la scritta semplicemente non compare.
-async function temps() { try { const q = "latitude=" + SPOTS[0].lat + "&longitude=" + SPOTS[0].lon + "&timezone=Europe%2FRome&forecast_days=7", get = async u => { const r = await fetch(u); if (!r.ok) throw new Error(r.status); const d = await r.json(); return (Array.isArray(d) ? d[0] : d).hourly; };
-    const [a, w] = await Promise.all([get("https://api.open-meteo.com/v1/forecast?" + q + "&hourly=temperature_2m"), get("https://marine-api.open-meteo.com/v1/marine?" + q + "&hourly=sea_surface_temperature")]);
+async function temps() { try { const q = "latitude=" + SPOTS[0].lat + "&longitude=" + SPOTS[0].lon + "&timezone=Europe%2FRome&forecast_days=7", get = async (key, u) => { const d = await cachedJson(key, u, 60); return (Array.isArray(d) ? d[0] : d).hourly; };
+    const [a, w] = await Promise.all([get("aria", "https://api.open-meteo.com/v1/forecast?" + q + "&hourly=temperature_2m"), get("acqua", "https://marine-api.open-meteo.com/v1/marine?" + q + "&hourly=sea_surface_temperature")]);
     if (!a.temperature_2m || !w.sea_surface_temperature) return; const m = {}; a.time.forEach((t, i) => { m[t] = [a.temperature_2m[i], null]; }); w.time.forEach((t, i) => { if (m[t]) m[t][1] = w.sea_surface_temperature[i]; });
     S.temp = m; render(); } catch (e) {} }
 // La scritta in alto a sinistra sulla mappa: all'ora scelta, oppure la massima dell'aria tra le 8 e le 18 e l'acqua media della giornata
@@ -583,8 +589,7 @@ function tempLabel() { if (!S.temp) return ""; const day = S.fc.days[S.day], at 
 const GX0 = 11.7, GDX = 0.4, GNX = 8, GY0 = 37.3, GDY = 0.34, GNY = 5;
 async function field() { if (S.grid && Date.now() - S.gridAt < 2 * 3600e3) return;
   try { const lons = [], lats = []; for (let j = 0; j < GNY; j++) for (let i = 0; i < GNX; i++) { lons.push((GX0 + i * GDX).toFixed(2)); lats.push((GY0 + j * GDY).toFixed(2)); }
-    const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lats.join(",") + "&longitude=" + lons.join(",") + "&timezone=Europe%2FRome&forecast_days=7&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=kn"); if (!r.ok) throw new Error(r.status);
-    const a = await r.json(); if (!Array.isArray(a)) throw new Error("griglia");
+    const a = await cachedJson("griglia", "https://api.open-meteo.com/v1/forecast?latitude=" + lats.join(",") + "&longitude=" + lons.join(",") + "&timezone=Europe%2FRome&forecast_days=7&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=kn", 120); if (!Array.isArray(a)) throw new Error("griglia");
     const idx = {}; a[0].hourly.time.forEach((t, i) => { idx[t] = i; });
     S.grid = { idx, w: a.map(p => p.hourly.wind_speed_10m), d: a.map(p => p.hourly.wind_direction_10m) }; S.gridAt = Date.now(); render(); } catch (e) {} }
 // Scala di colore del vento: [nodi, r, g, b, opacità]. Dal blu del poco vento al verde delle ore buone, poi giallo, arancione, rosso.
@@ -628,7 +633,10 @@ function drawField(cv, V, compact, spots) { if (!cv || !S.grid || !S.fc || !V.cw
     let x = (ix + 0.5 + (cellRnd(ix, iy, lev) - 0.5) * 0.9) * gap, y = (iy + 0.5 + (cellRnd(iy, ix, lev + 7) - 0.5) * 0.9) * gap; const f0 = F(x, y); if (!f0) continue;
     const len = Math.min(150, 16 + f0[2] * 5) * u, n = 10, pts = [[x, y]]; for (let q = 0; q < n; q++) { const f = F(x, y); if (!f) break; const m = Math.hypot(f[0], f[1]) || 1; x += f[0] / m * len / n; y += f[1] / m * len / n; pts.push([x, y]); }
     if (pts.length < 4) continue; const cutAt = [0, Math.floor(pts.length * 0.35), Math.floor(pts.length * 0.68), pts.length - 1], al = [0.1, 0.32, 0.82], wd = [0.6, 0.85, 1.25];
-    for (let c = 0; c < 3; c++) { ctx.beginPath(); ctx.moveTo(pts[cutAt[c]][0], pts[cutAt[c]][1]); for (let q = cutAt[c] + 1; q <= cutAt[c + 1]; q++) ctx.lineTo(pts[q][0], pts[q][1]); ctx.strokeStyle = "rgba(255,255,255," + (al[c] * dim).toFixed(2) + ")"; ctx.lineWidth = lw * wd[c]; ctx.stroke(); } } }
+    for (let c = 0; c < 3; c++) { ctx.beginPath(); ctx.moveTo(pts[cutAt[c]][0], pts[cutAt[c]][1]); for (let q = cutAt[c] + 1; q <= cutAt[c + 1]; q++) ctx.lineTo(pts[q][0], pts[q][1]); ctx.strokeStyle = "rgba(255,255,255," + (al[c] * dim).toFixed(2) + ")"; ctx.lineWidth = lw * wd[c]; ctx.stroke(); }
+    // una punta piccolissima in testa, solo per leggere il verso
+    const e = pts[pts.length - 1], b = pts[pts.length - 3], dx = e[0] - b[0], dy = e[1] - b[1], dm = Math.hypot(dx, dy) || 1, ux = dx / dm, uy = dy / dm, hd = 3.3 * dpr / k;
+    ctx.beginPath(); ctx.moveTo(e[0] - ux * hd - uy * hd * 0.62, e[1] - uy * hd + ux * hd * 0.62); ctx.lineTo(e[0], e[1]); ctx.lineTo(e[0] - ux * hd + uy * hd * 0.62, e[1] - uy * hd - ux * hd * 0.62); ctx.strokeStyle = "rgba(255,255,255," + (0.82 * dim).toFixed(2) + ")"; ctx.lineWidth = lw * 1.1; ctx.stroke(); } }
 
 // ---------- Zoom della mappa ----------
 // La vista: quale pezzo del disegno si vede. k = 1 è la vista intera; fino a ZMAX. Tutto ciò che sta sui punti (segni, numeri, meteo, webcam) resta della stessa misura sullo schermo: ingrandendo, gli spot si allontanano e i dettagli respirano.
@@ -715,7 +723,7 @@ function render() {
       if (lx > -3 && lx < 103 && ly > -3 && ly < 103) camsHtml += '<button class="cambtn" data-cam="' + i + '" style="left:' + lx.toFixed(2) + "%;top:" + ly.toFixed(2) + '%" aria-label="Apri la webcam di ' + esc(SPOTS[i].name) + '" title="Webcam di ' + esc(SPOTS[i].name) + '">' + CAMIC + "</button>"; } });
   svg += "</svg>";
   const chipOf = (s, i) => { const j = v.spots[i], b = compact ? "" : box[i];
-    const row = (sea, txt, deg, n, red, per) => '<span class="crow">' + icon(sea, sea ? "var(--surf)" : "var(--wing)") + '<span style="color:' + (n ? (sea ? "var(--surf)" : "var(--wing)") : "inherit") + '">' + txt + "</span>" + (arrow(deg, "currentColor", 15) || "<span></span>") + '<span class="per">' + (per == null ? "" : Math.round(per) + " s") + "</span>" + stars(n, red) + "</span>";
+    const row = (sea, txt, deg, n, red, per) => '<span class="crow">' + icon(sea, sea ? "var(--surf)" : "var(--wing)") + '<span style="color:' + (n ? (sea ? "var(--surf)" : "var(--wing)") : "inherit") + '">' + txt + "</span>" + (arrow(deg, "currentColor", 15) || "<span></span>") + '<span class="per">' + (sea ? (per == null ? "" : Math.round(per) + " s") : (deg == null ? "" : card(deg))) + "</span>" + stars(n, red) + "</span>";   // accanto alla freccia: per il vento da dove viene, per l'onda il periodo
     return '<button class="chip' + (i === v.sel ? " on" : "") + (LIVE[i] ? " wide" : "") + '" data-spot="' + i + '" style="' + b + '"><span class="chead"><b>' + (compact ? '<i class="n"><b>' + NUM[i] + "</b></i>" : "") + esc(s.name) + "</b>" + wxIcon(wxAt(i), 18) + "</span>" + row(false, j ? Math.round(j.kn) : "–", j?.deg, j?.ws ?? 0, j?.wr) + row(true, j?.wh != null ? n1(j.wh) : "–", j?.wdeg, j?.hs ?? 0, j?.hr, j?.wt) + liveRow(i) + "</button>"; };
   grid.innerHTML = compact ? [0, 1, 2, 6, 5, 4, 3, 7].map(i => chipOf(SPOTS[i], i)).join("") : "";
   // Il fondo: lo stesso rilievo, portato alla vista scelta; quello più definito appena è arrivato
