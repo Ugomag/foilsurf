@@ -381,7 +381,7 @@ input[type=range].idle { opacity: 0.45; }
         <h3>I voti e i colori</h3>
         <ul>
           <li><strong>Voto del vento</strong>, in iconcine di vento: nessuna fino a 8 nodi, una da 9 a 12, due da 13 a 15, tre da 16 nodi in su.</li>
-          <li><strong>Colore del vento</strong>, lo stesso nei numeri, nelle iconcine, nelle colonne delle ore e sulla mappa: viola sotto i 9 nodi, dal più chiaro al più scuro; verde da 9 a 23 nodi, dal più chiaro al più scuro; poi giallo, arancione, rosso e magenta per il vento forte.</li>
+          <li><strong>Colore del vento</strong>, lo stesso nei numeri, nelle iconcine, nelle colonne delle ore e sulla mappa: viola sotto i 9 nodi, dal più scuro al più chiaro, che sfuma nel verde; verde da 9 a 23 nodi, dal più chiaro al più scuro; poi giallo, arancione, rosso e magenta per il vento forte.</li>
           <li><strong>Onda</strong>, per altezza: fino a 0,3 m bianco, nessuna iconcina e una linea bianca sulla mappa; da 0,4 a 0,7 m azzurro chiaro, una iconcina e una linea; da 0,8 a 1,2 m blu cobalto, due iconcine e due linee; da 1,3 a 1,8 m blu scuro, tre iconcine e tre linee; da 1,9 a 2,5 m viola, tre e tre; da 2,6 m rosso, tre e tre. Il periodo è indicato accanto ma non cambia il voto.</li>
           <li><strong>Wing</strong> compare quando ci sono almeno due ore di fila tra 11 e 25 nodi fra le 10 e le 18, con raffiche entro i 35 nodi. <strong>Surf</strong> compare quando per tre ore di fila l'onda è almeno 0,5 m con periodo di almeno 4 secondi e il vento resta sotto i 12 nodi.</li>
           <li><strong>Il valore della giornata</strong>: per il vento è la media delle ore buone tra le 10 e le 18; per l'onda è l'ora con l'onda più alta tra le 8 e le 17.</li>
@@ -417,7 +417,7 @@ input[type=range].idle { opacity: 0.45; }
           <h3>Spots</h3>
           <p>Mondello (Palermo), Isola delle Femmine, Magaggiari (Cinisi), Ciammarita (Trappeto), Salinelle (Lascari, near Cefalù), Lo Stagnone lagoon (Marsala), Puzziteddu (Campobello di Mazara) and Porto Palo di Menfi.</p>
           <h3>Ratings</h3>
-          <p>Wind rating: one icon from 9 knots, two from 13, three from 16. Wind colour is the same everywhere: violet below 9 knots (light to dark), green from 9 to 23 knots (light to dark), then yellow, orange, red and magenta. Waves by height: white up to 0.3 m (no icon), light blue 0.4–0.7 m (one), cobalt 0.8–1.2 m (two), dark blue 1.3–1.8 m (three), violet 1.9–2.5 m, red from 2.6 m.</p>
+          <p>Wind rating: one icon from 9 knots, two from 13, three from 16. Wind colour is the same everywhere: violet below 9 knots (dark to light, blending into green), green from 9 to 23 knots (light to dark), then yellow, orange, red and magenta. Waves by height: white up to 0.3 m (no icon), light blue 0.4–0.7 m (one), cobalt 0.8–1.2 m (two), dark blue 1.3–1.8 m (three), violet 1.9–2.5 m, red from 2.6 m.</p>
         </section>
         <section>
           <h3>Weather models and data</h3>
@@ -456,8 +456,8 @@ const card = d => ["N", "NE", "E", "SE", "S", "SO", "O", "NO"][Math.round(d / 45
 const median = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
 // Scala di colore del vento, una sola per tutto il sito: [nodi, sulla mappa, su fondo scuro, su fondo chiaro].
-// Viola sotto i 9 nodi, dal più chiaro al più scuro; da 9 a 23 un solo verde, dal più chiaro al più scuro; poi giallo, ocra, arancio, rosso, magenta.
-const WSC = [[0, "#E6D9FF", "#EDE3FF", "#A98AE0"], [4.5, "#A67EEC", "#C4A6F8", "#7A4ECB"], [8.4, "#5A2CB0", "#9C6DEC", "#4A1F9C"],
+// Viola sotto i 9 nodi, dal più scuro al più chiaro, che tra 7 e 9 nodi sfuma nel verde chiaro; da 9 a 23 un solo verde, dal più chiaro al più scuro; poi giallo, ocra, arancio, rosso, magenta.
+const WSC = [[0, "#5A2CB0", "#9C6DEC", "#4A1F9C"], [4, "#A67EEC", "#C4A6F8", "#7A4ECB"], [7, "#DCCBFF", "#E6DAFF", "#9A7BDA"],
   [9, "#C8F5BE", "#D4FACB", "#45AD62"], [13, "#8CE18C", "#9AE89A", "#2B9750"], [16, "#50C869", "#5CD06E", "#1C8242"], [19.5, "#28A550", "#2FB257", "#116B34"], [23, "#0E7834", "#17913F", "#0A4F22"],
   [27, "#C8CC55", "#D6D95C", "#7F8200"], [31, "#D4B048", "#E2BC4C", "#A07400"], [35, "#D99442", "#E89E46", "#B46000"], [39, "#D2783E", "#E48446", "#B84A1E"], [43, "#C45A40", "#EC6A50", "#B03028"], [47, "#B84858", "#F0607A", "#A82848"], [53, "#D058A8", "#F070C4", "#B03080"]];
 const hex3 = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
