@@ -43,7 +43,7 @@
   --display: "Space Grotesk", "Avenir Next", system-ui, sans-serif;
   --body: "Inter", -apple-system, "Helvetica Neue", system-ui, sans-serif;
   /* La pagina sta in una finestra: la mappa prende l'altezza che resta, poi crescono le colonne delle ore. */
-  --maph: clamp(250px, calc(100vh - 384px), min(420px, 30vw));   /* la mappa accanto alla settimana; sotto, la riga dei riquadri */
+  --maph: clamp(250px, calc(100vh - 292px), min(420px, 30vw));   /* la mappa accanto al grafico delle ore; sopra la settimana, sotto la riga dei riquadri */
   --cell: clamp(62px, calc((100vh - 770px) / 2 + 62px), 96px);
 }
 /* Modalità chiara: scelta con il tasto in alto e ricordata */
@@ -81,12 +81,14 @@ h1 span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pa
 .agenda { display: flex; align-items: center; gap: 8px; color: var(--gray); font-size: 13px; }
 select { font: inherit; height: 36px; border-radius: 10px; background: var(--ov1); color: var(--ink); border: 0; padding: 0 8px; }
 
-/* In alto, su schermo grande: la mappa e accanto la settimana; sotto, gli otto riquadri degli spot su una riga (due righe da quattro se lo spazio non basta). */
+/* Su schermo grande: in alto la settimana; poi la mappa con accanto il grafico delle ore dello spot scelto; sotto, gli otto riquadri degli spot su una riga. Più stretto: tutto in colonna, i riquadri su due righe da quattro. */
 .top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: stretch; }
 .mapcol { display: contents; }
-.mapbox { grid-area: 1 / 1; } .week { grid-area: 1 / 2; } .chipgrid { grid-area: 2 / 1 / 3 / 3; }
-@media (max-width: 1150px) { .top { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
-@media (max-width: 899px) { .top { grid-template-columns: minmax(0, 1fr); } .mapbox, .week, .chipgrid { grid-area: auto; } }
+.mapbox { grid-area: 1 / 1; } .hours { grid-area: 1 / 2; } .chipgrid { grid-area: 2 / 1 / 3 / 3; }
+@media (max-width: 999px) { .top { grid-template-columns: minmax(0, 1fr); } .mapbox, .hours, .chipgrid { grid-area: auto; } }
+@media (min-width: 1000px) and (max-width: 1500px) { .hhead .hint { display: none; } }
+@media (min-width: 1000px) { :root { --cell: clamp(62px, calc((var(--maph) - 166px) / 2), 104px); } }   /* il grafico delle ore è alto quanto la mappa */
+
 .panel { background: var(--plate); border-radius: 18px; }
 
 /* Mappa */
@@ -152,8 +154,8 @@ select { font: inherit; height: 36px; border-radius: 10px; background: var(--ov1
 .about .src { font-size: 12px; margin-top: 10px; }
 
 /* Settimana */
-.week { padding: 8px 10px; overflow: auto; height: var(--maph); }
-@media (max-width: 1150px) { .week { height: auto; } }
+.week { padding: 6px 10px; overflow: auto; }
+
 table { border-collapse: collapse; width: 100%; height: 100%; font-size: 13px; line-height: 1.2; font-variant-numeric: tabular-nums; }
 th, td { text-align: center; padding: 1px 2px; white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; color: var(--gray); font-weight: 400; padding-left: 0; }
@@ -250,7 +252,7 @@ input[type=range].idle { opacity: 0.45; }
   .chip .n, .maplive .n { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: currentColor; font: 700 12px/1 var(--body); margin-right: 6px; vertical-align: 1px; }
 .lab .s { display: none; }
 /* iPad e finestre strette: la mappa prende la larghezza della sua colonna */
-@media (max-width: 1150px) {
+@media (max-width: 999px) {
   .mapbox { overflow: visible; }
   .map { height: auto; width: 100%; }
 }
@@ -331,10 +333,9 @@ input[type=range].idle { opacity: 0.45; }
     <button class="btn" id="refresh" aria-label="Aggiorna le previsioni" title="Aggiorna le previsioni"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.2 10a6.2 6.2 0 1 1-1.9-4.5"/><path d="M16.6 2.8v3.4h-3.4"/></svg><span class="t">Aggiorna</span></button>
   </header>
   <div id="error" class="err" hidden></div>
+  <div class="panel week" id="week"></div>
   <div class="top">
     <div class="mapcol"><div class="mapbox"><div class="map" id="map"></div></div><div class="chipgrid" id="chipgrid" hidden></div></div>
-    <div class="panel week" id="week"></div>
-  </div>
   <div class="panel hours" id="hours">
     <div class="hhead"><h2 id="htitle">Ora per ora</h2><span class="now" id="hnow"></span><button class="btn" id="allday" hidden>Torna alla giornata intera</button><span class="hint">Trascina il cursore o clicca un'ora</span></div>
     <div class="grid">
@@ -344,6 +345,7 @@ input[type=range].idle { opacity: 0.45; }
     </div>
     <div id="agslot"></div>
   </div>
+  </div>
   <footer class="about">
     <h2>Foil Surf Sicily: previsioni di vento, onde e meteo per il foil in Sicilia</h2>
     <p class="lead">Foil Surf Sicily mette in una sola pagina le <strong>previsioni del vento</strong>, le <strong>previsioni delle onde</strong>, il <strong>meteo</strong> e il <strong>vento in tempo reale</strong> degli spot della Sicilia occidentale, per decidere in pochi secondi dove e quando uscire con <strong>wing foil</strong>, <strong>parawing</strong> e <strong>surf foil</strong>. Gli stessi dati servono anche a chi fa kitesurf, windsurf, surf da onda e SUP. Il sito è gratuito, senza registrazione, e copre oggi e i sei giorni successivi, ora per ora.</p>
@@ -352,7 +354,7 @@ input[type=range].idle { opacity: 0.45; }
         <h3>Come si usa</h3>
         <ul>
           <li><strong>La mappa</strong> mostra gli otto spot, numerati. Sotto la mappa c'è un riquadro per ogni spot con lo stesso numero: vento in nodi con la direzione, altezza dell'onda in metri con il periodo in secondi, meteo e due voti da una a tre iconcine, uno per il vento e uno per l'onda. Tocca un riquadro o un punto per scegliere lo spot.</li>
-          <li><strong>Le frecce sulla mappa</strong> mostrano il vento previsto su tutta la zona: puntano verso dove soffia, hanno il colore della scala dei nodi e sono tanto più numerose quanto più il vento è forte. Accanto a ogni spot, il segno dell'onda con la direzione, l'altezza in metri e il periodo in secondi.</li>
+          <li><strong>Le linee sulla mappa</strong> mostrano il vento previsto: scorrono verso dove soffia, hanno il colore della scala dei nodi e sono tanto più numerose e veloci quanto più il vento è forte. Sono disegnate solo sulla terra e vicino alla costa, perché al largo il vento può essere molto diverso da quello a riva. Accanto a ogni spot, il segno dell'onda con la direzione, l'altezza in metri e il periodo in secondi.</li>
           <li><strong>Zoom</strong>: sul telefono allarga la mappa con due dita e spostala con un dito; su computer usa i tasti + e − in alto a destra, che ingrandiscono attorno allo spot scelto. Il tasto con i quattro angoli riporta alla vista intera. Si arriva fino a 10 volte: i punti si spostano sulla posizione vera dello spot e il rilievo mostra golfi, promontori e isole. Il vento resta quello dei modelli meteo, che non vedono il singolo promontorio: vicino a ogni spot la mappa segue la previsione di quello spot.</li>
           <li><strong>La settimana</strong> mostra, giorno per giorno, il meteo medio di tutti gli spot e i voti di vento e onda dello spot migliore. Tocca la colonna di un giorno: la mappa e il grafico passano a quel giorno e allo spot migliore di quel giorno.</li>
           <li><strong>Ora per ora</strong>: il grafico in basso segue lo spot e il giorno scelti, dalle 8 alle 19. Trascina il cursore o tocca un'ora e tutta la mappa passa a quell'ora; «Torna alla giornata intera» riporta al riassunto.</li>
@@ -674,22 +676,35 @@ function drawField(cv, V, compact, spots) { if (!cv || !S.grid || !S.fc || !V.cw
   ctx.setTransform(k, 0, 0, k, -V.x * k, -V.y * k); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
   ctx.globalAlpha = 0.3 * (1 - 0.62 * Math.min(1, (V.k - 1) / 2));   // solo un velo: l'intensità la dicono le frecce.   // ingrandendo il colore del vento si ritira quasi del tutto: da vicino contano mare, costa e rilievo, e la direzione la danno le linee
   ctx.drawImage(small, -step / 2, -step / 2, nx * step, ny * step); ctx.globalAlpha = 1;
-  // 2. le scie bianche: seguono il flusso, più lunghe dove soffia di più, e si accendono verso dove va il vento. Stanno su una trama fissata alla mappa, più fitta a ogni raddoppio dello zoom, così spostandosi non saltano.
-  ctx.lineCap = "round"; ctx.lineJoin = "round";
-  // Poche e sottili: a ogni raddoppio dello zoom la trama si infittisce sulla mappa ma si dirada sullo schermo, e le linee si assottigliano, per lasciare leggere costa e rilievo.
-  // Le frecce prendono il colore della scala dei nodi e sono tanto più numerose quanto più soffia: la trama è fitta, e ogni casella ne ha una con probabilità che cresce col vento.
-  const lev = Math.max(0, Math.round(Math.log2(V.k))), gap = (compact ? 60 : 70) * 0.6 * (1 + 0.5 * lev) / Math.pow(2, lev), lw = (lev ? 1.05 : 1.2) * dpr / k, u = V.u, dim = lev >= 2 ? 0.85 : 1;
-  for (let iy = Math.floor(V.y / gap) - 1; iy <= Math.ceil((V.y + V.h) / gap); iy++) for (let ix = Math.floor(V.x / gap) - 1; ix <= Math.ceil((V.x + V.w) / gap); ix++) {
-    let x = (ix + 0.5 + (cellRnd(ix, iy, lev) - 0.5) * 0.9) * gap, y = (iy + 0.5 + (cellRnd(iy, ix, lev + 7) - 0.5) * 0.9) * gap; const f0 = F(x, y); if (!f0) continue;
-    if (cellRnd(ix + 31, iy - 17, lev + 13) > Math.min(1, 0.14 + 0.86 * Math.pow(Math.min(1, f0[2] / 24), 1.15))) continue;
-    const rgb = windRGB(f0[2], 2).join(","), len = Math.min(84, 15 + f0[2] * 3.1) * u, n = 8, pts = [[x, y]]; for (let q = 0; q < n; q++) { const f = F(x, y); if (!f) break; const m = Math.hypot(f[0], f[1]) || 1; x += f[0] / m * len / n; y += f[1] / m * len / n; pts.push([x, y]); }
-    if (pts.length < 4) continue; const cutAt = [0, Math.floor(pts.length * 0.35), Math.floor(pts.length * 0.68), pts.length - 1], al = [0.22, 0.55, 0.95], wd = [0.7, 0.95, 1.3];
-    const e = pts[pts.length - 1], b = pts[pts.length - 3], dx = e[0] - b[0], dy = e[1] - b[1], dm = Math.hypot(dx, dy) || 1, ux = dx / dm, uy = dy / dm, hd = 3.6 * dpr / k;
-    const head = () => { ctx.beginPath(); ctx.moveTo(e[0] - ux * hd - uy * hd * 0.62, e[1] - uy * hd + ux * hd * 0.62); ctx.lineTo(e[0], e[1]); ctx.lineTo(e[0] - ux * hd + uy * hd * 0.62, e[1] - uy * hd - ux * hd * 0.62); };
-    // sotto, un filo scuro: stacca la freccia dal rilievo e dal mare qualunque sia il suo colore
-    ctx.beginPath(); ctx.moveTo(pts[cutAt[1]][0], pts[cutAt[1]][1]); for (let q = cutAt[1] + 1; q < pts.length; q++) ctx.lineTo(pts[q][0], pts[q][1]); ctx.strokeStyle = "rgba(4,18,44," + (0.42 * dim).toFixed(2) + ")"; ctx.lineWidth = lw * 2.5; ctx.stroke(); head(); ctx.stroke();
-    for (let c = 0; c < 3; c++) { ctx.beginPath(); ctx.moveTo(pts[cutAt[c]][0], pts[cutAt[c]][1]); for (let q = cutAt[c] + 1; q <= cutAt[c + 1]; q++) ctx.lineTo(pts[q][0], pts[q][1]); ctx.strokeStyle = "rgba(" + rgb + "," + (al[c] * dim).toFixed(2) + ")"; ctx.lineWidth = lw * wd[c]; ctx.stroke(); }
-    head(); ctx.strokeStyle = "rgba(" + rgb + "," + (0.95 * dim).toFixed(2) + ")"; ctx.lineWidth = lw * 1.3; ctx.stroke(); } }
+  startFlow(cv.nextElementSibling, V, F); }
+// Dove il vento conta per chi esce: la terra e una fascia di mare di circa 8 km dalla costa. Più al largo la mappa non disegna il vento, che lì può essere molto diverso da quello a riva.
+let MASK = null;
+function nearLand() { if (MASK) return MASK; const q = 4, cw = W / q, ch = 680 / q, c = document.createElement("canvas"); c.width = cw; c.height = ch; const x = c.getContext("2d"), p = new Path2D(COASTP);
+  x.scale(1 / q, 1 / q); x.fillStyle = "#000"; x.strokeStyle = "#000"; x.lineJoin = "round"; x.lineWidth = 90; x.fill(p); x.stroke(p);
+  const d = x.getImageData(0, 0, cw, ch).data; MASK = { c, at: (X, Y) => { const i = Math.floor(X / q), j = Math.floor(Y / q); return i >= 0 && j >= 0 && i < cw && j < ch && d[(j * cw + i) * 4 + 3] > 110; } }; return MASK; }
+// 2. Le linee del vento: tante piccole scie che scorrono verso dove soffia. Colore dalla scala dei nodi; più vento, più scie e più veloci.
+const FLOW = { cv: null, V: null, F: null, P: [], raf: 0, last: 0, col: {} };
+const flowCol = k => FLOW.col[k] || (FLOW.col[k] = "rgb(" + windRGB(k, 2).join(",") + ")");
+function startFlow(cv, V, F) { if (!cv) return; const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(V.cw * dpr); cv.height = Math.round(V.ch * dpr);
+  FLOW.cv = cv; FLOW.V = V; FLOW.F = F; FLOW.dpr = dpr; FLOW.ctx = cv.getContext("2d");
+  const N = Math.round(Math.min(520, Math.max(120, V.cw * V.ch / 330)));
+  FLOW.P = FLOW.P.filter(p => p.life > 0 && p.x > V.x && p.x < V.x + V.w && p.y > V.y && p.y < V.y + V.h).slice(0, N); while (FLOW.P.length < N) FLOW.P.push({ x: 0, y: 0, life: 0 });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { for (let i = 0; i < 40; i++) flowStep(false); return; }   // chi ha chiesto meno movimento vede le scie ferme
+  for (let i = 0; i < 14; i++) flowStep(true);   // parte già con le scie disegnate
+  if (!FLOW.raf) FLOW.raf = requestAnimationFrame(flowTick); }
+function flowTick(t) { FLOW.raf = requestAnimationFrame(flowTick); if (!FLOW.cv || !FLOW.cv.isConnected || t - FLOW.last < 32) return; FLOW.last = t;
+  const r = FLOW.cv.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;   // fuori dallo schermo non lavora
+  flowStep(true); }
+function flowStep(fade) { const ctx = FLOW.ctx, V = FLOW.V, F = FLOW.F, M = nearLand(), dpr = FLOW.dpr, kp = V.cw * dpr / V.w, wu = V.w / V.cw, seg = {};
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (fade) { ctx.globalCompositeOperation = "destination-in"; ctx.fillStyle = "rgba(0,0,0,0.94)"; ctx.fillRect(0, 0, FLOW.cv.width, FLOW.cv.height); ctx.globalCompositeOperation = "source-over"; }
+  for (const p of FLOW.P) {
+    if (p.life <= 0) { if (Math.random() > 0.16) continue; const x = V.x + Math.random() * V.w, y = V.y + Math.random() * V.h; if (!M.at(x, y)) continue; const f = F(x, y); if (!f || Math.random() > Math.max(0.05, Math.pow(Math.min(1, f[2] / 24), 1.5))) continue; p.x = x; p.y = y; p.life = 45 + Math.random() * 60; }
+    const f = F(p.x, p.y); if (!f) { p.life = 0; continue; } const m = Math.hypot(f[0], f[1]) || 1, d = (0.3 + f[2] * 0.06) * wu, nx = p.x + f[0] / m * d, ny = p.y + f[1] / m * d;
+    if (!M.at(nx, ny) || nx < V.x || nx > V.x + V.w || ny < V.y || ny > V.y + V.h) { p.life = 0; continue; }
+    const k = Math.round(f[2]); (seg[k] || (seg[k] = [])).push((p.x - V.x) * kp, (p.y - V.y) * kp, (nx - V.x) * kp, (ny - V.y) * kp); p.x = nx; p.y = ny; p.life--; }
+  ctx.lineCap = "round"; ctx.lineWidth = 1.6 * dpr;
+  for (const k in seg) { const a = seg[k]; ctx.beginPath(); for (let i = 0; i < a.length; i += 4) { ctx.moveTo(a[i], a[i + 1]); ctx.lineTo(a[i + 2], a[i + 3]); } ctx.strokeStyle = flowCol(+k); ctx.stroke(); } }
 
 // ---------- Zoom della mappa ----------
 // La vista: quale pezzo del disegno si vede. k = 1 è la vista intera; fino a ZMAX. Tutto ciò che sta sui punti (segni, numeri, meteo, webcam) resta della stessa misura sullo schermo: ingrandendo, gli spot si allontanano e i dettagli respirano.
@@ -788,7 +803,7 @@ function render() {
   // Sul telefono le misure live stanno sulla mappa solo nella vista intera; ingrandendo lasciano spazio (restano nei riquadri sotto)
   const hud = !compact ? (zoomed ? chipOf(SPOTS[v.sel], v.sel).replace(/style="[^"]*"/, 'style="left:0.6%;bottom:0.8%"') : SPOTS.map(chipOf).join(""))   // ingrandendo su schermo grande resta solo il riquadro dello spot scelto, in basso a sinistra: gli altri si scelgono dai punti
     : (zoomed ? "" : mapLive(2, "right:53.5%;top:16%", true, NUM[2]) + mapLive(3, "left:1%;bottom:1%", true, NUM[3]) + mapLive(4, "left:1%;top:38%", true, NUM[4]));
-  mapEl.innerHTML = '<div class="zl" style="' + bg + '"><canvas aria-hidden="true"></canvas>' + svg + camsHtml + "</div>" + legendHtml() + hud + tempLabel() + zoomHtml;
+  mapEl.innerHTML = '<div class="zl" style="' + bg + '"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas>' + svg + camsHtml + "</div>" + legendHtml() + hud + tempLabel() + zoomHtml;
   // Le linee: dal punto al bordo del suo riquadro, misurato dov'è davvero. Se il punto è fuori dalla vista, niente linea.
   const mw = V.cw || 1, mh = V.ch || 1; let links = "";
   if (!zoomed) mapEl.querySelectorAll(".chip").forEach((el, i) => { const [x, y] = pos(i); if (x < V.x || x > V.x + V.w || y < V.y || y > V.y + V.h) return;
