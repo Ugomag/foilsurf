@@ -224,9 +224,9 @@ td[data-day], th:has(.daybtn) { cursor: pointer; }
 .slider span { color: var(--muted); font-size: 13px; }
 input[type=range] { accent-color: var(--accent); margin: 0 calc(100% / 24 - 8px); width: calc(100% - 100% / 12 + 16px); }
 input[type=range].idle { opacity: 0.45; }
-.labs { display: grid; grid-template-rows: 15px 18px 88px 36px 14px; row-gap: 2px; padding: 4px 0; }
+.labs { display: grid; grid-template-rows: 15px 18px 90px 36px 14px; row-gap: 2px; padding: 4px 0; }
 .lab { color: var(--gray); font-size: 13px; display: flex; align-items: center; gap: 6px; padding: 0 !important; }
-.col { display: grid; grid-template-rows: 15px 18px 88px 36px 14px; row-gap: 2px; border-radius: 9px; padding: 2px 0; border: 2px solid transparent; }
+.col { display: grid; grid-template-rows: 15px 18px 90px 36px 14px; row-gap: 2px; border-radius: 9px; padding: 2px 0; border: 2px solid transparent; }
 .col:hover { background: var(--ov0); }
 .col.on { background: var(--ov2); border-color: var(--accent); }
 .wx { vertical-align: -4px; flex: none; }
@@ -237,13 +237,12 @@ input[type=range].idle { opacity: 0.45; }
 .cell { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; }
 .pill { width: 84%; max-width: 54px; height: 19px; border-radius: 5px; display: grid; place-items: center; color: #06142E; font-weight: 700; font-size: 13px; }
 .pill { box-shadow: inset 0 0 0 1px #FFFFFF2E; }
-/* Il vento di ogni ora: una colonna alta quanto i nodi medi, col colore della scala; sopra, un trattino all'altezza della raffica con il suo valore; alla base il valore medio. */
-.wbar { position: relative; width: 84%; max-width: 54px; height: 56px; flex: none; }
-.wbar i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 3px 3px 0 0; min-height: 2px; box-shadow: inset 0 0 0 1px #FFFFFF2E; }
-.wbar u { position: absolute; left: 0; right: 0; height: 3px; border-radius: 2px; }
-.wbar b { position: absolute; left: -4px; right: -4px; text-align: center; font-size: 10.5px; line-height: 12px; font-weight: 600; color: var(--gray); }
-:root[data-theme="light"] .wbar i, :root[data-theme="light"] .pill { box-shadow: inset 0 0 0 1px #0B2A5C47; }
-.wavg { font-size: 13px; font-weight: 700; line-height: 15px; }
+/* Il vento di ogni ora: una sola colonna, alta quanto la raffica massima. Dentro, in alto il numero della raffica e alla base quello della media; il colore sale dalla tinta della media a quella della raffica. */
+.wcol { display: flex; align-items: flex-end; justify-content: center; height: 72px; width: 100%; }
+.wbar { width: 100%; max-width: 60px; border-radius: 4px 4px 0 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 2px 0 1px; box-shadow: inset 0 0 0 1px #FFFFFF2E; font-variant-numeric: tabular-nums; }
+.wbar b { font-size: 11px; line-height: 13px; font-weight: 600; }
+.wbar strong { font-size: 14px; line-height: 15px; font-weight: 800; }
+:root[data-theme="light"] .wbar, :root[data-theme="light"] .pill { box-shadow: inset 0 0 0 1px #0B2A5C47; }
 .pill.none { background: var(--ov2); color: inherit; }
 .err { color: var(--ink); background: var(--errbg); border-radius: 12px; padding: 12px 16px; }
 .chipgrid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
@@ -368,7 +367,7 @@ input[type=range].idle { opacity: 0.45; }
           <li><strong>Il vento sulla mappa</strong>: il mare prende in trasparenza il colore della scala dei nodi e le linee bianche scorrono verso dove soffia. Con poco vento le linee sono rade, lente e tenui; con vento forte sono tante, veloci e piene. Vicino a ogni spot colore e linee seguono la previsione di quello spot. Accanto a ogni spot, il segno dell'onda con la direzione, l'altezza in metri e il periodo in secondi.</li>
           <li><strong>Zoom</strong>: sul telefono allarga la mappa con due dita e spostala con un dito; su computer usa i tasti + e − in alto a destra, che ingrandiscono attorno allo spot scelto. Il tasto con i quattro angoli riporta alla vista intera. Si arriva fino a 10 volte: i punti si spostano sulla posizione vera dello spot e il rilievo mostra golfi, promontori e isole. Il vento resta quello dei modelli meteo, che non vedono il singolo promontorio: vicino a ogni spot la mappa segue la previsione di quello spot.</li>
           <li><strong>La settimana</strong> mostra, giorno per giorno, il meteo medio di tutti gli spot e i voti di vento e onda dello spot migliore. Tocca la colonna di un giorno: la mappa e la tabella delle ore passano a quel giorno, su Mondello.</li>
-          <li><strong>Ora per ora</strong>: la tabella in basso segue lo spot e il giorno scelti, dalle 8 alle 19. Per il vento ogni ora ha una colonna alta quanto i nodi medi, col colore della scala: alla base il valore medio, in alto il trattino e il numero della raffica massima. Sotto, metri d'onda, direzioni e periodo. Tocca un'ora e tutta la mappa passa a quell'ora; «Giornata intera» riporta al riassunto.</li>
+          <li><strong>Ora per ora</strong>: la tabella in basso segue lo spot e il giorno scelti, dalle 8 alle 19. Per il vento ogni ora ha una colonna alta quanto la raffica massima: in alto il numero della raffica, alla base quello del vento medio, col colore della scala. Sotto, metri d'onda, direzioni e periodo. Tocca un'ora e tutta la mappa passa a quell'ora; «Giornata intera» riporta al riassunto.</li>
           <li><strong>Le frecce</strong> indicano verso dove soffia il vento e verso dove va l'onda. Sul mare, accanto a ogni spot, più frecce e più creste vogliono dire più vento e più onda.</li>
           <li><strong>Agenda</strong>: scegli la fascia oraria e con «Aggiungi a Calendar» salvi la sessione su Google Calendar. Le <strong>icone gialle delle webcam</strong> sulla mappa aprono, senza uscire dalla pagina, la webcam di Mondello, Isola delle Femmine, Stagnone e Puzziteddu.</li>
           <li>Il tasto con il sole passa dal tema scuro al tema chiaro. Su iPhone e iPad puoi aggiungere il sito alla schermata Home e usarlo come un'app.</li>
@@ -836,11 +835,12 @@ function render() {
     + "<tr><td>" + icon(true, "var(--gray)") + " onda</td>" + v.days.map((d, i) => c(i, marks(true, d.b?.hs ?? 0, d.b?.wh, d.b?.hr))).join("") + "</tr></table>";
 
   // Ore
-  // vento: 32 nodi riempiono la colonna (44 px); il trattino della raffica sta alla sua altezza, col suo numero subito sopra
-  const wcell = r => { const k = r?.[0], g = r?.[1], deg = r?.[2], hh = v => Math.round(Math.min(1, v / 32) * 44);
-    if (k == null) return '<span class="cell"><span class="wbar"></span><span class="wavg">–</span><span style="height:14px"></span></span>';
-    const gk = g != null && Math.round(g) > Math.round(k) ? Math.round(g) : null;
-    return '<span class="cell"><span class="wbar"><i style="height:' + hh(k) + "px;background:" + WINDC_D(Math.round(k)) + '"></i>' + (gk == null ? "" : '<u style="bottom:' + Math.max(hh(gk), hh(k) + 4) + "px;background:" + WINDC_D(gk) + '"></u><b style="bottom:' + (Math.max(hh(gk), hh(k) + 4) + 3) + 'px">' + gk + "</b>") + '</span><span class="wavg">' + Math.round(k) + "</span>" + (arrow(deg, "var(--gray)", 14) || '<span style="height:14px"></span>') + "</span>"; };
+  // vento: la colonna va da 30 px (calma) a 72 px (raffica di 40 nodi o più). Il testo è scuro sulle tinte chiare e bianco su quelle scure.
+  const ink = c => (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255 < 0.56 ? "#FFFFFF" : "#06142E";
+  const wcell = r => { const k = r?.[0], g = r?.[1], deg = r?.[2];
+    if (k == null) return '<span class="cell"><span class="wcol"><span class="wbar" style="height:30px;background:var(--ov2)"><b></b><strong>–</strong></span></span><span style="height:14px"></span></span>';
+    const a = Math.round(k), top = Math.max(a, Math.round(g ?? k)), ca = windRGB(a, 2), ct = windRGB(top, 2), h = Math.round(30 + Math.min(1, top / 40) * 42);
+    return '<span class="cell"><span class="wcol"><span class="wbar" style="height:' + h + "px;background:linear-gradient(to top,rgb(" + ca.join(",") + ") 22%,rgb(" + ct.join(",") + ') 78%)" title="media ' + a + " nodi, raffica " + top + ' nodi"><b style="color:' + ink(ct) + '">' + top + '</b><strong style="color:' + ink(ca) + '">' + a + "</strong></span></span>" + (arrow(deg, "var(--gray)", 14) || '<span style="height:14px"></span>') + "</span>"; };
   const cell = (r, sea) => { const k = r?.[sea ? 4 : 0], deg = r?.[sea ? 6 : 2];
     return '<span class="cell"><span class="pill' + (k == null ? " none" : "") + '"' + (k == null ? "" : ' style="background:' + (sea ? SEA.map[seaIdx(k)] + (seaIdx(k) > 1 ? ";color:#fff" : "") : WINDC_D(Math.round(k))) + '"') + ">" + (k == null ? "–" : sea ? n1(k) : Math.round(k)) + "</span>" + (arrow(deg, "var(--gray)", 14) || '<span style="height:14px"></span>') + "</span>"; };
   let cols = ""; for (let h = B0; h < B0 + BN; h++) cols += '<button class="col' + (h === S.hr ? " on" : "") + '" data-hour="' + h + '" aria-pressed="' + (h === S.hr) + '"><span class="h">' + h + '</span><span class="w">' + wxIcon(wxOf([v.rows[h - H0]]), 18) + "</span>" + wcell(v.rows[h - H0]) + cell(v.rows[h - H0], true) + '<span class="per">' + (v.rows[h - H0]?.[5] == null ? "–" : Math.round(v.rows[h - H0][5]) + " s") + "</span></button>";
